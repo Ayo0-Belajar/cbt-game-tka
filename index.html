@@ -605,7 +605,9 @@
 
     /* ================= HALAMAN UJIAN SISWA (FOCUS MODE TANPA SIDEBAR) ================= */
     .exam-runner-wrapper {
-      min-height: 100vh;
+      height: var(--visual-vh, 100dvh);
+      min-height: 0;
+      overflow: hidden;
       background: #e2e8f0;
       display: flex;
       flex-direction: column;
@@ -613,9 +615,10 @@
     .exam-header {
       background: var(--primary-dark);
       color: #fff;
-      padding: 12px 24px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex: 0 0 auto;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
@@ -637,12 +640,40 @@
       gap: 8px;
       box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
     }
+    .exam-header-main { min-width:0; flex:1 1 auto; }
+    #runnerExamTitle { font-size:16px; font-weight:800; line-height:1.3; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    #runnerStudentIdentity { font-size:12px; color:#bfdbfe; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .exam-header-actions { display:flex; align-items:center; gap:10px; flex:0 0 auto; min-width:0; }
+    .exam-status-pill { font-size:12px; padding:6px 12px; border-radius:8px; white-space:nowrap; }
+    #cheatWarningBadge { background:#fef3c7; color:#92400e; font-weight:700; }
+    #autoSaveIndicator { background:rgba(255,255,255,0.14); }
+    .exam-timer-box { white-space:nowrap; font-variant-numeric:tabular-nums; }
+    #runnerCountdownText { min-width:5.8ch; text-align:center; }
+    .exam-question-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px; }
+    .exam-question-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; min-width:0; }
+    #runnerQNumberBadge { font-size:14px; padding:6px 14px; white-space:nowrap; }
+    .exam-doubt-label { display:flex; align-items:center; gap:8px; cursor:pointer; background:var(--warning-light); color:var(--warning); padding:8px 12px; border-radius:8px; font-weight:700; font-size:12.5px; min-height:44px; }
+    .exam-doubt-label input { width:20px; height:20px; flex:0 0 auto; }
+    .exam-progress-wrap { margin:0 0 18px; }
+    .exam-progress-text { display:flex; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:700; color:var(--text-muted); margin-bottom:6px; }
+    .exam-progress-track { height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+    #runnerProgressFill { height:100%; width:0; background:var(--primary); border-radius:999px; transition:width .25s ease; }
+    #runnerQuestionText { font-size:15.5px; line-height:1.7; margin-bottom:16px; white-space:pre-line; overflow-wrap:anywhere; }
+    #runnerQuestionImageBox { margin-bottom:18px; }
+    .exam-question-nav { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:28px; padding-top:18px; border-top:1px solid var(--border); }
+    .exam-question-nav .btn { min-height:52px; }
+    .exam-bottom-bar { display:none; }
     .exam-body {
       flex: 1;
       max-width: 1320px;
       width: 100%;
-      margin: 20px auto;
-      padding: 0 18px;
+      margin: 0 auto;
+      padding: 20px max(18px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+      overflow-y: auto;
+      min-height: 0;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-bottom: 96px;
       display: grid;
       grid-template-columns: 1fr 310px;
       gap: 20px;
@@ -866,6 +897,55 @@
       .topbar-user .user-badge { display:none; }
       .topbar-user .btn { font-size:0; }
       .topbar-user .btn i { font-size:16px; }
+    }
+    @media (max-width: 768px) {
+      .exam-header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 10px; padding:calc(8px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 8px max(10px, env(safe-area-inset-left, 0px)); }
+      .exam-header-main { grid-column:1; }
+      #runnerExamTitle { font-size:15px; }
+      #runnerStudentIdentity { font-size:11.5px; }
+      .exam-header-actions { grid-column:2; display:grid; grid-template-columns:auto auto; gap:7px; justify-items:end; }
+      #autoSaveIndicator { display:none; }
+      #cheatWarningBadge { grid-column:1 / -1; order:3; white-space:normal; text-align:center; }
+      .exam-header .fullscreen-toggle { min-width:44px; min-height:44px; padding:8px 10px; }
+      .exam-header .fullscreen-toggle-label { display:none; }
+      .exam-timer-box { padding:8px 11px; font-size:17px; letter-spacing:.5px; border-radius:9px; }
+      .exam-body { grid-template-columns:1fr; gap:14px; padding:12px max(10px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); }
+      .question-stage, .question-nav-panel { padding:16px 14px; border-radius:14px; min-width:0; }
+      .question-nav-panel { position:static; }
+      .exam-question-meta { align-items:flex-start; }
+      #runnerQTypeBadge { white-space:normal; line-height:1.35; }
+      .exam-doubt-label { flex:1 1 150px; justify-content:center; }
+      #runnerQuestionText { font-size:16px; line-height:1.65; }
+      .option-choice-card { min-height:56px; padding:13px 12px; margin-bottom:10px; overflow-wrap:anywhere; }
+      .option-choice-card input { width:22px; height:22px; flex:0 0 auto; }
+      .exam-body .table-responsive { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+      .exam-body table.data-table { min-width:0; width:100%; table-layout:fixed; font-size:13px; }
+      .exam-body table.data-table th, .exam-body table.data-table td { padding:9px 7px; overflow-wrap:anywhere; }
+      .exam-body table.data-table select { width:100%; min-height:46px; }
+      .exam-question-nav { display:none; }
+      #btnRunnerFinishExam { display:none; }
+      .q-number-grid { grid-template-columns:repeat(6, minmax(0,1fr)); }
+      .q-num-btn { height:46px; font-size:14px; }
+      .exam-bottom-bar { display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:8px; flex:0 0 auto; padding:9px max(10px, env(safe-area-inset-right, 0px)) calc(9px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); background:rgba(255,255,255,.97); border-top:1px solid var(--border); box-shadow:0 -8px 22px rgba(15,23,42,.14); z-index:110; }
+      .exam-bottom-bar .btn { min-height:54px; padding:8px 6px; font-size:14px; font-weight:800; white-space:normal; line-height:1.2; }
+    }
+    @media (max-width: 420px) {
+      #runnerExamTitle { font-size:14px; -webkit-line-clamp:2; }
+      .exam-timer-box { font-size:16px; padding:7px 9px; }
+      .exam-bottom-bar .btn { font-size:13px; }
+      .q-number-grid { grid-template-columns:repeat(5, minmax(0,1fr)); }
+    }
+    @media (max-height: 500px) and (orientation: landscape) {
+      .exam-header { grid-template-columns:minmax(0,1fr) auto; padding-top:calc(5px + env(safe-area-inset-top, 0px)); padding-bottom:5px; }
+      #runnerExamTitle { -webkit-line-clamp:1; font-size:14px; }
+      #runnerStudentIdentity { display:none; }
+      .exam-header-actions { display:flex; gap:7px; }
+      .exam-header .fullscreen-toggle, .exam-timer-box { min-height:40px; }
+      .exam-timer-box { font-size:16px; padding:6px 10px; }
+      .exam-body { padding-top:10px; gap:12px; }
+      .question-stage, .question-nav-panel { padding:13px; }
+      .exam-bottom-bar { padding-top:6px; padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px)); }
+      .exam-bottom-bar .btn { min-height:46px; }
     }
     @media print {
       body.exam-focus-mode #examRunnerView { display: none !important; }
@@ -2486,15 +2566,15 @@
        ===================================================================== -->
   <div id="examRunnerView" class="exam-runner-wrapper hidden">
     <header class="exam-header">
-      <div>
-        <div id="runnerExamTitle" style="font-size:16px; font-weight:800;">UJIAN SEKOLAH</div>
-        <div id="runnerStudentIdentity" style="font-size:12px; color:#bfdbfe;">Peserta: -</div>
+      <div class="exam-header-main">
+        <div id="runnerExamTitle">UJIAN SEKOLAH</div>
+        <div id="runnerStudentIdentity">Peserta: -</div>
       </div>
-      <div style="display:flex; align-items:center; gap:14px;">
-        <div id="cheatWarningBadge" class="hidden" style="font-size:12px; background:#fef3c7; color:#92400e; font-weight:700; padding:6px 12px; border-radius:8px;">
+      <div class="exam-header-actions">
+        <div id="cheatWarningBadge" class="exam-status-pill hidden">
           <i class="fa-solid fa-triangle-exclamation"></i> Peringatan Pindah Tab: <span id="cheatBadgeCount">0</span>x
         </div>
-        <div id="autoSaveIndicator" style="font-size:12px; background:rgba(255,255,255,0.14); padding:6px 12px; border-radius:8px;">
+        <div id="autoSaveIndicator" class="exam-status-pill">
           <i class="fa-solid fa-circle-check"></i> Jawaban Tersimpan Otomatis
         </div>
         <button type="button" class="btn btn-outline btn-sm fullscreen-toggle" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.45);" onclick="toggleAppFullscreen()" aria-label="Layar Penuh" title="Layar Penuh">
@@ -2510,30 +2590,35 @@
     <div class="exam-body">
       <!-- Panggung Soal Aktif -->
       <div class="question-stage">
-        <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px;">
-          <div>
-            <span class="badge badge-blue" id="runnerQNumberBadge" style="font-size:14px; padding:6px 14px;">SOAL NO. 1</span>
-            <span class="badge badge-gray" id="runnerQTypeBadge" style="margin-left:8px;">PILIHAN GANDA</span>
+        <div class="exam-question-meta">
+          <div class="exam-question-badges">
+            <span class="badge badge-blue" id="runnerQNumberBadge">SOAL NO. 1</span>
+            <span class="badge badge-gray" id="runnerQTypeBadge">PILIHAN GANDA</span>
           </div>
-          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:var(--warning-light); color:var(--warning); padding:6px 12px; border-radius:8px; font-weight:700; font-size:12.5px;">
+          <label class="exam-doubt-label">
             <input type="checkbox" id="runnerDoubtCheckbox" onchange="handleToggleDoubtCurrentQuestion()">
             <i class="fa-solid fa-flag"></i> Tandai Ragu-Ragu
           </label>
         </div>
 
+        <div class="exam-progress-wrap" aria-label="Progress pengerjaan ujian">
+          <div class="exam-progress-text"><span id="runnerProgressText">Progress 0 dari 0 soal</span><span id="runnerAnsweredText">Terjawab 0</span></div>
+          <div class="exam-progress-track"><div id="runnerProgressFill"></div></div>
+        </div>
+
         <!-- Teks & Gambar Soal -->
-        <div id="runnerQuestionText" style="font-size:15.5px; line-height:1.7; margin-bottom:16px; white-space:pre-line;"></div>
-        <div id="runnerQuestionImageBox" style="margin-bottom:18px;"></div>
+        <div id="runnerQuestionText"></div>
+        <div id="runnerQuestionImageBox"></div>
 
         <!-- Area Interaksi Jawaban (PG / PGK / Menjodohkan / Benar-Salah) -->
         <div id="runnerAnswerOptionsArea"></div>
 
         <!-- Navigasi Bawah Soal -->
-        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:28px; padding-top:18px; border-top:1px solid var(--border);">
-          <button id="btnPrevQuestion" class="btn btn-outline" onclick="navigateExamQuestion(-1)">
+        <div class="exam-question-nav">
+          <button id="btnPrevQuestion" class="btn btn-outline exam-prev-btn" onclick="navigateExamQuestion(-1)">
             <i class="fa-solid fa-arrow-left"></i> Soal Sebelumnya
           </button>
-          <button id="btnNextQuestion" class="btn btn-primary" onclick="navigateExamQuestion(1)">
+          <button id="btnNextQuestion" class="btn btn-primary exam-next-btn" onclick="navigateExamQuestion(1)">
             Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
@@ -2558,6 +2643,11 @@
         </button>
       </aside>
     </div>
+    <nav class="exam-bottom-bar" aria-label="Navigasi ujian">
+      <button type="button" class="btn btn-outline exam-prev-btn" onclick="navigateExamQuestion(-1)"><i class="fa-solid fa-arrow-left"></i> Sebelumnya</button>
+      <button type="button" class="btn btn-primary exam-next-btn" onclick="navigateExamQuestion(1)">Berikutnya <i class="fa-solid fa-arrow-right"></i></button>
+      <button type="button" class="btn btn-success" onclick="confirmFinishExam()"><i class="fa-solid fa-paper-plane"></i> Selesai &amp; Kumpulkan</button>
+    </nav>
   </div>
 
   <!-- =====================================================================
@@ -5755,6 +5845,19 @@
       return true;
     }
 
+    function updateExamProgress() {
+      const qs = STATE.examRunner.questions || [];
+      const total = qs.length;
+      const current = total ? Math.min(STATE.examRunner.currentIndex + 1, total) : 0;
+      const answered = qs.filter(q => isAnswerFilled((STATE.examRunner.answers[q.QuestionID] || {}).answer)).length;
+      const text = document.getElementById('runnerProgressText');
+      const answeredText = document.getElementById('runnerAnsweredText');
+      const fill = document.getElementById('runnerProgressFill');
+      if (text) text.textContent = `Progress soal ${current} dari ${total}`;
+      if (answeredText) answeredText.textContent = `Terjawab ${answered}/${total}`;
+      if (fill) fill.style.width = (total ? Math.round((answered / total) * 100) : 0) + '%';
+    }
+
     function renderExamNavGrid() {
       const grid = document.getElementById('runnerNavGrid');
       const qs = STATE.examRunner.questions;
@@ -5770,6 +5873,7 @@
 
         return `<button type="button" class="${cls}" onclick="jumpToExamQuestion(${idx})">${idx + 1}</button>`;
       }).join('');
+      updateExamProgress();
     }
 
     function jumpToExamQuestion(idx) {
@@ -5809,8 +5913,9 @@
       );
       document.getElementById('runnerQuestionImageBox').innerHTML = '';
 
-      document.getElementById('btnPrevQuestion').disabled = (idx === 0);
-      document.getElementById('btnNextQuestion').disabled = (idx === qs.length - 1);
+      document.querySelectorAll('.exam-prev-btn').forEach(btn => { btn.disabled = (idx === 0); });
+      document.querySelectorAll('.exam-next-btn').forEach(btn => { btn.disabled = (idx === qs.length - 1); });
+      updateExamProgress();
 
       const area = document.getElementById('runnerAnswerOptionsArea');
 
