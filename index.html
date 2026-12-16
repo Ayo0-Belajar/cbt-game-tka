@@ -880,6 +880,13 @@
       box-shadow: var(--shadow-lg);
     }
 
+    .exam-body table.exam-bs-table, .exam-body table.exam-matching-table { table-layout:fixed; width:100%; }
+    .exam-body table.exam-bs-table .exam-bs-no-col { width:48px; }
+    .exam-body table.exam-bs-table .exam-bs-choice-col { width:96px; }
+    .exam-body table.exam-bs-table th, .exam-body table.exam-bs-table td, .exam-body table.exam-matching-table th, .exam-body table.exam-matching-table td { overflow-wrap:normal; word-break:normal; hyphens:none; }
+    .exam-body table.exam-bs-table .exam-bs-choice-head, .exam-body table.exam-bs-table .exam-bs-choice-cell { text-align:center; }
+    .exam-body table.exam-matching-table .exam-match-statement-col { width:55%; }
+    .exam-body table.exam-matching-table .exam-match-answer-col { width:45%; }
     .print-only-signature { display: none; }
 
     @media (max-width: 768px) {
@@ -922,12 +929,33 @@
       .exam-body table.data-table { min-width:0; width:100%; table-layout:fixed; font-size:13px; }
       .exam-body table.data-table th, .exam-body table.data-table td { padding:9px 7px; overflow-wrap:anywhere; }
       .exam-body table.data-table select { width:100%; min-height:46px; }
+      .exam-body table.exam-bs-table .exam-bs-no-col { width:34px; }
+      .exam-body table.exam-bs-table .exam-bs-statement-col { width:auto; }
+      .exam-body table.exam-bs-table .exam-bs-choice-col { width:62px; }
+      .exam-body table.exam-bs-table th, .exam-body table.exam-bs-table td { overflow-wrap:normal; word-break:normal; hyphens:none; }
+      .exam-body table.exam-bs-table td:nth-child(2) { line-height:1.55; }
+      .exam-body table.exam-bs-table .exam-bs-choice-head { padding:9px 2px; text-align:center; font-size:11px; letter-spacing:.2px; white-space:nowrap; }
+      .exam-body table.exam-bs-table .exam-bs-choice-cell { padding:9px 2px; text-align:center; vertical-align:middle; }
+      .exam-body table.exam-bs-table .exam-bs-choice-cell input { width:24px; height:24px; }
+      .exam-body table.exam-matching-table .exam-match-statement-col { width:52%; }
+      .exam-body table.exam-matching-table .exam-match-answer-col { width:48%; }
+      .exam-body table.exam-matching-table th, .exam-body table.exam-matching-table td { overflow-wrap:normal; word-break:normal; hyphens:none; line-height:1.55; }
+      .exam-body table.exam-matching-table select { min-width:0; font-size:13px; }
       .exam-question-nav { display:none; }
       #btnRunnerFinishExam { display:none; }
       .q-number-grid { grid-template-columns:repeat(6, minmax(0,1fr)); }
       .q-num-btn { height:46px; font-size:14px; }
       .exam-bottom-bar { display:grid; grid-template-columns:1fr 1fr 1.25fr; gap:8px; flex:0 0 auto; padding:9px max(10px, env(safe-area-inset-right, 0px)) calc(9px + env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px)); background:rgba(255,255,255,.97); border-top:1px solid var(--border); box-shadow:0 -8px 22px rgba(15,23,42,.14); z-index:110; }
       .exam-bottom-bar .btn { min-height:54px; padding:8px 6px; font-size:14px; font-weight:800; white-space:normal; line-height:1.2; }
+    }
+    @media (max-width: 560px) {
+      .exam-body table.exam-matching-table, .exam-body table.exam-matching-table tbody, .exam-body table.exam-matching-table tr, .exam-body table.exam-matching-table td { display:block; width:100%; }
+      .exam-body table.exam-matching-table thead, .exam-body table.exam-matching-table colgroup { display:none; }
+      .exam-body table.exam-matching-table tr { padding:10px 0; border-bottom:1px solid var(--border); }
+      .exam-body table.exam-matching-table td { border:0; padding:5px 7px; }
+      .exam-body table.exam-matching-table td:first-child { padding-bottom:8px; }
+      .exam-body table.exam-bs-table .exam-bs-choice-col { width:56px; }
+      .exam-body table.exam-bs-table .exam-bs-no-col { width:30px; }
     }
     @media (max-width: 420px) {
       #runnerExamTitle { font-size:14px; -webkit-line-clamp:2; }
@@ -5962,11 +5990,12 @@
         const choices = q.MatchingChoices || [];
         area.innerHTML = `
           <div class="table-responsive">
-            <table class="data-table">
+            <table class="data-table exam-matching-table">
+              <colgroup><col class="exam-match-statement-col"><col class="exam-match-answer-col"></colgroup>
               <thead>
                 <tr>
-                  <th style="width:55%;">Pernyataan (Kolom Kiri)</th>
-                  <th>Pilih Pasangan Jawaban yang Sesuai (Kolom Kanan)</th>
+                  <th>Pernyataan</th>
+                  <th>Pilih Pasangan</th>
                 </tr>
               </thead>
               <tbody>
@@ -5997,13 +6026,14 @@
         const curMap = (typeof saved.answer === 'object' && saved.answer !== null) ? saved.answer : {};
         area.innerHTML = `
           <div class="table-responsive">
-            <table class="data-table">
+            <table class="data-table exam-bs-table">
+              <colgroup><col class="exam-bs-no-col"><col class="exam-bs-statement-col"><col class="exam-bs-choice-col"><col class="exam-bs-choice-col"></colgroup>
               <thead>
                 <tr>
                   <th>No</th>
                   <th>Pernyataan</th>
-                  <th style="width:120px; text-align:center;">BENAR</th>
-                  <th style="width:120px; text-align:center;">SALAH</th>
+                  <th class="exam-bs-choice-head">BENAR</th>
+                  <th class="exam-bs-choice-head">SALAH</th>
                 </tr>
               </thead>
               <tbody>
@@ -6014,10 +6044,10 @@
                     <tr>
                       <td><strong>${escapeHtml(opt.OptionLabel)}</strong></td>
                       <td dir="auto" class="${hasArabicText(opt.OptionText) ? 'arabic-text' : ''}">${formatRichText(opt.OptionText)}${imgHtml}</td>
-                      <td style="text-align:center;">
+                      <td class="exam-bs-choice-cell">
                         <input type="radio" name="bs_${q.QuestionID}_${opt.OptionLabel}" ${chosen === 'BENAR' ? 'checked' : ''} onchange="handleSelectBSAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}', 'BENAR')" style="transform:scale(1.3); cursor:pointer;">
                       </td>
-                      <td style="text-align:center;">
+                      <td class="exam-bs-choice-cell">
                         <input type="radio" name="bs_${q.QuestionID}_${opt.OptionLabel}" ${chosen === 'SALAH' ? 'checked' : ''} onchange="handleSelectBSAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}', 'SALAH')" style="transform:scale(1.3); cursor:pointer;">
                       </td>
                     </tr>
