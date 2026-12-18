@@ -1823,7 +1823,17 @@
                 <option value="BENAR_SALAH">Benar / Salah</option>
                 <option value="ESSAY">Essay / Uraian (Manual)</option>
               </select>
-              <input type="text" id="filterQTopic" class="form-control" placeholder="Filter materi/topik..." oninput="loadFilteredQuestions()">
+              <input type="text" id="filterQTopic" class="form-control" maxlength="160" placeholder="Filter topik per soal..." oninput="loadFilteredQuestions()">
+              <select id="filterQLevel" class="form-control" onchange="loadFilteredQuestions()" aria-label="Filter level kognitif">
+                <option value="">-- Semua Level --</option>
+                <option value="C1">C1</option><option value="C2">C2</option><option value="C3">C3</option>
+                <option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option>
+                <option value="UNSPECIFIED">Belum diisi</option>
+              </select>
+              <select id="filterQDifficulty" class="form-control" onchange="loadFilteredQuestions()" aria-label="Filter kesulitan">
+                <option value="">-- Semua Kesulitan --</option>
+                <option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sukar">Sukar</option>
+              </select>
             </div>
 
             <div class="table-responsive">
@@ -1835,7 +1845,7 @@
                     <th>Jenis</th>
                     <th>Pertanyaan & Gambar</th>
                     <th>Kunci Jawaban</th>
-                    <th>Bobot & Kesulitan</th>
+                    <th>Topik, Level & Kesulitan</th>
                     <th style="width:170px;">Aksi</th>
                   </tr>
                 </thead>
@@ -1866,8 +1876,8 @@
             </div>
             <div class="import-format-help">
               <strong>Format yang didukung:</strong> PG, PGK, Benar/Salah, Menjodohkan, dan Essay.
-              Gambar PNG/JPG/WebP tertanam akan dikompres otomatis. Topik dan level kognitif dibaca untuk preview;
-              metadata topik/level Game TKA tetap ditetapkan saat guru membuat paket dari bank soal.
+              Gambar PNG/JPG/WebP tertanam akan dikompres otomatis. Topik, level kognitif C1–C6, dan kesulitan
+              disimpan per butir soal lalu dipakai untuk paket, analisis topik/level, dan remedial.
             </div>
           </div>
 
@@ -2432,16 +2442,19 @@
 
           <div data-gtka-teacher-section="buat" class="hidden">
             <h2>Buat Paket Sederhana dari Bank Soal</h2>
-            <div id="gtkaCreateHelp" class="gtka-note">Pilih bank soal yang sudah termuat, muat soalnya, centang soal PG/PGK/Benar-Salah/Menjodohkan, isi satu topik dan level C4/C5/C6 untuk soal terpilih, lalu simpan sebagai draft atau langsung terbitkan.</div>
+            <div id="gtkaCreateHelp" class="gtka-note">Pilih bank soal, muat soalnya, lalu saring dan centang soal PG/PGK/Benar-Salah/Menjodohkan. Topik, level, dan kesulitan tiap soal dipakai apa adanya; isian cadangan di bawah hanya mengisi soal lama yang metadata-nya masih kosong. Paket terbit wajib semua soal bertopik dan berlevel C4/C5/C6.</div>
             <div class="gtka-form">
               <div class="gtka-field"><label for="gtkaCreateBank">Bank soal</label><select id="gtkaCreateBank" onchange="gtkaCreateBankChanged()"></select></div>
               <div class="gtka-field"><label for="gtkaCreateTitle">Judul paket</label><input id="gtkaCreateTitle" type="text" maxlength="160" placeholder="Contoh: Latihan TKA Matematika 1"></div>
               <div class="gtka-field"><label for="gtkaCreateClassLevel">Tingkat kelas</label><input id="gtkaCreateClassLevel" type="text" maxlength="20" placeholder="Contoh: 6"></div>
               <div class="gtka-field"><label for="gtkaCreateDuration">Durasi latihan (menit)</label><input id="gtkaCreateDuration" type="number" min="1" max="600" value="60"></div>
               <div class="gtka-field"><label for="gtkaCreateKkm">Target/KKM latihan</label><input id="gtkaCreateKkm" type="number" min="0" max="100" value="75"></div>
-              <div class="gtka-field"><label for="gtkaCreateTopicCode">Kode topik</label><input id="gtkaCreateTopicCode" type="text" maxlength="60" placeholder="Contoh: MTK-PECAHAN"></div>
-              <div class="gtka-field"><label for="gtkaCreateTopicName">Nama topik</label><input id="gtkaCreateTopicName" type="text" maxlength="160" placeholder="Contoh: Pecahan"></div>
-              <div class="gtka-field"><label for="gtkaCreateLevel">Level kognitif soal terpilih</label><select id="gtkaCreateLevel"><option value="C4">C4 — Menganalisis</option><option value="C5">C5 — Mengevaluasi</option><option value="C6">C6 — Mencipta</option></select></div>
+              <div class="gtka-field"><label for="gtkaCreateTopicCode">Kode topik cadangan (soal lama)</label><input id="gtkaCreateTopicCode" type="text" maxlength="60" placeholder="Contoh: MTK-PECAHAN"></div>
+              <div class="gtka-field"><label for="gtkaCreateTopicName">Nama topik cadangan (soal lama)</label><input id="gtkaCreateTopicName" type="text" maxlength="160" placeholder="Contoh: Pecahan"></div>
+              <div class="gtka-field"><label for="gtkaCreateLevel">Level cadangan (soal lama)</label><select id="gtkaCreateLevel"><option value="">Tidak mengisi</option><option value="C4">C4 — Menganalisis</option><option value="C5">C5 — Mengevaluasi</option><option value="C6">C6 — Mencipta</option></select></div>
+              <div class="gtka-field"><label for="gtkaCreateFilterTopic">Saring topik soal</label><input id="gtkaCreateFilterTopic" type="text" maxlength="160" placeholder="Ketik nama topik" oninput="gtkaRenderCreateQuestions()"></div>
+              <div class="gtka-field"><label for="gtkaCreateFilterLevel">Saring level soal</label><select id="gtkaCreateFilterLevel" onchange="gtkaRenderCreateQuestions()"><option value="">Semua level</option><option value="C1">C1</option><option value="C2">C2</option><option value="C3">C3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="UNSPECIFIED">Belum diisi</option></select></div>
+              <div class="gtka-field"><label for="gtkaCreateFilterDifficulty">Saring kesulitan</label><select id="gtkaCreateFilterDifficulty" onchange="gtkaRenderCreateQuestions()"><option value="">Semua kesulitan</option><option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sukar">Sukar</option></select></div>
               <div class="gtka-field"><label for="gtkaCreateCount">Ambil soal pertama sebanyak</label><input id="gtkaCreateCount" type="number" min="1" max="200" value="10"></div>
             </div>
             <details class="gtka-details">
@@ -2453,9 +2466,11 @@
             </details>
             <div class="gtka-inline-actions">
               <button type="button" class="btn btn-outline" onclick="gtkaLoadCreateQuestions()">Muat Soal dari Bank Terpilih</button>
-              <button type="button" class="btn btn-outline" onclick="gtkaSelectCreateQuestions()">Centang Sejumlah Soal Pertama</button>
+              <button type="button" class="btn btn-outline" onclick="gtkaSelectCreateQuestions()">Centang Sejumlah Soal Tampil</button>
+              <button type="button" class="btn btn-outline" onclick="gtkaClearCreateSelection()">Kosongkan Centang</button>
             </div>
             <div id="gtkaCreateQuestionsStatus" class="gtka-status info" aria-live="polite">Soal belum dimuat.</div>
+            <div id="gtkaCreateMetadataSummary" class="gtka-note" aria-live="polite">Ringkasan topik/level soal terpilih akan tampil di sini.</div>
             <div id="gtkaCreateQuestions" class="gtka-checklist"></div>
             <label class="gtka-check" style="margin-top:14px"><input id="gtkaCreatePublish" type="checkbox"><span><strong>Langsung terbitkan</strong><br><span class="gtka-muted">Backend menolak terbit bila soal belum valid atau metadata topik/level belum lengkap.</span></span></label>
             <div class="gtka-inline-actions">
@@ -2514,7 +2529,7 @@
             <div id="gtkaAnalysisGroups" class="gtka-list"></div>
             <h3>Topik Terlemah</h3>
             <div id="gtkaAnalysisWeakTopics" class="gtka-list"></div>
-            <h3>Level C4–C6 Terlemah</h3>
+            <h3>Level Kognitif Terlemah</h3>
             <div id="gtkaAnalysisWeakLevels" class="gtka-list"></div>
             <h3>Siswa Perlu Perhatian</h3>
             <div id="gtkaAnalysisAttention" class="gtka-list"></div>
@@ -3147,7 +3162,7 @@
         'Petunjuk Penggunaan:',
         '1. Pisahkan setiap nomor soal dengan penanda [SOAL].',
         '2. Sisipkan gambar PNG/JPG/WebP tepat di bawah baris SOAL atau opsi/pernyataan yang dimaksud.',
-        '3. TOPIK dan LEVEL dibaca untuk preview; metadata paket Game TKA ditetapkan guru saat membuat paket.',
+        '3. TOPIK, LEVEL (C1-C6), dan KESULITAN disimpan per butir soal untuk analisis dan paket Game TKA.',
         '4. Anda dapat menulis rumus menggunakan Equation bawaan Word atau LaTeX.',
         '5. Semua petunjuk sebelum [SOAL] pertama tidak dibaca sebagai soal.',
         '--------------------------------------------------------------------------------',
@@ -3245,6 +3260,19 @@
       item.errors = Array.isArray(item.errors) ? item.errors.filter(Boolean) : [];
       const add = msg => { if (!item.errors.includes(msg)) item.errors.push(msg); };
       item.Weight = parseFloat(item.Weight) || 1;
+      item.Topic = String(item.Topic || item.TopicName || '').replace(/\s+/g, ' ').trim();
+      item.TopicName = item.Topic;
+      if (item.Topic.length > 160) add('Topik maksimal 160 karakter.');
+      item.CognitiveLevel = String(item.CognitiveLevel || '').trim().toUpperCase();
+      if (item.CognitiveLevel && !['C1','C2','C3','C4','C5','C6','UNSPECIFIED'].includes(item.CognitiveLevel)) {
+        add('Level kognitif harus C1 sampai C6 atau dikosongkan.');
+      }
+      if (item.CognitiveLevel === 'UNSPECIFIED') item.CognitiveLevel = '';
+      const difficultyRaw = String(item.Difficulty || 'Sedang').trim().toLowerCase();
+      if (difficultyRaw === 'mudah') item.Difficulty = 'Mudah';
+      else if (difficultyRaw === 'sedang' || difficultyRaw === '') item.Difficulty = 'Sedang';
+      else if (difficultyRaw === 'sukar' || difficultyRaw === 'sulit') item.Difficulty = 'Sukar';
+      else add('Kesulitan harus Mudah, Sedang, atau Sukar.');
       if (item.Weight <= 0) add('Bobot harus lebih dari 0.');
       if (!item.QuestionText) add('Teks soal kosong.');
       if (item.QuestionImageURL && !safeImageSrc(item.QuestionImageURL)) add('Gambar soal harus PNG/JPG/WebP tertanam atau URL HTTPS.');
@@ -4469,7 +4497,9 @@
         SubjectID: document.getElementById('filterQSubject').value,
         ClassLevel: document.getElementById('filterQClassLevel').value,
         QuestionType: document.getElementById('filterQType').value,
-        Topic: document.getElementById('filterQTopic').value.trim()
+        Topic: document.getElementById('filterQTopic').value.trim(),
+        CognitiveLevel: document.getElementById('filterQLevel').value,
+        Difficulty: document.getElementById('filterQDifficulty').value
       };
       const res = await callBackend('getQuestionsByFilter', [STATE.token, filters], 'Memuat daftar butir soal...');
       if (!res || !res.success) return;
@@ -4503,8 +4533,9 @@
             </td>
             <td><span class="badge badge-green">${escapeHtml(keyDisplay)}</span></td>
             <td>
-              <div>Skor Maksimal: <strong>${q.QuestionType === 'ESSAY' ? 'Manual' : q.Weight}</strong></div>
-              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(q.Difficulty)}</div>
+              <div style="font-weight:700;">${escapeHtml(q.TopicName || q.Topic || 'Tanpa topik')}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Level ${escapeHtml(q.CognitiveLevel || 'UNSPECIFIED')} • ${escapeHtml(q.Difficulty || 'Sedang')}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Skor Maksimal: <strong>${q.QuestionType === 'ESSAY' ? 'Manual' : q.Weight}</strong></div>
             </td>
             <td>
               <button class="btn btn-outline btn-sm" onclick="openQuestionModal('${q.QuestionID}')" title="Edit Soal"><i class="fa-solid fa-pen"></i></button>
@@ -4644,6 +4675,9 @@
       const q = STATE.questionsList.find(x => x.QuestionID === questionId) || {
         BankID: document.getElementById('filterQBank').value || STATE.master.banks[0].BankID,
         QuestionType: 'PG',
+        Topic: '',
+        TopicName: '',
+        CognitiveLevel: '',
         Difficulty: 'Sedang',
         Weight: 1,
         ScoringMode: 'PARTIAL',
@@ -4681,6 +4715,19 @@
               <option value="BENAR_SALAH" ${q.QuestionType === 'BENAR_SALAH' ? 'selected' : ''}>Benar atau Salah (Multi Pernyataan)</option>
               <option value="ESSAY" ${q.QuestionType === 'ESSAY' ? 'selected' : ''}>Essay / Uraian (Tidak Diperiksa Otomatis)</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label>Topik per Soal</label>
+            <input type="text" id="mdlQTopic" class="form-control" maxlength="160" value="${escapeHtml(q.TopicName || q.Topic || '')}" placeholder="Contoh: Pecahan">
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Dipakai untuk analisis topik dan remedial.</div>
+          </div>
+          <div class="form-group">
+            <label>Level Kognitif</label>
+            <select id="mdlQCognitiveLevel" class="form-control">
+              <option value="" ${!q.CognitiveLevel || q.CognitiveLevel === 'UNSPECIFIED' ? 'selected' : ''}>Belum diisi</option>
+              ${['C1','C2','C3','C4','C5','C6'].map(v => `<option value="${v}" ${q.CognitiveLevel === v ? 'selected' : ''}>${v}</option>`).join('')}
+            </select>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Paket TKA terbit wajib C4, C5, atau C6.</div>
           </div>
           <div class="form-group">
             <label>Tingkat Kesulitan</label>
@@ -5028,6 +5075,9 @@
         QuestionID: questionId,
         BankID: document.getElementById('mdlQBank').value,
         QuestionType: qType,
+        Topic: document.getElementById('mdlQTopic').value.replace(/\s+/g, ' ').trim(),
+        TopicName: document.getElementById('mdlQTopic').value.replace(/\s+/g, ' ').trim(),
+        CognitiveLevel: document.getElementById('mdlQCognitiveLevel').value,
         Difficulty: document.getElementById('mdlQDifficulty').value,
         Weight: parseFloat(document.getElementById('mdlQWeight').value) || 1,
         ScoringMode: document.getElementById('mdlQScoringMode').value,
@@ -5467,8 +5517,8 @@
           </div>
         </div>
         <div class="form-grid">
-          <div class="form-group"><label>Topik (preview)</label><input id="fixWTopic" class="form-control" value="${escapeHtml(q.Topic || '')}"></div>
-          <div class="form-group"><label>Level Kognitif (preview)</label><input id="fixWLevel" class="form-control" value="${escapeHtml(q.CognitiveLevel || '')}" placeholder="C4/C5/C6"></div>
+          <div class="form-group"><label>Topik per Soal</label><input id="fixWTopic" class="form-control" maxlength="160" value="${escapeHtml(q.Topic || q.TopicName || '')}" placeholder="Contoh: Pecahan"></div>
+          <div class="form-group"><label>Level Kognitif</label><select id="fixWLevel" class="form-control"><option value="" ${!q.CognitiveLevel ? 'selected' : ''}>Belum diisi</option>${['C1','C2','C3','C4','C5','C6'].map(v => `<option value="${v}" ${q.CognitiveLevel === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
           <div class="form-group"><label>Kesulitan</label><select id="fixWDifficulty" class="form-control">${['Mudah','Sedang','Sukar'].map(v => `<option value="${v}" ${q.Difficulty === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
           <div class="form-group"><label>Bobot</label><input id="fixWWeight" type="number" step="0.5" min="0.5" class="form-control" value="${q.Weight || 1}"></div>
         </div>
@@ -5495,8 +5545,9 @@
       q.QuestionType = document.getElementById('fixWType').value;
       q.AnswerKeyRaw = document.getElementById('fixWKey').value.trim().toUpperCase();
       q.QuestionText = document.getElementById('fixWText').value.trim();
-      q.Topic = document.getElementById('fixWTopic').value.trim();
-      q.CognitiveLevel = document.getElementById('fixWLevel').value.trim().toUpperCase();
+      q.Topic = document.getElementById('fixWTopic').value.replace(/\s+/g, ' ').trim();
+      q.TopicName = q.Topic;
+      q.CognitiveLevel = document.getElementById('fixWLevel').value;
       q.Difficulty = document.getElementById('fixWDifficulty').value;
       q.Weight = parseFloat(document.getElementById('fixWWeight').value) || 1;
       q.Discussion = document.getElementById('fixWDiscussion').value.trim();
@@ -9749,7 +9800,7 @@
           '. Poin misi hanya diberikan sekali saat target tercapai.'));
       }
       gtkaRenderSummaryRows(body, 'Ringkasan per topik', gtkaArray(summary.Topics), 'TopicName');
-      gtkaRenderSummaryRows(body, 'Ringkasan per level C4–C6', gtkaArray(summary.CognitiveLevels), 'CognitiveLevel');
+      gtkaRenderSummaryRows(body, 'Ringkasan per level kognitif', gtkaArray(summary.CognitiveLevels), 'CognitiveLevel');
       const reviewQuestions = gtkaArray(summary.questions).length
         ? gtkaArray(summary.questions)
         : gtkaArray(gtkaRemotePractice && gtkaRemotePractice.questions);
@@ -10608,7 +10659,7 @@
         topicsEl.appendChild(row);
       });
       levelsEl.replaceChildren();
-      if (!gtkaArray(analysis.weakestLevels).length) levelsEl.appendChild(gtkaEmptyRow('Belum ada data level C4–C6.'));
+      if (!gtkaArray(analysis.weakestLevels).length) levelsEl.appendChild(gtkaEmptyRow('Belum ada data level kognitif.'));
       gtkaArray(analysis.weakestLevels).forEach(function(l) {
         const row = gtkaEl('article', 'gtka-row');
         row.appendChild(gtkaEl('h4', '', 'Level ' + gtkaText(l.CognitiveLevel) + ' • ' + gtkaPctText(l.MasteryPercent)));
@@ -10819,6 +10870,7 @@
         if (topicEl) topicEl.value = bank.Topic || '';
         if (clearQuestions !== false) {
           gtkaBackendState.createQuestions = [];
+          gtkaBackendState.createSelectedIds = [];
           gtkaRenderCreateQuestions();
         }
       }
@@ -10849,39 +10901,127 @@
           gtkaSetStatus('gtkaCreateQuestionsStatus', 'Memakai soal bank yang sudah termuat di UI karena pemuatan ulang gagal: ' + loadErr.message, 'warn');
         }
         gtkaBackendState.createQuestions = questions;
+        gtkaBackendState.createSelectedIds = [];
         gtkaRenderCreateQuestions();
       } catch (err) {
         gtkaBackendState.createQuestions = [];
+        gtkaBackendState.createSelectedIds = [];
         gtkaRenderCreateQuestions();
         gtkaSetStatus('gtkaCreateQuestionsStatus', 'Soal bank gagal dimuat: ' + err.message, 'error');
       }
     }
+    function gtkaQuestionTopic(q) {
+      return String((q && (q.TopicName || q.Topic || q.TopicNameSnapshot)) || '').replace(/\s+/g, ' ').trim();
+    }
+    function gtkaQuestionLevel(q) {
+      const level = String((q && q.CognitiveLevel) || '').trim().toUpperCase();
+      return ['C1','C2','C3','C4','C5','C6'].includes(level) ? level : 'UNSPECIFIED';
+    }
+    function gtkaQuestionDifficulty(q) {
+      const raw = String((q && q.Difficulty) || 'Sedang').trim().toLowerCase();
+      if (raw === 'mudah') return 'Mudah';
+      if (raw === 'sukar' || raw === 'sulit') return 'Sukar';
+      return 'Sedang';
+    }
+    function gtkaCreateQuestionMatches(q) {
+      const topicFilter = String((document.getElementById('gtkaCreateFilterTopic') || {}).value || '').trim().toLowerCase();
+      const levelFilter = String((document.getElementById('gtkaCreateFilterLevel') || {}).value || '');
+      const difficultyFilter = String((document.getElementById('gtkaCreateFilterDifficulty') || {}).value || '');
+      if (topicFilter && !gtkaQuestionTopic(q).toLowerCase().includes(topicFilter)) return false;
+      if (levelFilter && gtkaQuestionLevel(q) !== levelFilter) return false;
+      if (difficultyFilter && gtkaQuestionDifficulty(q) !== difficultyFilter) return false;
+      return true;
+    }
+    function gtkaSelectedCreateQuestions() {
+      const selectedIds = new Set(Array.from(document.querySelectorAll('[data-gtka-create-question]:checked')).map(function(input){ return String(input.value); }));
+      // Centang yang sedang tersembunyi filter tetap dipertahankan.
+      gtkaArray(gtkaBackendState.createSelectedIds).forEach(function(id){ selectedIds.add(String(id)); });
+      return gtkaArray(gtkaBackendState.createQuestions).filter(function(q){ return selectedIds.has(String(q.QuestionID)); });
+    }
+    function gtkaSyncCreateSelection() {
+      const ids = new Set(gtkaArray(gtkaBackendState.createSelectedIds).map(String));
+      document.querySelectorAll('[data-gtka-create-question]').forEach(function(input){
+        if (input.checked) ids.add(String(input.value)); else ids.delete(String(input.value));
+      });
+      gtkaBackendState.createSelectedIds = Array.from(ids);
+      gtkaRenderCreateMetadataSummary();
+    }
+    function gtkaRenderCreateMetadataSummary() {
+      const box = document.getElementById('gtkaCreateMetadataSummary');
+      if (!box) return;
+      const selected = gtkaSelectedCreateQuestions();
+      if (!selected.length) {
+        box.textContent = 'Belum ada soal terpilih. Ringkasan topik/level akan tampil setelah soal dicentang.';
+        return;
+      }
+      const countBy = function(values) {
+        const counts = {};
+        values.forEach(function(value){ counts[value] = (counts[value] || 0) + 1; });
+        return Object.keys(counts).sort().map(function(key){ return key + ' (' + counts[key] + ')'; }).join(', ');
+      };
+      const fallbackTopic = String((document.getElementById('gtkaCreateTopicName') || {}).value || '').trim();
+      const fallbackLevel = String((document.getElementById('gtkaCreateLevel') || {}).value || '');
+      const effectiveTopic = function(q){ return gtkaQuestionTopic(q) || fallbackTopic || 'Tanpa topik'; };
+      const effectiveLevel = function(q){
+        const level = gtkaQuestionLevel(q);
+        return level === 'UNSPECIFIED' && fallbackLevel ? fallbackLevel : level;
+      };
+      const incomplete = selected.filter(function(q){
+        return effectiveTopic(q) === 'Tanpa topik' || !['C4','C5','C6'].includes(effectiveLevel(q));
+      }).length;
+      box.textContent = selected.length + ' soal terpilih. Topik: ' +
+        countBy(selected.map(effectiveTopic)) + '. Level: ' +
+        countBy(selected.map(effectiveLevel)) + '. Kesulitan: ' +
+        countBy(selected.map(gtkaQuestionDifficulty)) + '.' +
+        (incomplete
+          ? ' ' + incomplete + ' soal belum siap terbit (topik kosong atau level bukan C4–C6); lengkapi metadata soal atau isian cadangan.'
+          : ' Semua soal terpilih siap diterbitkan dari sisi metadata.');
+    }
     function gtkaRenderCreateQuestions() {
       const container = document.getElementById('gtkaCreateQuestions');
       if (!container) return;
-      container.replaceChildren();
       const questions = gtkaBackendState.createQuestions;
       if (!questions.length) {
-        container.appendChild(gtkaEl('span', 'gtka-muted', 'Belum ada soal dimuat. Pilih bank lalu tekan “Muat Soal dari Bank Terpilih”.'));
+        container.replaceChildren(gtkaEl('span', 'gtka-muted', 'Belum ada soal dimuat. Pilih bank lalu tekan “Muat Soal dari Bank Terpilih”.'));
+        gtkaRenderCreateMetadataSummary();
         return;
       }
-      const supported = questions.filter(function(q){ return ['PG','PGK','BENAR_SALAH','MENJODOHKAN'].includes(q.QuestionType); });
+      const selectedIds = new Set(gtkaArray(gtkaBackendState.createSelectedIds).map(String));
+      document.querySelectorAll('[data-gtka-create-question]').forEach(function(input){
+        if (input.checked) selectedIds.add(String(input.value)); else selectedIds.delete(String(input.value));
+      });
+      gtkaBackendState.createSelectedIds = Array.from(selectedIds);
+      const visible = questions.filter(gtkaCreateQuestionMatches);
+      const supported = visible.filter(function(q){ return ['PG','PGK','BENAR_SALAH','MENJODOHKAN'].includes(q.QuestionType); });
       gtkaSetStatus('gtkaCreateQuestionsStatus',
-        questions.length + ' soal termuat; ' + supported.length + ' dapat masuk latihan otomatis. Soal ESSAY dilewati karena belum dinilai otomatis.',
+        visible.length + ' dari ' + questions.length + ' soal tampil sesuai saringan; ' +
+        supported.length + ' dapat masuk latihan otomatis. Soal ESSAY dilewati karena belum dinilai otomatis.',
         supported.length ? 'ok' : 'warn');
-      questions.forEach(function(q, index) {
+      container.replaceChildren();
+      if (!visible.length) {
+        container.appendChild(gtkaEl('span', 'gtka-muted', 'Tidak ada soal yang cocok dengan saringan topik/level/kesulitan.'));
+      }
+      visible.forEach(function(q) {
+        const index = questions.indexOf(q);
         const isSupported = ['PG','PGK','BENAR_SALAH','MENJODOHKAN'].includes(q.QuestionType);
         const label = gtkaEl('label', 'gtka-check');
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.value = q.QuestionID;
         input.disabled = !isSupported;
+        input.checked = isSupported && selectedIds.has(String(q.QuestionID));
         input.dataset.gtkaCreateQuestion = '1';
+        input.addEventListener('change', gtkaSyncCreateSelection);
         label.appendChild(input);
-        const text = gtkaEl('span', '', (index + 1) + '. [' + gtkaText(q.QuestionType) + '] ' + gtkaText(q.QuestionText, '(soal bergambar)') + (isSupported ? '' : ' — tidak didukung latihan otomatis'));
+        const meta = (gtkaQuestionTopic(q) || 'Tanpa topik') + ' • ' +
+          gtkaQuestionLevel(q) + ' • ' + gtkaQuestionDifficulty(q);
+        const text = gtkaEl('span', '', (index + 1) + '. [' + gtkaText(q.QuestionType) + '] ' +
+          gtkaText(q.QuestionText, '(soal bergambar)') + ' — ' + meta +
+          (isSupported ? '' : ' — tidak didukung latihan otomatis'));
         label.appendChild(text);
         container.appendChild(label);
       });
+      gtkaRenderCreateMetadataSummary();
     }
     function gtkaSelectCreateQuestions() {
       const count = Math.max(1, Math.min(200, gtkaNum(document.getElementById('gtkaCreateCount').value, 10)));
@@ -10890,7 +11030,13 @@
         input.checked = !input.disabled && selected < count;
         if (input.checked) selected++;
       });
-      showToast(selected + ' soal pertama dipilih.', selected ? 'success' : 'warning');
+      gtkaSyncCreateSelection();
+      showToast(selected + ' soal tampil dipilih.', selected ? 'success' : 'warning');
+    }
+    function gtkaClearCreateSelection() {
+      gtkaBackendState.createSelectedIds = [];
+      document.querySelectorAll('[data-gtka-create-question]').forEach(function(input){ input.checked = false; });
+      gtkaRenderCreateMetadataSummary();
     }
     async function gtkaSubmitCreatePackage() {
       const bank = gtkaSelectedCreateBank();
@@ -10901,21 +11047,41 @@
       const topicCode = document.getElementById('gtkaCreateTopicCode').value.trim().toUpperCase();
       const topicName = document.getElementById('gtkaCreateTopicName').value.trim();
       const level = document.getElementById('gtkaCreateLevel').value;
-      const questionIds = Array.from(document.querySelectorAll('[data-gtka-create-question]:checked')).map(function(input){ return input.value; });
+      gtkaSyncCreateSelection();
+      const selectedQuestions = gtkaSelectedCreateQuestions();
       if (!title || !classLevel) { showToast('Judul dan tingkat kelas wajib diisi.', 'warning'); return; }
-      if (!topicCode || !topicName) { showToast('Kode dan nama topik wajib diisi agar paket dapat diterbitkan.', 'warning'); return; }
-      if (!questionIds.length) { showToast('Muat dan centang minimal satu soal dari bank.', 'warning'); return; }
-      if (questionIds.length > 200) { showToast('Paket maksimal 200 soal.', 'warning'); return; }
+      if (!selectedQuestions.length) { showToast('Muat dan centang minimal satu soal dari bank.', 'warning'); return; }
+      if (selectedQuestions.length > 200) { showToast('Paket maksimal 200 soal.', 'warning'); return; }
+      const needsFallbackTopic = selectedQuestions.some(function(q){ return !gtkaQuestionTopic(q); });
+      const effectiveTopicCode = topicCode || topicName.toUpperCase()
+        .replace(/[^A-Z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+      const publish = document.getElementById('gtkaCreatePublish').checked;
+      if (publish) {
+        const incomplete = selectedQuestions.filter(function(q){
+          const effectiveTopic = gtkaQuestionTopic(q) || topicName;
+          const ownLevel = gtkaQuestionLevel(q);
+          const effectiveLevel = ownLevel === 'UNSPECIFIED' ? level : ownLevel;
+          return !effectiveTopic || !['C4','C5','C6'].includes(effectiveLevel);
+        });
+        if (incomplete.length) {
+          showToast(incomplete.length + ' soal belum siap terbit: topik wajib terisi dan level wajib C4/C5/C6. Simpan sebagai draft atau lengkapi metadata.', 'warning');
+          return;
+        }
+      }
       const allowedClassIds = Array.from(document.querySelectorAll('[data-gtka-create-class]:checked')).map(function(input){ return input.value; }).join(',');
       if (!gtkaCreateRequestId) gtkaCreateRequestId = gtkaRequestId('package-create');
       if (submit) submit.disabled = true;
       try {
-        const topic = await callGameBackend('saveTkaTopic', {
-          SubjectID:bank.SubjectID,
-          TopicCode:topicCode,
-          TopicName:topicName,
-          ClassLevel:classLevel
-        });
+        let fallbackTopicId = '';
+        if (needsFallbackTopic && effectiveTopicCode && topicName) {
+          const topic = await callGameBackend('saveTkaTopic', {
+            SubjectID:bank.SubjectID,
+            TopicCode:effectiveTopicCode,
+            TopicName:topicName,
+            ClassLevel:classLevel
+          });
+          fallbackTopicId = topic.TopicID || '';
+        }
         const payload = {
           Title:title,
           SubjectID:bank.SubjectID,
@@ -10925,10 +11091,19 @@
           Mode:'LATIHAN',
           DurationMinutes:Math.max(1, Math.min(600, gtkaNum(document.getElementById('gtkaCreateDuration').value, 60))),
           KKM:Math.max(0, Math.min(100, gtkaNum(document.getElementById('gtkaCreateKkm').value, 75))),
-          publish:document.getElementById('gtkaCreatePublish').checked,
+          publish:publish,
           clientRequestId:gtkaCreateRequestId,
-          questions:questionIds.map(function(id){
-            return {QuestionID:id, TopicID:topic.TopicID, CognitiveLevel:level};
+          DefaultTopicID:fallbackTopicId,
+          DefaultTopicName:needsFallbackTopic ? topicName : '',
+          DefaultCognitiveLevel:level,
+          questions:selectedQuestions.map(function(q){
+            return {
+              QuestionID:q.QuestionID,
+              TopicID:q.TopicID || '',
+              TopicName:gtkaQuestionTopic(q),
+              CognitiveLevel:gtkaQuestionLevel(q) === 'UNSPECIFIED' ? '' : gtkaQuestionLevel(q),
+              Difficulty:gtkaQuestionDifficulty(q)
+            };
           })
         };
         const res = await callGameBackend('saveTkaPackage', payload, {timeoutMs:30000});
@@ -11196,6 +11371,7 @@
           StudentID:proposal.StudentID,
           SubjectID:proposal.SubjectID,
           TopicID:proposal.TopicID,
+          TopicName:proposal.TopicName || '',
           CognitiveLevel:'ALL',
           PackageID:select.value,
           TargetPercent:gtkaNum(proposal.SuggestedTargetPercent, 75),
