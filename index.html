@@ -55,7 +55,12 @@
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
       --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --visual-vh: 100dvh;
+      --visual-vw: 100vw;
+      --visual-top: 0px;
+      --visual-left: 0px;
     }
+    body.modal-open { overflow: hidden; }
 
     * {
       box-sizing: border-box;
@@ -307,6 +312,37 @@
       font-weight: 600;
       font-size: 12.5px;
     }
+    .topbar-identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      max-width: min(46vw, 520px);
+      line-height: 1.25;
+    }
+    .topbar-identity > i { flex: 0 0 auto; }
+    .topbar-identity-text { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+    .topbar-identity-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 800;
+    }
+    .topbar-identity-meta {
+      flex: 0 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: .82;
+      font-weight: 600;
+    }
+    .student-top-school-wrap { display:flex; align-items:center; gap:12px; min-width:0; }
+    .student-top-school-text { min-width:0; }
+    #studentTopSchool, #studentTopSub { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .student-top-actions { display:flex; align-items:center; gap:10px; min-width:0; }
+    #studentProfileBadge { display:inline-flex; }
     .content-container {
       padding: 24px;
       max-width: 1400px;
@@ -519,9 +555,9 @@
     /* ================= MODAL DIALOG ================= */
     .modal-backdrop {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: var(--visual-top, 0px);
+      left: var(--visual-left, 0px);
+      width: var(--visual-vw, 100vw);
       height: var(--visual-vh, 100dvh);
       max-height: var(--visual-vh, 100dvh);
       background: rgba(15, 23, 42, 0.55);
@@ -530,7 +566,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+      padding: max(20px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px));
       box-sizing: border-box;
       overscroll-behavior: contain;
     }
@@ -538,7 +574,8 @@
       background: #fff;
       width: 100%;
       max-width: 680px;
-      max-height: calc(var(--visual-vh, 100dvh) - 40px - env(safe-area-inset-bottom, 0px));
+      height: auto;
+      max-height: 100%;
       border-radius: 14px;
       box-shadow: var(--shadow-lg);
       display: flex;
@@ -548,28 +585,36 @@
     }
     .modal-box.modal-lg { max-width: 920px; }
     .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 3;
       padding: 16px 22px;
       border-bottom: 1px solid var(--border);
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       flex: 0 0 auto;
     }
-    .modal-header h3 { font-size: 16px; font-weight: 700; }
+    .modal-header h3 { font-size: 16px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
     .modal-body {
-      padding: 22px 22px calc(28px + env(safe-area-inset-bottom, 0px));
+      padding: 22px;
       overflow-y: auto;
+      overflow-x: hidden;
       flex: 1 1 auto;
       min-height: 0;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      scroll-padding-bottom: 96px;
+      scroll-padding-top: 18px;
+      scroll-padding-bottom: 24px;
     }
+    .modal-body .form-control { scroll-margin-top: 18px; scroll-margin-bottom: 24px; }
     .modal-footer {
       position: sticky;
       bottom: 0;
       z-index: 2;
-      padding: 14px 22px calc(14px + env(safe-area-inset-bottom, 0px));
+      padding: 14px 22px;
       border-top: 1px solid var(--border);
       background: #f8fafc;
       display: flex;
@@ -583,23 +628,37 @@
     .modal-footer:empty { display: none; }
     .fullscreen-toggle { min-height: 40px; white-space: nowrap; }
     @media (max-width: 768px) {
+      /* Saat keyboard terbuka, modal memakai SELURUH area visual yang
+         tersisa di atas keyboard. Jangan sisakan cadangan toolbar tetap:
+         cadangan itulah yang membuat body modal menyempit dan field
+         tertutup header/footer pada screenshot HP. */
       .modal-backdrop {
-        align-items: flex-start;
-        padding: 10px 10px calc(92px + env(safe-area-inset-bottom, 0px));
+        align-items: stretch;
+        padding: max(6px, env(safe-area-inset-top, 0px)) max(6px, env(safe-area-inset-right, 0px)) max(6px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
       }
       .modal-box {
-        max-height: calc(var(--visual-vh, 100dvh) - 102px - env(safe-area-inset-bottom, 0px));
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: 100%;
         border-radius: 16px;
       }
-      .modal-header { padding: 14px 16px; }
-      .modal-body { padding: 16px 16px calc(36px + env(safe-area-inset-bottom, 0px)); }
-      .modal-footer {
-        padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
-        justify-content: stretch;
+      .modal-header { padding: 12px 14px; }
+      .modal-header .btn { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
+      .modal-body { padding: 16px 14px 22px; }
+      .modal-body .form-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .modal-body .form-control {
+        min-height: 50px;
+        font-size: 16px;
+        line-height: 1.45;
       }
-      .modal-footer .btn { flex: 1 1 140px; min-height: 52px; font-size: 15px; }
-      .student-top-actions { flex-wrap: wrap; justify-content: flex-end; }
-      #studentProfileBadge { display: none; }
+      .modal-body textarea.form-control { min-height: 104px; }
+      .modal-footer {
+        padding: 10px 12px;
+        justify-content: stretch;
+        gap: 8px;
+      }
+      .modal-footer .btn { flex: 1 1 0; min-height: 50px; padding: 10px 8px; font-size: 15px; white-space: normal; line-height: 1.25; }
       .exam-header .fullscreen-toggle { min-height: 44px; }
     }
 
@@ -990,20 +1049,57 @@
     .print-only-signature { display: none; }
 
     @media (max-width: 768px) {
-      .topbar { height:auto; min-height:64px; padding:10px 12px; gap:8px; flex-wrap:wrap; align-content:center; }
-      .topbar-left { flex:1 1 auto; min-width:0; gap:10px; }
-      #topbarSchoolTitle { min-width:0; font-size:14px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
-      .topbar-user { flex:0 0 auto; gap:8px; margin-left:auto; }
-      .topbar-user .user-badge { max-width:42vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:6px 10px; }
-      .topbar-user .btn { min-height:40px; padding:8px 10px; white-space:nowrap; }
+      /* Header HP dua baris: sekolah di atas, identitas pengguna + tombol
+         di bawah. Nama tidak lagi disembunyikan pada layar sempit. */
+      .topbar {
+        height: auto;
+        min-height: 0;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) 10px max(12px, env(safe-area-inset-left, 0px));
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        align-items: center;
+      }
+      .topbar-left { min-width:0; gap:10px; }
+      #topbarSchoolTitle { min-width:0; font-size:14px; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+      .topbar-user, .student-top-actions {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+      }
+      .topbar-identity {
+        flex: 1 1 auto;
+        max-width: none;
+        min-height: 42px;
+        padding: 7px 11px;
+        border-radius: 12px;
+      }
+      .topbar-identity-text { flex-direction: column; align-items: flex-start; gap: 0; }
+      .topbar-identity-name { max-width: 100%; font-size: 13.5px; }
+      .topbar-identity-meta { max-width: 100%; font-size: 11.5px; }
+      .topbar-user .btn, .student-top-actions .btn {
+        flex: 0 0 auto;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px 10px;
+        white-space: nowrap;
+      }
+      .topbar .fullscreen-toggle-label { display: none; }
+      .student-top-school-wrap { width: 100%; }
+      .student-top-school-text { flex: 1 1 auto; }
+      #studentTopSchool { font-size: 14px !important; line-height: 1.35; white-space: normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+      #studentTopSub { white-space: normal; }
       .content-container { padding:16px 12px calc(96px + env(safe-area-inset-bottom, 0px)); }
       .exam-body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
       .gtka-view { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-width: 480px) {
-      .topbar-user .user-badge { display:none; }
-      .topbar-user .btn { font-size:0; }
-      .topbar-user .btn i { font-size:16px; }
+      .topbar-refresh-label, .topbar-logout-label { display: none; }
+      .topbar-user .btn, .student-top-actions .btn { font-size: 14px; }
+      .topbar-user .btn i, .student-top-actions .btn i { font-size: 16px; }
     }
     @media (max-width: 768px) {
       .exam-header { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 10px; padding:calc(8px + env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 8px max(10px, env(safe-area-inset-left, 0px)); }
@@ -1230,9 +1326,9 @@
     .gtka-nav-prev:disabled,.gtka-nav-next:disabled,.gtka-doubt-btn:disabled,.exam-prev-btn:disabled,.exam-next-btn:disabled{opacity:.42!important;filter:grayscale(.35);cursor:not-allowed!important;box-shadow:none!important}
     .exam-doubt-label{background:#facc15!important;color:#422006!important;border:2px solid #ca8a04}
     .exam-doubt-label:has(input:checked){background:#eab308!important;color:#111827!important;border-color:#854d0e;box-shadow:inset 0 0 0 2px #fef08a}
-    .gtka-grid-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55);padding:14px}
+    .gtka-grid-modal{position:fixed;top:var(--visual-top,0px);left:var(--visual-left,0px);width:var(--visual-vw,100vw);height:var(--visual-vh,100dvh);z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55);padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));box-sizing:border-box;overscroll-behavior:contain}
     .gtka-grid-modal.hidden{display:none!important}
-    .gtka-grid-box{background:#fff;border-radius:20px;padding:20px;width:min(560px,100%);max-height:min(86vh,760px);overflow:auto;box-shadow:0 24px 60px rgba(15,23,42,.35)}
+    .gtka-grid-box{background:#fff;border-radius:20px;padding:20px;width:min(560px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 24px 60px rgba(15,23,42,.35)}
     .gtka-question-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
     .gtka-question-grid button{min-height:54px;border-radius:14px;border:2px solid var(--border);background:#fff;font-weight:900;font-size:17px;cursor:pointer;position:relative}
     .gtka-question-grid button.answered{background:#dcfce7;border-color:#22c55e;color:#14532d}
@@ -1255,9 +1351,9 @@
     .gtka-selected-pair-image{margin-top:10px}.gtka-selected-pair-image:empty{display:none}
     .gtka-review-options{display:grid;gap:9px;margin:12px 0}.gtka-review-option{border:1px solid var(--border);border-radius:12px;padding:11px 12px;background:#f8fafc;min-width:0;overflow-wrap:anywhere}
     .gtka-feedback-images{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.gtka-feedback-images img{max-width:min(100%,220px);max-height:180px;object-fit:contain;border:1px solid var(--border);border-radius:10px;background:#fff}
-    .app-confirm-backdrop{position:fixed;inset:0;height:var(--visual-vh,100dvh);z-index:6000;display:flex;align-items:center;justify-content:center;padding:18px 14px calc(92px + env(safe-area-inset-bottom,0px));background:rgba(15,23,42,.62);backdrop-filter:blur(4px);overscroll-behavior:contain}
+    .app-confirm-backdrop{position:fixed;top:var(--visual-top,0px);left:var(--visual-left,0px);width:var(--visual-vw,100vw);height:var(--visual-vh,100dvh);z-index:6000;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));box-sizing:border-box;background:rgba(15,23,42,.62);backdrop-filter:blur(4px);overscroll-behavior:contain}
     .app-confirm-backdrop.hidden{display:none!important}
-    .app-confirm-box{width:min(100%,460px);max-height:calc(var(--visual-vh,100dvh) - 110px - env(safe-area-inset-bottom,0px));overflow-y:auto;background:#fff;border-radius:24px;padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 24px 60px rgba(15,23,42,.35);text-align:center;animation:appConfirmIn .22s ease-out}
+    .app-confirm-box{width:min(100%,460px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 24px 60px rgba(15,23,42,.35);text-align:center;animation:appConfirmIn .22s ease-out}
     @keyframes appConfirmIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
     .app-confirm-icon{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:#fef3c7;color:#b45309;box-shadow:inset 0 0 0 2px #fcd34d}
     .app-confirm-box.success .app-confirm-icon{background:#dcfce7;color:#15803d;box-shadow:inset 0 0 0 2px #86efac}
@@ -1435,12 +1531,12 @@
           <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div>
         </div>
         <div class="topbar-user">
-          <span class="user-badge" id="topbarTeacherName"><i class="fa-solid fa-user-shield"></i> Administrator</span>
+          <span class="user-badge topbar-identity" id="topbarTeacherName" title="Administrator"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
           <button type="button" class="btn btn-outline btn-sm fullscreen-toggle" onclick="toggleAppFullscreen()" aria-label="Layar Penuh" title="Layar Penuh">
             <i class="fa-solid fa-expand" aria-hidden="true"></i> <span class="fullscreen-toggle-label">Layar Penuh</span>
           </button>
-          <button class="btn btn-outline btn-sm" onclick="refreshTeacherData()" title="Muat Ulang Data">
-            <i class="fa-solid fa-arrows-rotate"></i> Segarkan
+          <button class="btn btn-outline btn-sm" onclick="refreshTeacherData()" title="Muat Ulang Data" aria-label="Segarkan data">
+            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> <span class="topbar-refresh-label">Segarkan</span>
           </button>
         </div>
       </header>
@@ -1456,7 +1552,7 @@
             </div>
             <div style="display:flex; gap:10px;">
               <button class="btn btn-primary" onclick="switchTeacherTab('tabWordImport')">
-                <i class="fa-solid fa-file-word"></i> Impor Soal Word
+                <i class="fa-solid fa-file-word"></i> Impor Soal Word &amp; Excel
               </button>
               <button class="btn btn-success" onclick="switchTeacherTab('tabExams')">
                 <i class="fa-solid fa-plus"></i> Buat Jadwal Ujian
@@ -2709,24 +2805,24 @@
        3. VIEW: DASHBOARD SISWA
        ===================================================================== -->
   <div id="studentDashboardView" class="hidden" style="min-height:100vh; background:var(--bg-body);">
-    <header class="topbar" style="background:var(--primary-dark); color:#fff; border:none;">
-      <div style="display:flex; align-items:center; gap:12px;">
-        <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; border-radius:8px; background:#fff; padding:3px;">
-        <div>
+    <header class="topbar student-topbar" style="background:var(--primary-dark); color:#fff; border:none;">
+      <div class="student-top-school-wrap">
+        <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
+        <div class="student-top-school-text">
           <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT PRO SEKOLAH</div>
           <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian</div>
         </div>
       </div>
-      <div class="student-top-actions" style="display:flex; align-items:center; gap:12px;">
-        <span id="studentProfileBadge" style="background:rgba(255,255,255,0.15); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:600;"></span>
+      <div class="student-top-actions">
+        <span id="studentProfileBadge" class="topbar-identity" style="background:rgba(255,255,255,0.15); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:600;" title="Siswa"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Siswa</span><span class="topbar-identity-meta">Peserta ujian</span></span></span>
         <button type="button" class="btn btn-outline btn-sm fullscreen-toggle" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.45);" onclick="toggleAppFullscreen()" aria-label="Layar Penuh" title="Layar Penuh">
           <i class="fa-solid fa-expand" aria-hidden="true"></i> <span class="fullscreen-toggle-label">Layar Penuh</span>
         </button>
-        <button class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" onclick="loadStudentDashboard()">
-          <i class="fa-solid fa-rotate"></i>
+        <button class="btn btn-outline btn-sm" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.3);" onclick="loadStudentDashboard()" title="Segarkan data" aria-label="Segarkan data">
+          <i class="fa-solid fa-rotate" aria-hidden="true"></i> <span class="topbar-refresh-label">Segarkan</span>
         </button>
-        <button class="btn btn-danger btn-sm" onclick="handleLogout()">
-          <i class="fa-solid fa-power-off"></i> Keluar
+        <button class="btn btn-danger btn-sm" onclick="handleLogout()" title="Keluar" aria-label="Keluar">
+          <i class="fa-solid fa-power-off" aria-hidden="true"></i> <span class="topbar-logout-label">Keluar</span>
         </button>
       </div>
     </header>
@@ -3016,11 +3112,51 @@
       }
     };
 
-    /* Viewport visual: menjaga modal tetap di area yang benar-benar terlihat
-       ketika toolbar bawah browser HP (mis. Brave) menutupi bagian layar. */
+    /* Viewport visual: modal mengikuti area yang benar-benar terlihat,
+       termasuk offset saat keyboard HP terbuka dan browser menggeser
+       visual viewport. Tinggi saja tidak cukup di Brave/Android. */
+    let _modalFocusScrollTimers = [];
+    function syncModalBodyLock() {
+      const anyOpen = ['universalModal', 'appConfirmModal', 'gtkaTimeoutModal', 'gtkaQuestionGridModal']
+        .some(id => {
+          const el = document.getElementById(id);
+          return Boolean(el && !el.classList.contains('hidden'));
+        });
+      document.body.classList.toggle('modal-open', anyOpen);
+    }
+    function scrollFocusedModalFieldIntoView() {
+      const field = document.activeElement;
+      if (!field || !field.matches || !field.matches('input, textarea, select, [contenteditable="true"]')) return;
+      const modal = field.closest('.modal-backdrop, .app-confirm-backdrop, .gtka-grid-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      const scroller = field.closest('.modal-body, .app-confirm-box, .gtka-grid-box');
+      if (!scroller) return;
+      const fieldRect = field.getBoundingClientRect();
+      const scrollerRect = scroller.getBoundingClientRect();
+      const margin = 14;
+      let delta = 0;
+      if (fieldRect.top < scrollerRect.top + margin) {
+        delta = fieldRect.top - scrollerRect.top - margin;
+      } else if (fieldRect.bottom > scrollerRect.bottom - margin) {
+        delta = fieldRect.bottom - scrollerRect.bottom + margin;
+      }
+      if (delta) scroller.scrollBy({ top: delta, behavior: 'auto' });
+    }
+    function scheduleFocusedModalFieldScroll() {
+      _modalFocusScrollTimers.forEach(timer => clearTimeout(timer));
+      _modalFocusScrollTimers = [40, 180, 420].map(delay =>
+        setTimeout(scrollFocusedModalFieldIntoView, delay));
+    }
     function updateVisualViewportHeight() {
-      const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-      if (h > 0) document.documentElement.style.setProperty('--visual-vh', h + 'px');
+      const vv = window.visualViewport;
+      const root = document.documentElement.style;
+      const h = vv ? vv.height : window.innerHeight;
+      const w = vv ? vv.width : window.innerWidth;
+      if (h > 0) root.setProperty('--visual-vh', h + 'px');
+      if (w > 0) root.setProperty('--visual-vw', w + 'px');
+      root.setProperty('--visual-top', (vv ? vv.offsetTop : 0) + 'px');
+      root.setProperty('--visual-left', (vv ? vv.offsetLeft : 0) + 'px');
+      scheduleFocusedModalFieldScroll();
     }
     updateVisualViewportHeight();
     window.addEventListener('resize', updateVisualViewportHeight);
@@ -3029,6 +3165,12 @@
       window.visualViewport.addEventListener('resize', updateVisualViewportHeight);
       window.visualViewport.addEventListener('scroll', updateVisualViewportHeight);
     }
+    document.addEventListener('focusin', event => {
+      if (event.target && event.target.closest &&
+          event.target.closest('.modal-backdrop, .app-confirm-backdrop, .gtka-grid-modal')) {
+        scheduleFocusedModalFieldScroll();
+      }
+    });
 
     /* Layar penuh hanya boleh diminta dari gestur ketukan pengguna.
        Transisi yang diminta aplikasi sendiri tidak boleh dihitung pelanggaran. */
@@ -3142,6 +3284,20 @@
     /**
      * Format teks soal dengan dukungan tag aman (<b>, <i>, <u>, <br>, <ul>, <ol>, <li>)
      */
+    function renderTopbarIdentity(elementId, iconClass, name, meta) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const cleanName = String(name || '').trim() || 'Pengguna';
+      const cleanMeta = String(meta || '').trim();
+      el.title = cleanMeta ? cleanName + ' • ' + cleanMeta : cleanName;
+      el.setAttribute('aria-label', el.title);
+      el.innerHTML = '<i class="fa-solid ' + iconClass + '" aria-hidden="true"></i>' +
+        '<span class="topbar-identity-text">' +
+          '<span class="topbar-identity-name">' + escapeHtml(cleanName) + '</span>' +
+          (cleanMeta ? '<span class="topbar-identity-meta">' + escapeHtml(cleanMeta) + '</span>' : '') +
+        '</span>';
+    }
+
     function hasArabicText(str) {
       return /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/.test(String(str || ''));
     }
@@ -3838,6 +3994,9 @@
         document.getElementById('studentDashboardView').classList.add('hidden');
         document.getElementById('examRunnerView').classList.add('hidden');
         document.getElementById('gtkaView').classList.add('hidden');
+        ['universalModal', 'appConfirmModal', 'gtkaTimeoutModal', 'gtkaQuestionGridModal']
+          .forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+        syncModalBodyLock();
         document.getElementById('loginView').classList.remove('hidden');
         document.getElementById('loginPassword').value = '';
       } finally {
@@ -3860,7 +4019,12 @@
         const isProctor = Boolean(proctorInfo);
         const isAdmin = !isProctor && (STATE.session.IsAdmin !== false);
         const roleLabel = isProctor ? ('Pengawas Ruang' + (proctorInfo.RoomName ? ' - ' + proctorInfo.RoomName : '')) : (isAdmin ? 'Administrator' : 'Guru Mapel');
-        document.getElementById('topbarTeacherName').innerHTML = `<i class="fa-solid fa-user-tie"></i> ${escapeHtml(STATE.session.FullName)} (${escapeHtml(roleLabel)})`;
+        renderTopbarIdentity(
+          'topbarTeacherName',
+          'fa-user-tie',
+          STATE.session.FullName || STATE.session.Username || 'Guru',
+          [roleLabel, STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • ')
+        );
         const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
         document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
           const t = btn.getAttribute('data-tab');
@@ -3889,6 +4053,13 @@
         document.getElementById('teacherAppView').classList.add('hidden');
         document.getElementById('examRunnerView').classList.add('hidden');
         document.getElementById('studentDashboardView').classList.remove('hidden');
+        renderTopbarIdentity(
+          'studentProfileBadge',
+          'fa-user-graduate',
+          STATE.session.FullName || STATE.session.Username || 'Siswa',
+          [STATE.session.ClassName ? 'Kelas ' + STATE.session.ClassName : 'Siswa',
+           STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • ')
+        );
         loadStudentDashboard();
       }
     }
@@ -4186,11 +4357,13 @@
       box.classList.toggle('modal-lg', isLarge);
       updateVisualViewportHeight();
       document.getElementById('universalModal').classList.remove('hidden');
+      syncModalBodyLock();
       document.getElementById('universalModalBody').scrollTop = 0;
     }
 
     function closeUniversalModal() {
       document.getElementById('universalModal').classList.add('hidden');
+      syncModalBodyLock();
     }
 
     /* Label yang dilihat siswa selalu mengikuti posisi layar (A, B, C, ...),
@@ -4270,6 +4443,7 @@
       const modal = document.getElementById('appConfirmModal');
       if (!modal || modal.classList.contains('hidden')) return;
       modal.classList.add('hidden');
+      syncModalBodyLock();
       document.removeEventListener('keydown', handleAppConfirmKeydown, true);
       const resolve = _appConfirmResolver;
       _appConfirmResolver = null;
@@ -4329,6 +4503,7 @@
       _appConfirmPreviousFocus = document.activeElement;
       updateVisualViewportHeight();
       modal.classList.remove('hidden');
+      syncModalBodyLock();
       document.addEventListener('keydown', handleAppConfirmKeydown, true);
       return new Promise(resolve => {
         _appConfirmResolver = resolve;
@@ -6920,7 +7095,13 @@
       applySchoolBranding();
 
       const st = res.student;
-      document.getElementById('studentProfileBadge').innerHTML = `<i class="fa-solid fa-user-graduate"></i> ${escapeHtml(st.FullName)} (${escapeHtml(st.ClassName)})`;
+      renderTopbarIdentity(
+        'studentProfileBadge',
+        'fa-user-graduate',
+        st.FullName || (STATE.session && STATE.session.Username) || 'Siswa',
+        [st.ClassName ? 'Kelas ' + st.ClassName : 'Siswa',
+         STATE.session && STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • ')
+      );
       document.getElementById('studentWelcomeTitle').textContent = `Selamat Datang, ${st.FullName}!`;
       document.getElementById('studentWelcomeMeta').textContent = `NIS: ${st.NIS} • Kelas: ${st.ClassName} • Silakan pilih ujian yang sedang aktif di bawah ini.`;
 
@@ -9648,7 +9829,9 @@
       document.getElementById('gtkaTimeoutStatus').textContent = statusText;
       document.getElementById('gtkaTimeoutRetry').classList.toggle('hidden', !canRetry);
       document.getElementById('gtkaTimeoutBack').classList.toggle('hidden', !canRetry);
+      updateVisualViewportHeight();
       modal.classList.remove('hidden');
+      syncModalBodyLock();
       if (canRetry) {
         setTimeout(function(){
           const btn = document.getElementById('gtkaTimeoutRetry');
@@ -9659,6 +9842,7 @@
     function gtkaHideTimeoutModal() {
       const modal = document.getElementById('gtkaTimeoutModal');
       if (modal) modal.classList.add('hidden');
+      syncModalBodyLock();
     }
     document.addEventListener('DOMContentLoaded', function() {
       const retry = document.getElementById('gtkaTimeoutRetry');
@@ -10550,13 +10734,16 @@
         });
         grid.appendChild(btn);
       });
+      updateVisualViewportHeight();
       modal.classList.remove('hidden');
+      syncModalBodyLock();
       const active = grid.querySelector('button.active');
       if (active) setTimeout(function(){ active.focus({preventScroll:true}); }, 30);
     }
     function gtkaCloseQuestionGrid() {
       const modal = document.getElementById('gtkaQuestionGridModal');
       if (modal) modal.classList.add('hidden');
+      syncModalBodyLock();
     }
     document.addEventListener('keydown', function(event) {
       if (event.key === 'Escape') gtkaCloseQuestionGrid();
