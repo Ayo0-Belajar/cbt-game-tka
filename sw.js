@@ -1,7 +1,7 @@
 /* CBT Pro Game TKA service worker.
    Hanya app shell + aset CDN statis yang di-cache.
    Respons Supabase/RPC, token, jawaban, dan data siswa TIDAK pernah di-cache. */
-const CACHE_VERSION = 'cbt-game-tka-v1';
+const CACHE_VERSION = 'cbt-game-tka-v2-audit-20261218';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
@@ -24,8 +24,13 @@ const CDN_HOSTS = new Set([
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .catch(() => undefined) // instalasi tidak gagal total bila satu aset hilang
+      .then((cache) => Promise.allSettled(APP_SHELL.map((url) => cache.add(url))))
+      .then((results) => {
+        // index/manifest wajib; ikon yang hilang tidak menggagalkan instalasi.
+        if (results[1].status === 'rejected' || results[2].status === 'rejected') {
+          throw new Error('App shell utama gagal di-cache.');
+        }
+      })
   );
 });
 
@@ -61,17 +66,6 @@ async function networkFirst(request) {
   }
 }
 
-async function cacheFirst(request) {
-  const cached = await caches.match(request);
-  if (cached) return cached;
-  const response = await fetch(request);
-  if (response && (response.ok || response.type === 'opaque')) {
-    const cache = await caches.open(RUNTIME_CACHE);
-    cache.put(request, response.clone());
-  }
-  return response;
-}
-
 async function staleWhileRevalidate(request) {
   const cache = await caches.open(RUNTIME_CACHE);
   const cached = await cache.match(request);
@@ -94,7 +88,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.origin === self.location.origin) {
-    event.respondWith(cacheFirst(request));
+    event.respondWith(staleWhileRevalidate(request));
     return;
   }
   if (CDN_HOSTS.has(url.hostname)) {
