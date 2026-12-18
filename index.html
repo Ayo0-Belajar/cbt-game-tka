@@ -2907,8 +2907,9 @@
       const pos = ['top', 'bottom', 'left', 'right'].includes(String(imgPos || '').toLowerCase()) ? String(imgPos).toLowerCase() : 'bottom';
       const scrCls = getScriptClass(qText);
       const txtHtml = `<div class="q-layout-txt ${scrCls}" dir="auto">${formatRichText(qText) || ''}</div>`;
-      if (!qImgUrl) return txtHtml;
-      const imgHtml = `<div class="q-layout-img"><img src="${escapeHtml(qImgUrl)}" alt="Gambar Soal" class="q-image-preview" ${imgStyle ? `style="${imgStyle}"` : ''}></div>`;
+      const safeQImg = safeImageSrc(qImgUrl);
+      if (!safeQImg) return txtHtml;
+      const imgHtml = `<div class="q-layout-img"><img src="${escapeHtml(safeQImg)}" alt="Gambar Soal" class="q-image-preview" ${imgStyle ? `style="${imgStyle}"` : ''}></div>`;
       return `<div class="q-layout-wrap pos-${pos}">${txtHtml}${imgHtml}</div>`;
     }
 
@@ -2971,19 +2972,94 @@
       return await resp.json();
     }
 
+    // Upload gambar tanpa Storage anon: browser memperkecil gambar menjadi
+    // data URL PNG/JPEG/WebP kecil, lalu RPC yang sudah memeriksa sesi dan
+    // otorisasi objek memvalidasi ulang tipe, ukuran, dan magic bytes.
+    const IMAGE_UPLOAD_LIMITS = {
+      question: { maxWidth: 1600, maxHeight: 1600, maxBytes: 360 * 1024, label: 'Gambar soal' },
+      option: { maxWidth: 1024, maxHeight: 1024, maxBytes: 240 * 1024, label: 'Gambar opsi' },
+      word: { maxWidth: 1024, maxHeight: 1024, maxBytes: 240 * 1024, label: 'Gambar Word' }
+    };
+
+    function isSafeImageDataUrl(value) {
+      return /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/i.test(String(value || '').trim());
+    }
+
+    function safeImageSrc(value) {
+      const v = String(value || '').trim();
+      return (/^https:\/\/[^\s"'<>]+$/i.test(v) || isSafeImageDataUrl(v)) ? v : '';
+    }
+
+    function canvasToBlobAsync(canvas, type, quality) {
+      return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+    }
+
+    async function compressImageUpload(file, limits) {
+      const allowed = ['image/png', 'image/jpeg', 'image/webp'];
+      if (!file || !allowed.includes(String(file.type || '').toLowerCase())) {
+        throw new Error('Format tidak didukung. Gunakan PNG, JPG, atau WebP (SVG/GIF tidak diterima).');
+      }
+      if (file.size > 12 * 1024 * 1024) {
+        throw new Error('File terlalu besar (maksimal 12 MB sebelum diperkecil).');
+      }
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        let bitmap;
+        try {
+          bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+        } catch (e) {
+          bitmap = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Gambar tidak dapat dibaca. Coba file PNG/JPG/WebP lain.'));
+            img.src = objectUrl;
+          });
+        }
+        const srcW = bitmap.naturalWidth || bitmap.width;
+        const srcH = bitmap.naturalHeight || bitmap.height;
+        if (!srcW || !srcH) throw new Error('Dimensi gambar tidak valid.');
+        let scale = Math.min(1, limits.maxWidth / srcW, limits.maxHeight / srcH);
+        for (let attempt = 0; attempt < 9; attempt++) {
+          const w = Math.max(1, Math.round(srcW * scale));
+          const h = Math.max(1, Math.round(srcH * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(bitmap, 0, 0, w, h);
+          // WebP mempertahankan transparansi dan kecil; browser lama yang
+          // mengembalikan PNG tetap diterima server selama di bawah batas.
+          const webpBlob = await canvasToBlobAsync(canvas, 'image/webp', 0.88);
+          const pngBlob = await canvasToBlobAsync(canvas, 'image/png');
+          const candidates = [webpBlob, pngBlob].filter(b => b && ['image/webp', 'image/png'].includes(b.type));
+          let blob = candidates.sort((a, b) => a.size - b.size)[0] || null;
+          if (blob && blob.size <= limits.maxBytes) {
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = reject;
+              reader.readAsDataURL(blob);
+            });
+            if (!isSafeImageDataUrl(dataUrl)) throw new Error('Hasil kompres gambar tidak valid.');
+            return { dataUrl, width: w, height: h, bytes: blob.size, mimeType: blob.type };
+          }
+          scale *= 0.78;
+        }
+        throw new Error(limits.label + ' masih terlalu besar setelah diperkecil. Coba gambar yang lebih sederhana.');
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+
+    // Nama lama dipertahankan untuk parser Word. Fungsi ini TIDAK mengunggah
+    // ke Storage; hasilnya data URL kecil yang disimpan lewat RPC terautorisasi.
     async function uploadBinaryToSupabase(uint8Arr, mimeType = 'image/png', prefix = 'img_') {
-      // Slice 2A: upload langsung dengan anon key dinonaktifkan. Arsitektur
-      // statis ini tidak memiliki endpoint service-role/Supabase Auth untuk
-      // signed upload yang aman, jadi gagal tertutup dan arahkan ke URL manual.
-      const allowed = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
       const mime = String(mimeType || '').toLowerCase();
-      if (!allowed.includes(mime)) {
-        throw new Error('Format gambar tidak didukung. Gunakan PNG, JPG, GIF, atau WebP melalui URL HTTPS.');
+      if (!uint8Arr || uint8Arr.byteLength > 12 * 1024 * 1024) {
+        throw new Error('Ukuran gambar melebihi batas 12 MB sebelum diperkecil.');
       }
-      if (!uint8Arr || uint8Arr.byteLength > 2 * 1024 * 1024) {
-        throw new Error('Ukuran gambar melebihi batas 2 MB.');
-      }
-      throw new Error('Upload gambar langsung dinonaktifkan demi keamanan. Unggah gambar melalui dashboard Supabase oleh pemilik proyek, lalu tempel URL HTTPS gambar pada kolom URL.');
+      const blob = new Blob([uint8Arr], { type: mime });
+      const result = await compressImageUpload(blob, IMAGE_UPLOAD_LIMITS.word);
+      return result.dataUrl;
     }
 
     async function uploadBase64ToSupabase(base64Str, mimeType = 'image/png', prefix = 'img_') {
@@ -3116,7 +3192,8 @@
             const mFile = zip.file('word/' + target.replace(/^\/+/, ''));
             if (mFile) {
               const bytes = await mFile.async('uint8array');
-              const mime = target.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg';
+              const lowerTarget = target.toLowerCase();
+              const mime = lowerTarget.endsWith('.png') ? 'image/png' : (lowerTarget.endsWith('.webp') ? 'image/webp' : ((lowerTarget.endsWith('.jpg') || lowerTarget.endsWith('.jpeg')) ? 'image/jpeg' : ''));
               try {
                 relMap[id] = await uploadBinaryToDriveGAS(bytes, mime, 'word_img_');
               } catch (e) {
@@ -3235,7 +3312,7 @@
         item.isValid = item.errors.length === 0;
         return item;
       });
-      return { success: true, totalRead: questions.length, validCount: questions.filter(q => q.isValid).length, invalidCount: questions.filter(q => !q.isValid).length, omittedImages, message: omittedImages ? (omittedImages + ' gambar Word tidak diunggah karena upload langsung dinonaktifkan; tambahkan URL HTTPS gambar secara manual.') : '', questions };
+      return { success: true, totalRead: questions.length, validCount: questions.filter(q => q.isValid).length, invalidCount: questions.filter(q => !q.isValid).length, omittedImages, message: omittedImages ? (omittedImages + ' gambar Word dilewati karena formatnya bukan PNG/JPG/WebP atau terlalu besar; tambahkan gambar dari editor soal atau URL HTTPS.') : '', questions };
     }
 
     async function callBackend(funcName, args = [], loadingMsg = 'Memuat data...') {
@@ -3253,24 +3330,9 @@
           return res;
         }
 
-        // Logo/kop sekolah dikirim sebagai data URL kecil yang sudah
-        // dikompres di browser; RPC saveSchoolSettings (khusus admin)
+        // Logo/kop serta gambar soal/opsi dikirim sebagai data URL kecil
+        // hasil kompres browser. RPC memeriksa sesi/otorisasi dan server
         // memvalidasi tipe, magic bytes, dan ukuran sebelum menyimpan.
-        if (funcName === 'saveQuestionItem' && args[1]) {
-          if (args[1].questionImageBase64) {
-            args[1].QuestionImageURL = await uploadBase64ToSupabase(args[1].questionImageBase64, args[1].questionImageMime || 'image/png', 'q_img_');
-            delete args[1].questionImageBase64; delete args[1].questionImageMime;
-          }
-          if (Array.isArray(args[1].Options)) {
-            for (const o of args[1].Options) {
-              if (o.imageBase64) {
-                o.OptionImageURL = await uploadBase64ToSupabase(o.imageBase64, o.imageMime || 'image/png', 'opt_');
-                delete o.imageBase64; delete o.imageMime;
-              }
-            }
-          }
-        }
-
         const res = await callSupabaseRpc(funcName, args);
         if (loadingMsg) hideLoading();
         return res;
@@ -3616,7 +3678,7 @@
     }
 
     function isSchoolImageDataUrl(value) {
-      return /^data:image\/(png|jpeg|webp);base64,/i.test(String(value || ''));
+      return isSafeImageDataUrl(value);
     }
 
     function setSchoolImageFormValue(kind, value) {
@@ -3661,59 +3723,8 @@
       showToast(SCHOOL_IMAGE_LIMITS[kind].label + ' akan dihapus setelah identitas disimpan.', 'success');
     }
 
-    function canvasToBlobAsync(canvas, type, quality) {
-      return new Promise(resolve => canvas.toBlob(resolve, type, quality));
-    }
-
     async function compressSchoolImage(file, kind) {
-      const limits = SCHOOL_IMAGE_LIMITS[kind];
-      const allowed = ['image/png', 'image/jpeg', 'image/webp'];
-      if (!allowed.includes(String(file.type || '').toLowerCase())) {
-        throw new Error('Format tidak didukung. Gunakan PNG, JPG, atau WebP (SVG/GIF tidak diterima).');
-      }
-      if (file.size > 12 * 1024 * 1024) {
-        throw new Error('File terlalu besar (maksimal 12 MB sebelum diperkecil).');
-      }
-      let bitmap;
-      const objectUrl = URL.createObjectURL(file);
-      try {
-        bitmap = await new Promise((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => resolve(img);
-          img.onerror = () => reject(new Error('Gambar tidak dapat dibaca. Coba file PNG/JPG/WebP lain.'));
-          img.src = objectUrl;
-        });
-        const srcW = bitmap.naturalWidth || bitmap.width;
-        const srcH = bitmap.naturalHeight || bitmap.height;
-        if (!srcW || !srcH) throw new Error('Dimensi gambar tidak valid.');
-        let scale = Math.min(1, limits.maxWidth / srcW, limits.maxHeight / srcH);
-        for (let attempt = 0; attempt < 8; attempt++) {
-          const w = Math.max(1, Math.round(srcW * scale));
-          const h = Math.max(1, Math.round(srcH * scale));
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(bitmap, 0, 0, w, h);
-          // WebP mempertahankan transparansi dan kecil; sebagian browser
-          // lama mengembalikan PNG, itu tetap diterima server.
-          let blob = await canvasToBlobAsync(canvas, 'image/webp', 0.88);
-          if (!blob || blob.type !== 'image/webp') blob = await canvasToBlobAsync(canvas, 'image/png');
-          if (blob && blob.size <= limits.maxBytes) {
-            const dataUrl = await new Promise((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onload = () => resolve(String(reader.result || ''));
-              reader.onerror = reject;
-              reader.readAsDataURL(blob);
-            });
-            if (!isSchoolImageDataUrl(dataUrl)) throw new Error('Hasil kompres gambar tidak valid.');
-            return { dataUrl, width: w, height: h, bytes: blob.size, mimeType: blob.type };
-          }
-          scale *= 0.78;
-        }
-        throw new Error('Gambar masih terlalu besar setelah diperkecil. Coba gambar yang lebih sederhana.');
-      } finally {
-        URL.revokeObjectURL(objectUrl);
-      }
+      return await compressImageUpload(file, SCHOOL_IMAGE_LIMITS[kind]);
     }
 
     async function handleSchoolImageFileInput(kind, input) {
@@ -4371,8 +4382,8 @@
 
       tbody.innerHTML = STATE.questionsList.map((q, idx) => {
         const keyDisplay = typeof q.AnswerKey === 'object' ? JSON.stringify(q.AnswerKey) : String(q.AnswerKey);
-        const imgThumb = q.QuestionImageURL
-          ? `<img src="${escapeHtml(q.QuestionImageURL)}" alt="Gambar Soal" style="max-height:70px; border-radius:6px; margin-top:6px; display:block; border:1px solid var(--border);">`
+        const imgThumb = safeImageSrc(q.QuestionImageURL)
+          ? `<img src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar Soal" style="max-height:70px; border-radius:6px; margin-top:6px; display:block; border:1px solid var(--border);">`
           : '';
         return `
           <tr>
@@ -4414,6 +4425,111 @@
       updateRealtimeQuestionPreview();
     }
 
+
+    /* Gambar soal/opsi di editor: file dari HP dikompres di browser menjadi
+       data URL kecil. Gambar lama yang tidak disentuh dipertahankan; tombol
+       Hapus adalah satu-satunya cara mengosongkan gambar upload lama. */
+    const questionImageEditor = { pending: null, removed: false, original: '' };
+
+    function getQuestionImageEditorValue() {
+      if (questionImageEditor.pending) return questionImageEditor.pending.dataUrl;
+      if (questionImageEditor.removed) return '';
+      const urlEl = document.getElementById('mdlQImageUrl');
+      const urlValue = urlEl ? urlEl.value.trim() : '';
+      if (urlValue) return urlValue;
+      return isSafeImageDataUrl(questionImageEditor.original) ? questionImageEditor.original : '';
+    }
+
+    function refreshQuestionImageEditorPreview(statusText) {
+      const value = getQuestionImageEditorValue();
+      const wrap = document.getElementById('mdlQImagePreviewWrap');
+      const img = document.getElementById('mdlQImagePreview');
+      const status = document.getElementById('mdlQImageStatus');
+      const src = safeImageSrc(value);
+      if (img) {
+        if (src) img.src = src; else img.removeAttribute('src');
+      }
+      if (wrap) wrap.classList.toggle('hidden', !src);
+      if (status) {
+        status.textContent = statusText !== undefined ? statusText
+          : (isSafeImageDataUrl(value) ? 'Gambar upload tersimpan. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.'
+            : (src ? 'Gambar dari URL HTTPS.' : (value ? 'URL harus diawali https:// atau upload PNG/JPG/WebP dari HP.' : '')));
+      }
+    }
+
+    function handleQuestionImageUrlInput() {
+      const urlEl = document.getElementById('mdlQImageUrl');
+      if (urlEl && urlEl.value.trim()) {
+        questionImageEditor.pending = null;
+        questionImageEditor.removed = false;
+        const fileEl = document.getElementById('mdlQImageFile');
+        if (fileEl) fileEl.value = '';
+      }
+      refreshQuestionImageEditorPreview();
+      updateRealtimeQuestionPreview();
+    }
+
+    async function handleQuestionImageFileInput(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      try {
+        showLoading('Memperkecil gambar soal...');
+        const result = await compressImageUpload(file, IMAGE_UPLOAD_LIMITS.question);
+        questionImageEditor.pending = result;
+        questionImageEditor.removed = false;
+        const urlEl = document.getElementById('mdlQImageUrl');
+        if (urlEl) urlEl.value = '';
+        refreshQuestionImageEditorPreview('Siap disimpan: ' + result.width + '×' + result.height + ' px, ' + Math.max(1, Math.round(result.bytes / 1024)) + ' KB.');
+        updateRealtimeQuestionPreview();
+        showToast('Gambar soal siap. Tekan Simpan Butir Soal untuk menyimpannya.', 'success');
+      } catch (err) {
+        questionImageEditor.pending = null;
+        input.value = '';
+        refreshQuestionImageEditorPreview();
+        showToast((err && err.message) ? err.message : 'Gambar soal gagal diproses.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function removeQuestionImage() {
+      questionImageEditor.pending = null;
+      questionImageEditor.removed = true;
+      const urlEl = document.getElementById('mdlQImageUrl');
+      const fileEl = document.getElementById('mdlQImageFile');
+      if (urlEl) urlEl.value = '';
+      if (fileEl) fileEl.value = '';
+      refreshQuestionImageEditorPreview('Gambar soal akan dihapus setelah soal disimpan.');
+      updateRealtimeQuestionPreview();
+      showToast('Gambar soal akan dihapus setelah soal disimpan.', 'success');
+    }
+
+    async function handleOptionImageFileInput(input, idx) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      syncEditorDOMToOptionsState();
+      try {
+        showLoading('Memperkecil gambar opsi...');
+        const result = await compressImageUpload(file, IMAGE_UPLOAD_LIMITS.option);
+        if (!window._editorCurrentOptions[idx]) throw new Error('Baris opsi tidak ditemukan.');
+        window._editorCurrentOptions[idx].OptionImageURL = result.dataUrl;
+        renderEditorOptionsRows();
+        showToast('Gambar opsi siap (' + result.width + '×' + result.height + ' px, ' + Math.max(1, Math.round(result.bytes / 1024)) + ' KB). Tekan Simpan Butir Soal.', 'success');
+      } catch (err) {
+        input.value = '';
+        showToast((err && err.message) ? err.message : 'Gambar opsi gagal diproses.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function removeOptionImage(idx) {
+      syncEditorDOMToOptionsState();
+      if (window._editorCurrentOptions[idx]) window._editorCurrentOptions[idx].OptionImageURL = '';
+      renderEditorOptionsRows();
+      showToast('Gambar opsi akan dihapus setelah soal disimpan.', 'success');
+    }
+
     function openQuestionModal(questionId = '') {
       if (STATE.master.banks.length === 0) {
         showToast('Buat Bank Soal terlebih dahulu sebelum menambahkan butir soal.', 'warning');
@@ -4439,6 +4555,9 @@
         ]
       };
 
+      questionImageEditor.pending = null;
+      questionImageEditor.removed = false;
+      questionImageEditor.original = q.QuestionImageURL || '';
       const bankOpts = STATE.master.banks.map(b =>
         `<option value="${b.BankID}" ${String(q.BankID) === String(b.BankID) ? 'selected' : ''}>${escapeHtml(b.BankTitle)} (${escapeHtml(b.SubjectName)})</option>`
       ).join('');
@@ -4504,14 +4623,15 @@
 
         <div class="form-grid" style="align-items:end; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border); margin-bottom:16px;">
           <div class="form-group" style="margin:0;">
-            <label>URL Gambar Soal (Atau Unggah File Gambar di Sebelah Kanan)</label>
-            <input type="text" id="mdlQImageUrl" class="form-control" oninput="updateRealtimeQuestionPreview()" value="${escapeHtml(q.QuestionImageURL || '')}" placeholder="https://...">
+            <label>URL Gambar Soal HTTPS (Opsional)</label>
+            <input type="text" id="mdlQImageUrl" class="form-control" oninput="handleQuestionImageUrlInput()" value="${escapeHtml(/^https:\/\//i.test(q.QuestionImageURL || '') ? q.QuestionImageURL : '')}" placeholder="${isSafeImageDataUrl(q.QuestionImageURL) ? 'Gambar upload tersimpan — kosongkan untuk mempertahankannya' : 'https://... atau upload dari HP'}">
           </div>
           <div class="form-group" style="margin:0;">
-            <label>Gambar Soal — upload langsung dinonaktifkan, gunakan URL HTTPS</label>
-            <input type="file" id="mdlQImageFile" class="form-control" accept="image/*">
+            <label>Upload Gambar Soal dari HP (PNG/JPG/WebP)</label>
+            <input type="file" id="mdlQImageFile" class="form-control" accept="image/png,image/jpeg,image/webp" onchange="handleQuestionImageFileInput(this)">
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Otomatis diperkecil maks. 1600×1600 px dan ±360 KB.</div>
           </div>
-                  <div class="form-group" style="margin:0;">
+          <div class="form-group" style="margin:0;">
             <label>Posisi Gambar Soal Utama</label>
             <select id="mdlQImagePosition" class="form-control" onchange="updateRealtimeQuestionPreview()">
               <option value="bottom" ${(q.ImagePosition || 'bottom') === 'bottom' ? 'selected' : ''}>Di Bawah Teks Soal</option>
@@ -4519,6 +4639,12 @@
               <option value="left" ${q.ImagePosition === 'left' ? 'selected' : ''}>Di Samping Kiri Teks</option>
               <option value="right" ${q.ImagePosition === 'right' ? 'selected' : ''}>Di Samping Kanan Teks</option>
             </select>
+          </div>
+          <div id="mdlQImagePreviewWrap" class="form-group ${safeImageSrc(q.QuestionImageURL) ? '' : 'hidden'}" style="margin:0;">
+            <label>Pratinjau Gambar Soal</label>
+            <img id="mdlQImagePreview" src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Pratinjau gambar soal" style="max-width:100%; max-height:180px; display:block; border-radius:8px; border:1px solid var(--border); margin-bottom:6px;">
+            <div id="mdlQImageStatus" style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">${isSafeImageDataUrl(q.QuestionImageURL) ? 'Gambar upload tersimpan. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.' : (safeImageSrc(q.QuestionImageURL) ? 'Gambar dari URL HTTPS.' : '')}</div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="removeQuestionImage()"><i class="fa-solid fa-trash"></i> Hapus Gambar Soal</button>
           </div>
         </div>
 
@@ -4560,6 +4686,7 @@
     }
 
     function handleEditorQuestionTypeChange() {
+      syncEditorDOMToOptionsState();
       const qType = document.getElementById('mdlQType').value;
       document.getElementById('mdlScoringModeWrap').classList.toggle('hidden', qType !== 'PGK');
       const optCard = document.getElementById('mdlOptionsCard');
@@ -4571,23 +4698,26 @@
         renderEditorOptionsRows();
         return;
       }
-      if (qType === 'PG' || qType === 'PGK') {
-        if (window._editorCurrentOptions.length < 4) {
-          window._editorCurrentOptions = ['A', 'B', 'C', 'D'].map((lbl, i) => ({
-            OptionLabel: lbl, OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: i === 0 ? 'TRUE' : 'FALSE'
-          }));
-        }
-      } else if (qType === 'MENJODOHKAN') {
-        window._editorCurrentOptions = [
-          { OptionLabel: '1', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'TRUE' },
-          { OptionLabel: '2', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'TRUE' },
-          { OptionLabel: '3', OptionText: '', OptionImageURL: '', PairText: '', IsCorrect: 'TRUE' }
-        ];
-      } else if (qType === 'BENAR_SALAH') {
-        window._editorCurrentOptions = [
-          { OptionLabel: '1', OptionText: '', OptionImageURL: '', PairText: 'BENAR', IsCorrect: 'TRUE' },
-          { OptionLabel: '2', OptionText: '', OptionImageURL: '', PairText: 'SALAH', IsCorrect: 'FALSE' }
-        ];
+      const oldOptions = window._editorCurrentOptions || [];
+      const count = qType === 'BENAR_SALAH' ? Math.max(2, oldOptions.length || 2)
+        : (qType === 'MENJODOHKAN' ? Math.max(3, oldOptions.length || 3) : Math.max(4, oldOptions.length || 4));
+      window._editorCurrentOptions = Array.from({ length: count }, (_, i) => {
+        const old = oldOptions[i] || {};
+        const label = (qType === 'PG' || qType === 'PGK') ? String.fromCharCode(65 + i) : String(i + 1);
+        return {
+          OptionLabel: label,
+          OptionText: old.OptionText || '',
+          OptionImageURL: old.OptionImageURL || '',
+          PairText: qType === 'BENAR_SALAH'
+            ? (String(old.PairText || '').toUpperCase() === 'SALAH' ? 'SALAH' : 'BENAR')
+            : (qType === 'MENJODOHKAN' ? (old.PairText || '') : ''),
+          IsCorrect: qType === 'MENJODOHKAN' || qType === 'BENAR_SALAH'
+            ? (qType === 'BENAR_SALAH' && String(old.PairText || '').toUpperCase() === 'SALAH' ? 'FALSE' : 'TRUE')
+            : (old.IsCorrect !== undefined ? old.IsCorrect : (i === 0 ? 'TRUE' : 'FALSE'))
+        };
+      });
+      if (qType === 'PG' && !window._editorCurrentOptions.some(o => String(o.IsCorrect).toUpperCase() === 'TRUE' || o.IsCorrect === true)) {
+        window._editorCurrentOptions[0].IsCorrect = 'TRUE';
       }
       renderEditorOptionsRows();
     }
@@ -4629,7 +4759,11 @@
       rows.forEach((row, idx) => {
         const label = (qType === 'PG' || qType === 'PGK') ? String.fromCharCode(65 + idx) : String(idx + 1);
         const text = row.querySelector('.opt-text-input').value;
-        const imgUrl = row.querySelector('.opt-img-url').value;
+        const imgUrlInput = row.querySelector('.opt-img-url').value.trim();
+        const previousImg = (window._editorCurrentOptions[idx] || {}).OptionImageURL || '';
+        // Input URL sengaja dikosongkan untuk gambar upload lama agar data
+        // URL besar tidak memenuhi form; pertahankan selama tidak dihapus.
+        const imgUrl = imgUrlInput || (isSafeImageDataUrl(previousImg) ? previousImg : '');
         let pairText = '';
         let isCorrect = 'FALSE';
 
@@ -4741,9 +4875,16 @@
               <button type="button" class="btn btn-danger btn-sm" onclick="removeEditorOptionRow(${idx})"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
-              <input type="text" class="form-control opt-img-url" oninput="updateRealtimeQuestionPreview()" value="${escapeHtml(o.OptionImageURL || '')}" placeholder="URL Gambar Opsi ${label} (Opsional)" style="font-size:12px; padding:6px 10px;">
-              <input type="file" class="form-control opt-img-file" accept="image/*" style="font-size:12px; padding:5px;">
+              <input type="text" class="form-control opt-img-url" oninput="updateRealtimeQuestionPreview()" value="${escapeHtml(/^https:\/\//i.test(o.OptionImageURL || '') ? o.OptionImageURL : '')}" placeholder="${isSafeImageDataUrl(o.OptionImageURL) ? 'Gambar upload tersimpan — kosongkan untuk mempertahankannya' : 'URL HTTPS Gambar Opsi ' + label + ' (Opsional)'}" style="font-size:12px; padding:6px 10px;">
+              <input type="file" class="form-control opt-img-file" accept="image/png,image/jpeg,image/webp" onchange="handleOptionImageFileInput(this, ${idx})" style="font-size:12px; padding:5px;">
             </div>
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Upload PNG/JPG/WebP dari HP; otomatis diperkecil maks. 1024×1024 px dan ±240 KB.</div>
+            ${safeImageSrc(o.OptionImageURL) ? `
+            <div style="margin-top:8px;">
+              <img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Pratinjau gambar opsi ${label}" style="max-width:100%; max-height:140px; display:block; border-radius:8px; border:1px solid var(--border); margin-bottom:6px;">
+              <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">${isSafeImageDataUrl(o.OptionImageURL) ? 'Gambar upload. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.' : 'Gambar dari URL HTTPS.'}</div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="removeOptionImage(${idx})"><i class="fa-solid fa-trash"></i> Hapus Gambar Opsi ${label}</button>
+            </div>` : ''}
           </div>
         `;
       }).join('');
@@ -4753,22 +4894,24 @@
     async function submitQuestionModal(questionId) {
       syncEditorDOMToOptionsState();
       const qType = document.getElementById('mdlQType').value;
-      const optRows = document.querySelectorAll('.editor-opt-row');
-      const finalOptions = [];
-
-      if (qType !== 'ESSAY') for (let i = 0; i < window._editorCurrentOptions.length; i++) {
-        const opt = { ...window._editorCurrentOptions[i] };
-        opt.OptionImageURL = opt.OptionImageURL || '';
-        opt.IsCorrect = opt.IsCorrect === 'TRUE' || opt.IsCorrect === true;
-        const fileEl = optRows[i] ? optRows[i].querySelector('.opt-img-file') : null;
-        if (fileEl && fileEl.files && fileEl.files[0]) {
-          const fData = await readFileAsBase64(fileEl.files[0]);
-          opt.imageBase64 = fData.base64;
-          opt.imageMime = fData.mimeType;
-        }
-        finalOptions.push(opt);
+      const questionImage = getQuestionImageEditorValue();
+      if (questionImage && !safeImageSrc(questionImage)) {
+        showToast('Gambar soal harus berupa URL HTTPS atau upload PNG/JPG/WebP dari HP.', 'warning');
+        return;
       }
-
+      const finalOptions = [];
+      if (qType !== 'ESSAY') {
+        for (const current of window._editorCurrentOptions) {
+          const opt = { ...current };
+          opt.OptionImageURL = String(opt.OptionImageURL || '').trim();
+          if (opt.OptionImageURL && !safeImageSrc(opt.OptionImageURL)) {
+            showToast('Gambar opsi ' + opt.OptionLabel + ' harus berupa URL HTTPS atau upload PNG/JPG/WebP dari HP.', 'warning');
+            return;
+          }
+          opt.IsCorrect = opt.IsCorrect === 'TRUE' || opt.IsCorrect === true;
+          finalOptions.push(opt);
+        }
+      }
       const payload = {
         QuestionID: questionId,
         BankID: document.getElementById('mdlQBank').value,
@@ -4777,19 +4920,11 @@
         Weight: parseFloat(document.getElementById('mdlQWeight').value) || 1,
         ScoringMode: document.getElementById('mdlQScoringMode').value,
         QuestionText: document.getElementById('mdlQText').value.trim(),
-        QuestionImageURL: document.getElementById('mdlQImageUrl').value.trim(),
+        QuestionImageURL: questionImage,
         ImagePosition: document.getElementById('mdlQImagePosition') ? document.getElementById('mdlQImagePosition').value : 'bottom',
         Discussion: document.getElementById('mdlQDiscussion').value.trim(),
         Options: finalOptions
       };
-
-      const qImgFile = document.getElementById('mdlQImageFile');
-      if (qImgFile && qImgFile.files && qImgFile.files[0]) {
-        const qFileData = await readFileAsBase64(qImgFile.files[0]);
-        payload.questionImageBase64 = qFileData.base64;
-        payload.questionImageMime = qFileData.mimeType;
-      }
-
       const res = await callBackend('saveQuestionItem', [STATE.token, payload], 'Menyimpan butir soal & gambar...');
       if (res.success) {
         showToast(res.message, 'success');
@@ -4907,15 +5042,15 @@
       }
 
       tbody.innerHTML = list.map((q, idx) => {
-        const qImgHtml = q.QuestionImageURL
-          ? `<img src="${escapeHtml(q.QuestionImageURL)}" style="max-height:85px; border-radius:6px; margin-top:6px; border:1px solid var(--border); display:block;">`
+        const qImgHtml = safeImageSrc(q.QuestionImageURL)
+          ? `<img src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" style="max-height:85px; border-radius:6px; margin-top:6px; border:1px solid var(--border); display:block;">`
           : '';
 
         const optsHtml = q.QuestionType === 'ESSAY'
           ? '<span class="badge badge-yellow">Soal Uraian (Jawaban Teks Bebas - Koreksi Manual)</span>'
           : (q.Options || []).map(o => {
-          const oImg = o.OptionImageURL
-            ? `<br><img src="${escapeHtml(o.OptionImageURL)}" style="max-height:55px; border-radius:4px; margin-top:4px;">`
+          const oImg = safeImageSrc(o.OptionImageURL)
+            ? `<br><img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" style="max-height:55px; border-radius:4px; margin-top:4px;">`
             : '';
           if (q.QuestionType === 'MENJODOHKAN') {
             return `<div style="margin-bottom:4px;"><b>${escapeHtml(o.OptionLabel)}.</b> ${escapeHtml(o.OptionText)} &rarr; <span class="badge badge-blue">${escapeHtml(o.PairText)}</span>${oImg}</div>`;
@@ -6099,8 +6234,8 @@
         area.innerHTML = (q.Options || []).map((opt, optIdx) => {
           const displayLabel = String.fromCharCode(65 + optIdx);
           const selected = curVal === String(opt.OptionLabel);
-          const imgHtml = opt.OptionImageURL
-            ? `<img src="${escapeHtml(opt.OptionImageURL)}" class="q-image-preview" style="max-height:180px;">`
+          const imgHtml = safeImageSrc(opt.OptionImageURL)
+            ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" class="q-image-preview" style="max-height:180px;">`
             : '';
           return `
             <div class="option-choice-card ${selected ? 'selected' : ''}" onclick="handleSelectPGAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
@@ -6118,8 +6253,8 @@
         area.innerHTML = (q.Options || []).map((opt, optIdx) => {
           const displayLabel = String.fromCharCode(65 + optIdx);
           const selected = curArr.includes(String(opt.OptionLabel));
-          const imgHtml = opt.OptionImageURL
-            ? `<img src="${escapeHtml(opt.OptionImageURL)}" class="q-image-preview" style="max-height:180px;">`
+          const imgHtml = safeImageSrc(opt.OptionImageURL)
+            ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" class="q-image-preview" style="max-height:180px;">`
             : '';
           return `
             <div class="option-choice-card ${selected ? 'selected' : ''}" onclick="handleTogglePGKAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
@@ -6148,7 +6283,7 @@
               <tbody>
                 ${(q.Options || []).map(opt => {
                   const chosenVal = curMap[opt.OptionLabel] || '';
-                  const imgHtml = opt.OptionImageURL ? `<img src="${escapeHtml(opt.OptionImageURL)}" style="max-height:100px; display:block; margin-top:6px;">` : '';
+                  const imgHtml = safeImageSrc(opt.OptionImageURL) ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" style="max-height:100px; display:block; margin-top:6px;">` : '';
                   return `
                     <tr>
                       <td dir="auto" class="${hasArabicText(opt.OptionText) ? 'arabic-text' : ''}">
@@ -6186,7 +6321,7 @@
               <tbody>
                 ${(q.Options || []).map(opt => {
                   const chosen = curMap[opt.OptionLabel] || '';
-                  const imgHtml = opt.OptionImageURL ? `<img src="${escapeHtml(opt.OptionImageURL)}" style="max-height:100px; display:block; margin-top:6px;">` : '';
+                  const imgHtml = safeImageSrc(opt.OptionImageURL) ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" style="max-height:100px; display:block; margin-top:6px;">` : '';
                   return `
                     <tr>
                       <td><strong>${escapeHtml(opt.OptionLabel)}</strong></td>
@@ -7884,7 +8019,7 @@
       if (!previewBox) return;
       syncEditorDOMToOptionsState();
       const qText = document.getElementById('mdlQText') ? document.getElementById('mdlQText').value : '';
-      const qImg = document.getElementById('mdlQImageUrl') ? document.getElementById('mdlQImageUrl').value : '';
+      const qImg = document.getElementById('mdlQImageUrl') ? getQuestionImageEditorValue() : '';
       const qImgPos = document.getElementById('mdlQImagePosition') ? document.getElementById('mdlQImagePosition').value : 'bottom';
       const qType = document.getElementById('mdlQType') ? document.getElementById('mdlQType').value : 'PG';
       const opts = window._editorCurrentOptions || [];
@@ -7895,7 +8030,7 @@
         const lbl = escapeHtml(o.OptionLabel);
         const txt = formatRichText(o.OptionText);
         const isArOpt = hasArabicText(o.OptionText);
-        const oImg = o.OptionImageURL ? `<br><img src="${escapeHtml(o.OptionImageURL)}" style="max-height:110px; border-radius:4px; margin-top:4px;">` : '';
+        const oImg = safeImageSrc(o.OptionImageURL) ? `<br><img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" style="max-height:110px; border-radius:4px; margin-top:4px;">` : '';
         const pair = (qType === 'MENJODOHKAN' || qType === 'BENAR_SALAH') ? ` &rarr; <span class="badge badge-blue">${escapeHtml(o.PairText)}</span>` : '';
         const badge = (String(o.IsCorrect).toUpperCase() === 'TRUE' && (qType === 'PG' || qType === 'PGK')) ? ' <span class="badge badge-green">Kunci</span>' : '';
         return `<div dir="auto" class="${isArOpt ? 'arabic-text' : ''}" style="padding:7px 10px; border:1px solid var(--border); border-radius:6px; margin-bottom:6px; background:#f8fafc;"><b>${lbl}.</b> ${txt}${pair}${badge}${oImg}</div>`;
@@ -8594,7 +8729,7 @@
     }
     function gtkaSafeImage(url, alt) {
       const value = String(url || '').trim();
-      if (!/^https?:\/\//i.test(value)) return null;
+      if (!safeImageSrc(value)) return null;
       const img = document.createElement('img');
       img.className = 'gtka-question-image';
       img.src = value;
