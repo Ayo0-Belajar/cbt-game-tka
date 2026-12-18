@@ -1366,8 +1366,9 @@
                   <input type="text" id="setPrincipalNip" class="form-control">
                 </div>
                 <div class="form-group">
-                  <label>URL Logo Sekolah (HTTPS)</label>
-                  <input type="text" id="setSchoolLogoUrl" class="form-control">
+                  <label>URL Logo Sekolah (HTTPS, opsional)</label>
+                  <input type="url" id="setSchoolLogoUrl" class="form-control" placeholder="https://... atau upload gambar di bawah" oninput="handleSchoolImageUrlInput('logo')">
+                  <small style="color:var(--text-muted)">Kosongkan bila memakai upload gambar dari HP.</small>
                 </div>
               </div>
               <div class="form-grid">
@@ -1390,16 +1391,28 @@
                 </div>
                 <div class="form-group" style="margin:0;">
                   <label>URL Gambar Kop Surat Custom (Opsional)</label>
-                  <input type="text" id="setLetterheadUrl" class="form-control" placeholder="https://...">
+                  <input type="url" id="setLetterheadUrl" class="form-control" placeholder="https://... atau upload gambar di bawah" oninput="handleSchoolImageUrlInput('letterhead')">
                 </div>
                 <div class="form-group" style="margin:0;">
-                  <label>Gambar Kop Surat Custom — upload langsung dinonaktifkan, gunakan URL HTTPS di atas</label>
-                  <input type="file" id="setLetterheadFileInput" class="form-control" accept="image/*">
+                  <label>Upload Gambar Kop Surat dari HP (PNG/JPG/WebP)</label>
+                  <input type="file" id="setLetterheadFileInput" class="form-control" accept="image/png,image/jpeg,image/webp" onchange="handleSchoolImageFileInput('letterhead', this)">
+                  <small style="color:var(--text-muted)">Gambar diperkecil otomatis sebelum disimpan. SVG tidak diterima.</small>
+                  <div id="setLetterheadPreviewWrap" class="hidden" style="margin-top:10px">
+                    <img id="setLetterheadPreview" alt="Pratinjau kop surat" style="max-width:100%;max-height:140px;object-fit:contain;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px">
+                    <div id="setLetterheadImageStatus" style="font-size:12px;color:var(--text-muted);margin:6px 0"></div>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="removeSchoolImage('letterhead')"><i class="fa-solid fa-trash"></i> Hapus Gambar Kop</button>
+                  </div>
                 </div>
               </div>
               <div class="form-group">
-                <label>Logo dari Komputer — upload langsung dinonaktifkan, gunakan URL HTTPS di atas</label>
-                <input type="file" id="setLogoFileInput" class="form-control" accept="image/*">
+                <label>Upload Logo Sekolah dari HP (PNG/JPG/WebP)</label>
+                <input type="file" id="setLogoFileInput" class="form-control" accept="image/png,image/jpeg,image/webp" onchange="handleSchoolImageFileInput('logo', this)">
+                <small style="color:var(--text-muted)">Pilih logo dari galeri/file HP. Gambar diperkecil otomatis, transparansi PNG/WebP dipertahankan, lalu tersimpan saat tombol Simpan ditekan. SVG tidak diterima.</small>
+                <div id="setLogoPreviewWrap" class="hidden" style="margin-top:10px">
+                  <img id="setLogoPreview" alt="Pratinjau logo sekolah" style="width:96px;height:96px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#fff;padding:6px">
+                  <div id="setLogoImageStatus" style="font-size:12px;color:var(--text-muted);margin:6px 0"></div>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="removeSchoolImage('logo')"><i class="fa-solid fa-trash"></i> Hapus Logo Upload</button>
+                </div>
               </div>
               <div style="margin-top:16px;">
                 <button type="submit" class="btn btn-primary">
@@ -3240,17 +3253,9 @@
           return res;
         }
 
-        // Upload gambar Base64 langsung ke Supabase Storage sebelum memanggil RPC
-        if (funcName === 'saveSchoolSettings' && args[1]) {
-          if (args[1].logoBase64) {
-            args[1].SCHOOL_LOGO = await uploadBase64ToSupabase(args[1].logoBase64, args[1].logoMimeType || 'image/png', 'school_logo_');
-            delete args[1].logoBase64; delete args[1].logoMimeType;
-          }
-          if (args[1].letterheadBase64) {
-            args[1].SCHOOL_LETTERHEAD_IMAGE = await uploadBase64ToSupabase(args[1].letterheadBase64, args[1].letterheadMimeType || 'image/png', 'school_kop_');
-            delete args[1].letterheadBase64; delete args[1].letterheadMimeType;
-          }
-        }
+        // Logo/kop sekolah dikirim sebagai data URL kecil yang sudah
+        // dikompres di browser; RPC saveSchoolSettings (khusus admin)
+        // memvalidasi tipe, magic bytes, dan ukuran sebelum menyimpan.
         if (funcName === 'saveQuestionItem' && args[1]) {
           if (args[1].questionImageBase64) {
             args[1].QuestionImageURL = await uploadBase64ToSupabase(args[1].questionImageBase64, args[1].questionImageMime || 'image/png', 'q_img_');
@@ -3341,7 +3346,7 @@
       document.getElementById('setSemester').value = s.SEMESTER || 'Ganjil';
       document.getElementById('setPrincipalName').value = s.PRINCIPAL_NAME || '';
       document.getElementById('setPrincipalNip').value = s.PRINCIPAL_NIP || '';
-      document.getElementById('setSchoolLogoUrl').value = s.SCHOOL_LOGO || '';
+      setSchoolImageFormValue('logo', s.SCHOOL_LOGO || '');
       document.getElementById('setSchoolAddress').value = s.SCHOOL_ADDRESS || '';
       const tzEl = document.getElementById('setTimezone');
       if (tzEl) tzEl.value = s.TIMEZONE || 'WIB';
@@ -3350,7 +3355,7 @@
       const lhModeEl = document.getElementById('setLetterheadMode');
       if (lhModeEl) lhModeEl.value = s.LETTERHEAD_MODE || 'STANDARD';
       const lhUrlEl = document.getElementById('setLetterheadUrl');
-      if (lhUrlEl) lhUrlEl.value = s.SCHOOL_LETTERHEAD_IMAGE || '';
+      if (lhUrlEl) setSchoolImageFormValue('letterhead', s.SCHOOL_LETTERHEAD_IMAGE || '');
       const cardUrlEl = document.getElementById('printCardExamUrl');
       if (cardUrlEl && !cardUrlEl.value) cardUrlEl.value = s.EXAM_PORTAL_URL || '';
     }
@@ -3591,6 +3596,160 @@
     }
 
     /* ================= PENGATURAN IDENTITAS SEKOLAH ================= */
+    // Gambar logo/kop yang baru dipilih admin. Belum tersimpan sampai form
+    // disimpan; server tetap memvalidasi ulang (admin, tipe, ukuran, magic).
+    const schoolImagePending = { logo: null, letterhead: null };
+    const schoolImageRemoved = { logo: false, letterhead: false };
+    const SCHOOL_IMAGE_LIMITS = {
+      logo: { maxWidth: 512, maxHeight: 512, maxBytes: 320 * 1024, label: 'Logo' },
+      letterhead: { maxWidth: 1600, maxHeight: 600, maxBytes: 380 * 1024, label: 'Kop surat' }
+    };
+
+    function schoolImageEls(kind) {
+      return kind === 'logo'
+        ? { url: document.getElementById('setSchoolLogoUrl'), file: document.getElementById('setLogoFileInput'),
+            wrap: document.getElementById('setLogoPreviewWrap'), img: document.getElementById('setLogoPreview'),
+            status: document.getElementById('setLogoImageStatus') }
+        : { url: document.getElementById('setLetterheadUrl'), file: document.getElementById('setLetterheadFileInput'),
+            wrap: document.getElementById('setLetterheadPreviewWrap'), img: document.getElementById('setLetterheadPreview'),
+            status: document.getElementById('setLetterheadImageStatus') };
+    }
+
+    function isSchoolImageDataUrl(value) {
+      return /^data:image\/(png|jpeg|webp);base64,/i.test(String(value || ''));
+    }
+
+    function setSchoolImageFormValue(kind, value) {
+      const els = schoolImageEls(kind);
+      if (!els.url) return;
+      schoolImagePending[kind] = null;
+      schoolImageRemoved[kind] = false;
+      if (els.file) els.file.value = '';
+      if (isSchoolImageDataUrl(value)) {
+        els.url.value = '';
+        els.url.placeholder = 'Gambar upload tersimpan — kosongkan untuk mempertahankannya';
+        if (els.img) els.img.src = value;
+        if (els.status) els.status.textContent = 'Gambar upload saat ini. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.';
+        if (els.wrap) els.wrap.classList.remove('hidden');
+      } else {
+        els.url.value = value || '';
+        els.url.placeholder = 'https://... atau upload gambar di bawah';
+        if (els.img) els.img.removeAttribute('src');
+        if (els.status) els.status.textContent = '';
+        if (els.wrap) els.wrap.classList.add('hidden');
+      }
+    }
+
+    function handleSchoolImageUrlInput(kind) {
+      const els = schoolImageEls(kind);
+      if (els.url && els.url.value.trim()) {
+        schoolImagePending[kind] = null;
+        schoolImageRemoved[kind] = false;
+        if (els.file) els.file.value = '';
+        if (els.wrap) els.wrap.classList.add('hidden');
+      }
+    }
+
+    function removeSchoolImage(kind) {
+      const els = schoolImageEls(kind);
+      schoolImagePending[kind] = null;
+      schoolImageRemoved[kind] = true;
+      if (els.file) els.file.value = '';
+      if (els.url) { els.url.value = ''; els.url.placeholder = 'https://... atau upload gambar di bawah'; }
+      if (els.img) els.img.removeAttribute('src');
+      if (els.wrap) els.wrap.classList.add('hidden');
+      showToast(SCHOOL_IMAGE_LIMITS[kind].label + ' akan dihapus setelah identitas disimpan.', 'success');
+    }
+
+    function canvasToBlobAsync(canvas, type, quality) {
+      return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+    }
+
+    async function compressSchoolImage(file, kind) {
+      const limits = SCHOOL_IMAGE_LIMITS[kind];
+      const allowed = ['image/png', 'image/jpeg', 'image/webp'];
+      if (!allowed.includes(String(file.type || '').toLowerCase())) {
+        throw new Error('Format tidak didukung. Gunakan PNG, JPG, atau WebP (SVG/GIF tidak diterima).');
+      }
+      if (file.size > 12 * 1024 * 1024) {
+        throw new Error('File terlalu besar (maksimal 12 MB sebelum diperkecil).');
+      }
+      let bitmap;
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        bitmap = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Gambar tidak dapat dibaca. Coba file PNG/JPG/WebP lain.'));
+          img.src = objectUrl;
+        });
+        const srcW = bitmap.naturalWidth || bitmap.width;
+        const srcH = bitmap.naturalHeight || bitmap.height;
+        if (!srcW || !srcH) throw new Error('Dimensi gambar tidak valid.');
+        let scale = Math.min(1, limits.maxWidth / srcW, limits.maxHeight / srcH);
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const w = Math.max(1, Math.round(srcW * scale));
+          const h = Math.max(1, Math.round(srcH * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(bitmap, 0, 0, w, h);
+          // WebP mempertahankan transparansi dan kecil; sebagian browser
+          // lama mengembalikan PNG, itu tetap diterima server.
+          let blob = await canvasToBlobAsync(canvas, 'image/webp', 0.88);
+          if (!blob || blob.type !== 'image/webp') blob = await canvasToBlobAsync(canvas, 'image/png');
+          if (blob && blob.size <= limits.maxBytes) {
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ''));
+              reader.onerror = reject;
+              reader.readAsDataURL(blob);
+            });
+            if (!isSchoolImageDataUrl(dataUrl)) throw new Error('Hasil kompres gambar tidak valid.');
+            return { dataUrl, width: w, height: h, bytes: blob.size, mimeType: blob.type };
+          }
+          scale *= 0.78;
+        }
+        throw new Error('Gambar masih terlalu besar setelah diperkecil. Coba gambar yang lebih sederhana.');
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+
+    async function handleSchoolImageFileInput(kind, input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const els = schoolImageEls(kind);
+      try {
+        showLoading('Memperkecil gambar ' + SCHOOL_IMAGE_LIMITS[kind].label.toLowerCase() + '...');
+        const result = await compressSchoolImage(file, kind);
+        schoolImagePending[kind] = result;
+        schoolImageRemoved[kind] = false;
+        if (els.url) els.url.value = '';
+        if (els.img) els.img.src = result.dataUrl;
+        if (els.status) els.status.textContent = 'Siap disimpan: ' + result.width + '×' + result.height + ' px, ' + Math.max(1, Math.round(result.bytes / 1024)) + ' KB. Tekan Simpan Identitas Sekolah.';
+        if (els.wrap) els.wrap.classList.remove('hidden');
+        showToast('Gambar siap. Tekan Simpan Identitas Sekolah untuk menyimpannya.', 'success');
+      } catch (err) {
+        schoolImagePending[kind] = null;
+        input.value = '';
+        showToast((err && err.message) ? err.message : 'Gambar gagal diproses.', 'error');
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function schoolImagePayloadValue(kind, currentValue) {
+      const els = schoolImageEls(kind);
+      if (schoolImagePending[kind]) return schoolImagePending[kind].dataUrl;
+      if (schoolImageRemoved[kind]) return '';
+      const urlValue = els.url ? els.url.value.trim() : '';
+      if (urlValue) return urlValue;
+      // URL kosong + gambar upload lama = pertahankan (jangan kirim ulang
+      // data URL besar); URL kosong tanpa upload lama = memang kosong.
+      return isSchoolImageDataUrl(currentValue) ? undefined : '';
+    }
+
     async function handleSaveSchoolSettings(e) {
       e.preventDefault();
       const payload = {
@@ -3599,32 +3758,20 @@
         SEMESTER: document.getElementById('setSemester').value,
         PRINCIPAL_NAME: document.getElementById('setPrincipalName').value.trim(),
         PRINCIPAL_NIP: document.getElementById('setPrincipalNip').value.trim(),
-        SCHOOL_LOGO: document.getElementById('setSchoolLogoUrl').value.trim(),
         SCHOOL_ADDRESS: document.getElementById('setSchoolAddress').value.trim(),
         TIMEZONE: document.getElementById('setTimezone').value,
         SCHOOL_CITY: encodeSchoolCityWithV51(document.getElementById('setSchoolCity') ? document.getElementById('setSchoolCity').value.trim() : '', parseV51Config()),
         LETTERHEAD_MODE: document.getElementById('setLetterheadMode') ? document.getElementById('setLetterheadMode').value : 'STANDARD',
-        SCHOOL_LETTERHEAD_IMAGE: document.getElementById('setLetterheadUrl') ? document.getElementById('setLetterheadUrl').value.trim() : '',
       };
-
-      const fileInput = document.getElementById('setLogoFileInput');
-      if (fileInput.files && fileInput.files[0]) {
-        const fileData = await readFileAsBase64(fileInput.files[0]);
-        payload.logoBase64 = fileData.base64;
-        payload.logoMimeType = fileData.mimeType;
-      }
-      const lhFileInput = document.getElementById('setLetterheadFileInput');
-      if (lhFileInput && lhFileInput.files && lhFileInput.files[0]) {
-        const lhData = await readFileAsBase64(lhFileInput.files[0]);
-        payload.letterheadBase64 = lhData.base64;
-        payload.letterheadMimeType = lhData.mimeType;
-      }
+      const logoValue = schoolImagePayloadValue('logo', (STATE.settings || {}).SCHOOL_LOGO || '');
+      if (logoValue !== undefined) payload.SCHOOL_LOGO = logoValue;
+      const letterheadValue = schoolImagePayloadValue('letterhead', (STATE.settings || {}).SCHOOL_LETTERHEAD_IMAGE || '');
+      if (letterheadValue !== undefined) payload.SCHOOL_LETTERHEAD_IMAGE = letterheadValue;
 
       const res = await callBackend('saveSchoolSettings', [STATE.token, payload], 'Menyimpan identitas sekolah...');
       if (res.success) {
         STATE.settings = res.settings;
         applySchoolBranding();
-        fileInput.value = '';
         showToast(res.message, 'success');
       } else {
         showToast(res.message, 'error');
