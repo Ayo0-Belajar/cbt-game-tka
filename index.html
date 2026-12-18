@@ -1823,7 +1823,7 @@
           <div class="page-header">
             <div class="page-title">
               <h1>Data Mata Pelajaran</h1>
-              <p>Kelola daftar kode dan nama mata pelajaran ujian.</p>
+              <p>Kelola kode dan nama mata pelajaran. Mapel berujukan tidak dapat dihapus; duplikat digabungkan dengan aman.</p>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:8px;">
               <button class="btn btn-outline" onclick="downloadSubjectExcelTemplate()">
@@ -1833,6 +1833,9 @@
                 <i class="fa-solid fa-file-excel"></i> Impor Excel Mapel
                 <input type="file" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleImportSubjectsExcel(event)">
               </label>
+              <button class="btn btn-outline" onclick="openMergeSubjectModal()">
+                <i class="fa-solid fa-code-merge"></i> Gabungkan Duplikat
+              </button>
               <button class="btn btn-primary" onclick="openSubjectModal()">
                 <i class="fa-solid fa-plus"></i> Tambah Mata Pelajaran
               </button>
@@ -4995,23 +4998,64 @@
     }
 
     /* ================= CRUD 2: DATA MATA PELAJARAN ================= */
+    function normalizeSubjectName(name) {
+      return String(name || '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('id-ID');
+    }
+    function subjectReferenceRows(references) {
+      const labels = [
+        ['teachers', 'Guru pengampu'], ['banks', 'Bank soal'], ['questions', 'Soal'],
+        ['exams', 'Ujian'], ['examParticipants', 'Peserta ujian'], ['examResults', 'Hasil ujian'],
+        ['topics', 'Topik'], ['packages', 'Paket Game TKA'], ['packageQuestions', 'Soal paket'],
+        ['dailyChallenges', 'Kuis Harian'], ['gameSessions', 'Sesi game'],
+        ['gameSessionQuestions', 'Soal sesi'], ['mastery', 'Penguasaan topik'],
+        ['remedials', 'Remedial'], ['settings', 'Pengaturan/config']
+      ];
+      const snapshotTotal = ['examSnapshots','packageSnapshots','sessionSnapshots','dailySnapshots','sessionConfigs']
+        .reduce((sum, key) => sum + Number((references || {})[key] || 0), 0);
+      const rows = labels
+        .map(([key, label]) => [label, Number((references || {})[key] || 0)])
+        .filter(([, count]) => count > 0);
+      if (snapshotTotal > 0) rows.push(['Snapshot/config identitas mapel', snapshotTotal]);
+      return rows;
+    }
+    function subjectReferenceHtml(references) {
+      const rows = subjectReferenceRows(references);
+      if (!rows.length) return '<p style="margin:8px 0;color:var(--text-muted)">Tidak ada rujukan terkait.</p>';
+      return '<div style="display:grid;gap:6px;margin:10px 0">' + rows.map(([label, count]) =>
+        '<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#f8fafc">' +
+        '<span>' + escapeHtml(label) + '</span><strong>' + escapeHtml(count) + '</strong></div>'
+      ).join('') + '</div>';
+    }
     function renderSubjectsTable() {
       const tbody = document.getElementById('subjectsTableBody');
-      if (STATE.master.subjects.length === 0) {
+      const subjects = STATE.master.subjects || [];
+      if (subjects.length === 0) {
         tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Belum ada mata pelajaran.</td></tr>';
         return;
       }
-      tbody.innerHTML = STATE.master.subjects.map(s => `
+      const nameCounts = {};
+      subjects.forEach(s => {
+        const key = normalizeSubjectName(s.SubjectName);
+        nameCounts[key] = (nameCounts[key] || 0) + 1;
+      });
+      tbody.innerHTML = subjects.map(s => {
+        const duplicate = nameCounts[normalizeSubjectName(s.SubjectName)] > 1;
+        return `
         <tr>
           <td><span class="badge badge-blue">${escapeHtml(s.SubjectCode)}</span></td>
-          <td><strong>${escapeHtml(s.SubjectName)}</strong></td>
-          <td style="color:var(--text-muted); font-size:12px;">${escapeHtml(s.SubjectID)}</td>
-          <td>
-            <button class="btn btn-outline btn-sm" onclick="openSubjectModal(${jsStringArg(s.SubjectID)})"><i class="fa-solid fa-pen"></i></button>
-            <button class="btn btn-danger btn-sm" onclick="confirmDeleteSubject(${jsStringArg(s.SubjectID)}, ${jsStringArg(s.SubjectName)})"><i class="fa-solid fa-trash"></i></button>
+          <td><strong>${escapeHtml(s.SubjectName)}</strong>
+            ${duplicate ? '<div style="margin-top:5px"><span class="badge badge-yellow"><i class="fa-solid fa-triangle-exclamation"></i> Duplikat</span></div>' : ''}
           </td>
-        </tr>
-      `).join('');
+          <td style="color:var(--text-muted); font-size:11px; word-break:break-word;">${escapeHtml(s.SubjectID)}</td>
+          <td>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;min-width:132px">
+              <button class="btn btn-outline btn-sm" title="Edit mata pelajaran" aria-label="Edit ${escapeHtml(s.SubjectName)}" onclick="openSubjectModal(${jsStringArg(s.SubjectID)})"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn ${duplicate ? 'btn-primary' : 'btn-outline'} btn-sm" title="Gabungkan ke mata pelajaran lain" onclick="openMergeSubjectModal(${jsStringArg(s.SubjectID)})"><i class="fa-solid fa-code-merge"></i> Gabung</button>
+              <button class="btn btn-danger btn-sm" title="Hapus mata pelajaran kosong" aria-label="Hapus ${escapeHtml(s.SubjectName)}" onclick="confirmDeleteSubject(${jsStringArg(s.SubjectID)}, ${jsStringArg(s.SubjectName)})"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
     }
 
     function openSubjectModal(subjectId = '') {
@@ -5024,6 +5068,7 @@
         <div class="form-group">
           <label>Nama Mata Pelajaran *</label>
           <input type="text" id="mdlSubjName" class="form-control" value="${escapeHtml(s.SubjectName || '')}" required>
+          <small style="display:block;margin-top:6px;color:var(--text-muted)">Nama atau kode yang sudah ada tidak dapat dibuat lagi. Gunakan mapel yang sudah ada atau gabungkan duplikat lama.</small>
         </div>
       `;
       const footer = `
@@ -5044,17 +5089,146 @@
         showToast(res.message, 'success');
         closeUniversalModal();
         refreshTeacherData();
+      } else if (res.duplicateSubject && res.existingSubject) {
+        const existing = res.existingSubject;
+        openUniversalModal('Mata Pelajaran Sudah Ada', `
+          <div style="text-align:center;padding:4px 0 8px">
+            <div style="font-size:34px;color:var(--warning)"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <p>${escapeHtml(res.message)}</p>
+            <p><strong>${escapeHtml(existing.SubjectName)}</strong><br>
+            <span style="color:var(--text-muted);font-size:12px">${escapeHtml(existing.SubjectCode)} • ${escapeHtml(existing.SubjectID)}</span></p>
+          </div>`, `
+          <button class="btn btn-outline" onclick="closeUniversalModal()">Mengerti</button>
+          <button class="btn btn-primary" onclick="openMergeSubjectModal(${jsStringArg(existing.SubjectID)})"><i class="fa-solid fa-code-merge"></i> Gabungkan Duplikat</button>`);
       } else {
         showToast(res.message, 'error');
       }
     }
 
+    let _subjectMergePreview = null;
+    function openMergeSubjectModal(sourceSubjectId = '') {
+      const subjects = STATE.master.subjects || [];
+      if (subjects.length < 2) {
+        showAppAlert({ title: 'Belum Bisa Menggabungkan', message: 'Minimal harus ada dua mata pelajaran untuk melakukan penggabungan.', tone: 'info', icon: 'fa-code-merge' });
+        return;
+      }
+      const source = subjects.find(s => s.SubjectID === sourceSubjectId) || subjects[0];
+      const sameName = subjects.find(s => s.SubjectID !== source.SubjectID &&
+        normalizeSubjectName(s.SubjectName) === normalizeSubjectName(source.SubjectName));
+      const target = sameName || subjects.find(s => s.SubjectID !== source.SubjectID);
+      _subjectMergePreview = null;
+      const options = selectedId => subjects.map(s =>
+        `<option value="${escapeHtml(s.SubjectID)}" ${s.SubjectID === selectedId ? 'selected' : ''}>${escapeHtml(s.SubjectName)} (${escapeHtml(s.SubjectCode)} • ${escapeHtml(s.SubjectID)})</option>`
+      ).join('');
+      openUniversalModal('Gabungkan Mata Pelajaran Duplikat', `
+        <p style="margin-top:0;color:var(--text-muted)">Semua bank, soal, ujian, paket, guru, topik, sesi, dan remedial dari mapel sumber dipindahkan ke tujuan. Mapel sumber hanya dihapus setelah kosong. Isi soal, kunci, dan skor tidak diubah.</p>
+        <div class="form-group">
+          <label for="mdlMergeSource">Mata pelajaran sumber (akan digabung)</label>
+          <select id="mdlMergeSource" class="form-control" onchange="resetSubjectMergePreview()">${options(source.SubjectID)}</select>
+        </div>
+        <div style="text-align:center;font-size:22px;color:var(--primary);margin:2px 0"><i class="fa-solid fa-arrow-down"></i></div>
+        <div class="form-group">
+          <label for="mdlMergeTarget">Mata pelajaran tujuan (tetap dipakai)</label>
+          <select id="mdlMergeTarget" class="form-control" onchange="resetSubjectMergePreview()">${options(target.SubjectID)}</select>
+        </div>
+        <div id="subjectMergePreviewBox" style="margin-top:12px;padding:12px;border:1px dashed var(--border);border-radius:12px;background:#f8fafc">
+          Tekan <strong>Lihat Preview Rujukan</strong> untuk memeriksa data yang akan dipindahkan.
+        </div>`, `
+        <button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>
+        <button class="btn btn-outline" id="btnSubjectMergePreview" onclick="previewMergeSubjects()"><i class="fa-solid fa-magnifying-glass"></i> Lihat Preview</button>
+        <button class="btn btn-primary" id="btnSubjectMergeSubmit" onclick="submitMergeSubjects()" disabled><i class="fa-solid fa-code-merge"></i> Gabungkan</button>`);
+    }
+    function resetSubjectMergePreview() {
+      _subjectMergePreview = null;
+      const box = document.getElementById('subjectMergePreviewBox');
+      const submit = document.getElementById('btnSubjectMergeSubmit');
+      if (box) box.innerHTML = 'Pilihan berubah. Tekan <strong>Lihat Preview Rujukan</strong> lagi sebelum menggabungkan.';
+      if (submit) submit.disabled = true;
+    }
+    async function previewMergeSubjects() {
+      const sourceId = document.getElementById('mdlMergeSource').value;
+      const targetId = document.getElementById('mdlMergeTarget').value;
+      const box = document.getElementById('subjectMergePreviewBox');
+      const submit = document.getElementById('btnSubjectMergeSubmit');
+      if (sourceId === targetId) {
+        _subjectMergePreview = null;
+        if (submit) submit.disabled = true;
+        box.innerHTML = '<strong style="color:var(--danger)">Sumber dan tujuan tidak boleh sama.</strong>';
+        return;
+      }
+      const res = await callBackend('getSubjectMergePreview', [STATE.token, {
+        SourceSubjectID: sourceId, TargetSubjectID: targetId
+      }], 'Memeriksa rujukan mata pelajaran...');
+      if (!res.success) {
+        _subjectMergePreview = null;
+        if (submit) submit.disabled = true;
+        box.innerHTML = '<strong style="color:var(--danger)">' + escapeHtml(res.message || 'Preview gagal.') + '</strong>';
+        return;
+      }
+      _subjectMergePreview = res;
+      box.innerHTML =
+        '<strong>' + escapeHtml(res.sourceSubject.SubjectName) + '</strong> <span style="color:var(--text-muted);font-size:12px">' +
+        escapeHtml(res.sourceSubject.SubjectID) + '</span> → <strong>' + escapeHtml(res.targetSubject.SubjectName) +
+        '</strong> <span style="color:var(--text-muted);font-size:12px">' + escapeHtml(res.targetSubject.SubjectID) + '</span>' +
+        subjectReferenceHtml(res.references) +
+        '<p style="margin:8px 0 0"><strong>Total ' + escapeHtml((res.references || {}).total || 0) +
+        ' rujukan terkait</strong> akan dipindahkan dalam satu transaksi. Bila gagal di tengah, seluruh penggabungan dibatalkan.</p>';
+      if (submit) submit.disabled = false;
+    }
+    async function submitMergeSubjects() {
+      const sourceId = document.getElementById('mdlMergeSource').value;
+      const targetId = document.getElementById('mdlMergeTarget').value;
+      if (!_subjectMergePreview || _subjectMergePreview.sourceSubject.SubjectID !== sourceId ||
+          _subjectMergePreview.targetSubject.SubjectID !== targetId) {
+        await previewMergeSubjects();
+        if (!_subjectMergePreview) return;
+      }
+      const source = _subjectMergePreview.sourceSubject;
+      const target = _subjectMergePreview.targetSubject;
+      const total = Number((_subjectMergePreview.references || {}).total || 0);
+      const ok = await showAppConfirm({
+        title: 'Gabungkan Mata Pelajaran?',
+        message: '"' + source.SubjectName + '" (' + source.SubjectID + ') akan digabungkan ke "' +
+          target.SubjectName + '" (' + target.SubjectID + '). ' + total +
+          ' rujukan terkait dipindahkan, lalu mapel sumber dihapus setelah kosong.',
+        detailsHtml: subjectReferenceHtml(_subjectMergePreview.references),
+        confirmText: 'Ya, Gabungkan Mapel', cancelText: 'Batal',
+        tone: 'warning', icon: 'fa-code-merge'
+      });
+      if (!ok) return;
+      const res = await callBackend('mergeSubjects', [STATE.token, {
+        SourceSubjectID: sourceId, TargetSubjectID: targetId
+      }], 'Menggabungkan mata pelajaran...');
+      if (res.success) {
+        _subjectMergePreview = null;
+        closeUniversalModal();
+        showToast(res.message, 'success');
+        refreshTeacherData();
+      } else {
+        showAppAlert({ title: 'Penggabungan Gagal', message: res.message || 'Penggabungan tidak berhasil. Tidak ada perubahan yang disimpan.', tone: 'danger', icon: 'fa-triangle-exclamation' });
+      }
+    }
+
     async function confirmDeleteSubject(subjectId, name) {
-      if (!await confirmAppAction('Hapus Mata Pelajaran?', 'Mata pelajaran "' + name + '" akan dihapus.', 'Ya, Hapus Mapel', 'danger')) return;
-      const res = await callBackend('deleteSubject', [STATE.token, subjectId], 'Menghapus mata pelajaran...');
+      if (!await confirmAppAction('Hapus Mata Pelajaran?',
+        'Mata pelajaran "' + name + '" hanya akan dihapus bila benar-benar kosong. Bila masih ada bank, soal, ujian, paket, guru, atau rujukan lain, server akan menolaknya.',
+        'Ya, Hapus Mapel Kosong', 'danger')) return;
+      const res = await callBackend('deleteSubject', [STATE.token, subjectId], 'Memeriksa dan menghapus mata pelajaran...');
       if (res.success) {
         showToast(res.message, 'success');
         refreshTeacherData();
+      } else if (res.blockedByReferences) {
+        openUniversalModal('Mata Pelajaran Tidak Dapat Dihapus', `
+          <div style="text-align:center;padding:2px 0 6px">
+            <div style="font-size:36px;color:var(--warning)"><i class="fa-solid fa-shield-halved"></i></div>
+            <p>${escapeHtml(res.message)}</p>
+          </div>
+          ${subjectReferenceHtml(res.references)}
+          <p style="color:var(--text-muted)">Pilihan aman: gabungkan mapel ini ke mapel tujuan. Semua rujukan dipindahkan lebih dulu, baru mapel sumber dihapus.</p>`, `
+          <button class="btn btn-outline" onclick="closeUniversalModal()">Tutup</button>
+          <button class="btn btn-primary" onclick="openMergeSubjectModal(${jsStringArg(subjectId)})"><i class="fa-solid fa-code-merge"></i> Gabungkan Mapel</button>`);
+      } else {
+        showToast(res.message, 'error');
       }
     }
 
