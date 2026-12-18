@@ -1183,6 +1183,35 @@
     details.gtka-details{border:1px solid var(--border);border-radius:14px;background:#fff;margin:14px 0;overflow:hidden}details.gtka-details>summary{cursor:pointer;font-weight:900;padding:16px;min-height:52px}details.gtka-details>.gtka-details-body{padding:0 16px 16px}
     @media(max-width:640px){.gtka-view{padding:10px}.gtka-panel{padding:16px}.gtka-question{font-size:18px}}
     @media(prefers-reduced-motion:reduce){.gtka-progress>div{transition:none}}
+    .gtka-option-content{display:flex;align-items:flex-start;gap:12px;min-width:0}
+    .gtka-option-label{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--primary-light);color:var(--primary-dark);font-weight:900}
+    .gtka-option[aria-pressed="true"] .gtka-option-label{background:var(--primary);color:#fff}
+    .gtka-option-main{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+    .gtka-option-image,.gtka-statement-image,.gtka-pair-image,.gtka-review-option img,.statement-image{display:block;max-width:min(100%,420px);max-height:300px;width:auto;height:auto;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:#fff;margin:10px 0 2px}
+    .gtka-statement-head{display:flex;align-items:flex-start;gap:10px;min-width:0}.gtka-statement-head p{margin:4px 0 0;flex:1;min-width:0;overflow-wrap:anywhere}
+    .gtka-matching-choice-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+    .gtka-matching-choice{border:1px solid var(--border);border-radius:12px;padding:10px;background:#f8fafc;text-align:center;min-width:0;overflow-wrap:anywhere}
+    .gtka-matching-choice img{margin:0 auto 8px;max-width:100%;max-height:180px}
+    .gtka-selected-pair-image{margin-top:10px}.gtka-selected-pair-image:empty{display:none}
+    .gtka-review-options{display:grid;gap:9px;margin:12px 0}.gtka-review-option{border:1px solid var(--border);border-radius:12px;padding:11px 12px;background:#f8fafc;min-width:0;overflow-wrap:anywhere}
+    .gtka-feedback-images{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.gtka-feedback-images img{max-width:min(100%,220px);max-height:180px;object-fit:contain;border:1px solid var(--border);border-radius:10px;background:#fff}
+    .app-confirm-backdrop{position:fixed;inset:0;height:var(--visual-vh,100dvh);z-index:6000;display:flex;align-items:center;justify-content:center;padding:18px 14px calc(92px + env(safe-area-inset-bottom,0px));background:rgba(15,23,42,.62);backdrop-filter:blur(4px);overscroll-behavior:contain}
+    .app-confirm-backdrop.hidden{display:none!important}
+    .app-confirm-box{width:min(100%,460px);max-height:calc(var(--visual-vh,100dvh) - 110px - env(safe-area-inset-bottom,0px));overflow-y:auto;background:#fff;border-radius:24px;padding:26px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 24px 60px rgba(15,23,42,.35);text-align:center;animation:appConfirmIn .22s ease-out}
+    @keyframes appConfirmIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+    .app-confirm-icon{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:#fef3c7;color:#b45309;box-shadow:inset 0 0 0 2px #fcd34d}
+    .app-confirm-box.success .app-confirm-icon{background:#dcfce7;color:#15803d;box-shadow:inset 0 0 0 2px #86efac}
+    .app-confirm-box.danger .app-confirm-icon{background:#fee2e2;color:#b91c1c;box-shadow:inset 0 0 0 2px #fca5a5}
+    .app-confirm-box.info .app-confirm-icon{background:#dbeafe;color:#1d4ed8;box-shadow:inset 0 0 0 2px #93c5fd}
+    .app-confirm-box h3{font-size:22px;line-height:1.3;margin-bottom:9px;color:var(--text-main)}
+    .app-confirm-message{font-size:16px;line-height:1.65;color:#475569;overflow-wrap:anywhere}
+    .app-confirm-count{display:inline-flex;align-items:center;gap:8px;margin:16px auto 2px;padding:9px 14px;border-radius:999px;background:#fff7ed;color:#9a3412;font-weight:900}
+    .app-confirm-details{margin:16px 0 2px;padding:14px;border:1px solid var(--border);border-radius:14px;background:#f8fafc;text-align:left;line-height:1.7}
+    .app-confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+    .app-confirm-actions .btn{min-height:56px;font-size:16px;font-weight:900;border-radius:14px;white-space:normal;line-height:1.25}
+    .app-confirm-actions .btn:focus-visible{outline:4px solid #93c5fd;outline-offset:2px}
+    @media(max-width:420px){.app-confirm-actions{grid-template-columns:1fr}.app-confirm-box{padding:22px 17px calc(18px + env(safe-area-inset-bottom,0px))}.app-confirm-box h3{font-size:20px}}
+    @media(prefers-reduced-motion:reduce){.app-confirm-box{animation:none}}
   </style>
 </head>
 <body>
@@ -2830,6 +2859,20 @@
     </div>
   </div>
 
+  <div id="appConfirmModal" class="app-confirm-backdrop hidden">
+    <div id="appConfirmBox" class="app-confirm-box warning" role="alertdialog" aria-modal="true" aria-labelledby="appConfirmTitle" aria-describedby="appConfirmMessage">
+      <div id="appConfirmIcon" class="app-confirm-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3 id="appConfirmTitle">Konfirmasi</h3>
+      <p id="appConfirmMessage" class="app-confirm-message"></p>
+      <div id="appConfirmCount" class="app-confirm-count hidden"></div>
+      <div id="appConfirmDetails" class="app-confirm-details hidden"></div>
+      <div class="app-confirm-actions">
+        <button type="button" id="appConfirmCancel" class="btn btn-outline">Kembali Menjawab</button>
+        <button type="button" id="appConfirmOk" class="btn btn-primary">Tetap Selesaikan</button>
+      </div>
+    </div>
+  </div>
+
   <!-- =====================================================================
        6. JAVASCRIPT ENGINE UTAMA (TERINTEGRASI DENGAN CODE.GS)
        ===================================================================== -->
@@ -4003,6 +4046,152 @@
       document.getElementById('universalModal').classList.add('hidden');
     }
 
+    /* Label yang dilihat siswa selalu mengikuti posisi layar (A, B, C, ...),
+       sedangkan OptionLabel asli tetap dipakai untuk jawaban dan kunci server. */
+    function displayOptionLabel(index) {
+      let n = Number(index) || 0;
+      let label = '';
+      do {
+        label = String.fromCharCode(65 + (n % 26)) + label;
+        n = Math.floor(n / 26) - 1;
+      } while (n >= 0);
+      return label;
+    }
+    function optionDisplayMap(options) {
+      const map = {};
+      (Array.isArray(options) ? options : []).forEach((option, index) => {
+        if (option && option.OptionLabel !== undefined && option.OptionLabel !== null) {
+          map[String(option.OptionLabel)] = displayOptionLabel(index);
+        }
+      });
+      return map;
+    }
+    function stripOptionHtml(value) {
+      const box = document.createElement('div');
+      box.innerHTML = String(value || '');
+      return (box.textContent || '').replace(/\s+/g, ' ').trim();
+    }
+    function formatAnswerWithDisplayLabels(question, value) {
+      const options = question && Array.isArray(question.Options) ? question.Options : [];
+      const displayMap = optionDisplayMap(options);
+      const byLabel = {};
+      options.forEach((option, index) => { byLabel[String(option.OptionLabel)] = { option, index }; });
+      const choiceText = label => {
+        const found = byLabel[String(label)];
+        if (!found) return String(label);
+        const text = stripOptionHtml(found.option.OptionText || '');
+        return displayOptionLabel(found.index) + (text ? '. ' + text : '. (gambar)');
+      };
+      if (value === null || value === undefined || value === '' || value === '-') return 'Tidak dijawab';
+      if (typeof value === 'string') return choiceText(value);
+      if (Array.isArray(value)) return value.length ? value.map(choiceText).join('; ') : 'Tidak dijawab';
+      if (value && typeof value === 'object') {
+        const entries = Object.entries(value).sort((a, b) => {
+          const ai = byLabel[String(a[0])] ? byLabel[String(a[0])].index : 999;
+          const bi = byLabel[String(b[0])] ? byLabel[String(b[0])].index : 999;
+          return ai - bi;
+        });
+        if (!entries.length) return 'Tidak dijawab';
+        return entries.map(([label, pair]) => {
+          const found = byLabel[String(label)];
+          const left = found
+            ? (stripOptionHtml(found.option.OptionText || '') || ('Pernyataan ' + (found.index + 1)))
+            : ('Pernyataan ' + label);
+          return left + ' → ' + String(pair);
+        }).join('; ');
+      }
+      return String(value);
+    }
+    function discussionForDisplayLabels(question, discussion) {
+      let text = String(discussion || '');
+      if (!text || !question || !['PG', 'PGK'].includes(question.QuestionType)) return text;
+      const map = optionDisplayMap(question.Options);
+      if (!Object.keys(map).some(label => map[label] !== label)) return text;
+      const convertList = list => String(list).replace(/\b[A-E]\b/g, letter => '\u0001' + (map[letter] || letter) + '\u0002');
+      text = text.replace(/\b(jawaban|opsi|pilihan|kunci)(\s+benar)?(\s*[:=]?\s*)([A-E](?:\s*,\s*[A-E])*(?:\s*,?\s*(?:dan|&)\s*[A-E])?)/gi,
+        (whole, word, benar, sep, list) => word + (benar || '') + sep + convertList(list.toUpperCase()));
+      text = text.replace(/(?<![A-Za-z0-9])([A-E](?:\s*,\s*[A-E])+(?:\s*,?\s*dan\s*[A-E])?)(\s+(?:benar|tepat)\b)/g,
+        (whole, list, tail) => convertList(list) + tail);
+      text = text.replace(/(?<![A-Za-z0-9])([A-E])(\s+(?:benar|tepat)\b)/g,
+        (whole, letter, tail) => convertList(letter) + tail);
+      return text.replace(/\u0001/g, '').replace(/\u0002/g, '');
+    }
+
+    let _appConfirmResolver = null;
+    let _appConfirmPreviousFocus = null;
+    function closeAppConfirm(result) {
+      const modal = document.getElementById('appConfirmModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      document.removeEventListener('keydown', handleAppConfirmKeydown, true);
+      const resolve = _appConfirmResolver;
+      _appConfirmResolver = null;
+      if (_appConfirmPreviousFocus && document.contains(_appConfirmPreviousFocus)) {
+        try { _appConfirmPreviousFocus.focus({ preventScroll: true }); } catch (e) { _appConfirmPreviousFocus.focus(); }
+      }
+      _appConfirmPreviousFocus = null;
+      if (resolve) resolve(Boolean(result));
+    }
+    function handleAppConfirmKeydown(event) {
+      const modal = document.getElementById('appConfirmModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeAppConfirm(false);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const buttons = [document.getElementById('appConfirmCancel'), document.getElementById('appConfirmOk')].filter(Boolean);
+      if (!buttons.length) return;
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    }
+    function showAppConfirm(options) {
+      const opts = options || {};
+      const modal = document.getElementById('appConfirmModal');
+      const box = document.getElementById('appConfirmBox');
+      const cancelBtn = document.getElementById('appConfirmCancel');
+      const okBtn = document.getElementById('appConfirmOk');
+      if (!modal || !box || !cancelBtn || !okBtn) return Promise.resolve(false);
+      if (_appConfirmResolver) closeAppConfirm(false);
+      const tone = ['warning', 'success', 'danger', 'info'].includes(opts.tone) ? opts.tone : 'warning';
+      const icons = {
+        warning: 'fa-triangle-exclamation',
+        success: 'fa-circle-check',
+        danger: 'fa-trash-can',
+        info: 'fa-circle-question'
+      };
+      box.className = 'app-confirm-box ' + tone;
+      document.getElementById('appConfirmIcon').innerHTML = '<i class="fa-solid ' + (opts.icon || icons[tone]) + '"></i>';
+      document.getElementById('appConfirmTitle').textContent = opts.title || 'Konfirmasi';
+      document.getElementById('appConfirmMessage').textContent = opts.message || '';
+      const count = document.getElementById('appConfirmCount');
+      count.textContent = opts.countText || '';
+      count.classList.toggle('hidden', !opts.countText);
+      const details = document.getElementById('appConfirmDetails');
+      details.innerHTML = opts.detailsHtml || '';
+      details.classList.toggle('hidden', !opts.detailsHtml);
+      cancelBtn.textContent = opts.cancelText || 'Batal';
+      okBtn.textContent = opts.confirmText || 'Ya, Lanjutkan';
+      okBtn.className = 'btn ' + (tone === 'danger' ? 'btn-danger' : (tone === 'success' ? 'btn-success' : 'btn-primary'));
+      _appConfirmPreviousFocus = document.activeElement;
+      updateVisualViewportHeight();
+      modal.classList.remove('hidden');
+      document.addEventListener('keydown', handleAppConfirmKeydown, true);
+      return new Promise(resolve => {
+        _appConfirmResolver = resolve;
+        cancelBtn.onclick = () => closeAppConfirm(false);
+        okBtn.onclick = () => closeAppConfirm(true);
+        modal.onclick = event => { if (event.target === modal) closeAppConfirm(false); };
+        setTimeout(() => cancelBtn.focus({ preventScroll: true }), 30);
+      });
+    }
+
     /* ================= CRUD 1: DATA GURU ================= */
     function renderTeachersTable() {
       const q = (document.getElementById('searchTeacherInput').value || '').toLowerCase();
@@ -4594,10 +4783,14 @@
       const options = Array.isArray(q.Options) ? q.Options : [];
       const optionText = label => {
         const found = options.find(o => String(o.OptionLabel) === String(label));
-        return found && String(found.OptionText || '').trim() ? ' — ' + String(found.OptionText).trim() : '';
+        return found && String(found.OptionText || '').trim() ? ' — ' + stripOptionHtml(found.OptionText) : '';
+      };
+      const displayLabel = label => {
+        const index = options.findIndex(o => String(o.OptionLabel) === String(label));
+        return index >= 0 ? displayOptionLabel(index) : String(label);
       };
       if (Array.isArray(key)) {
-        return key.length ? key.map(label => String(label) + optionText(label)).join('; ') : 'Belum ada kunci';
+        return key.length ? key.map(label => displayLabel(label) + optionText(label)).join('; ') : 'Belum ada kunci';
       }
       if (key && typeof key === 'object') {
         const entries = Object.entries(key).sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true }));
@@ -4609,7 +4802,7 @@
       }
       const text = String(key || '').trim();
       if (!text || text === 'KOREKSI_MANUAL') return q.QuestionType === 'ESSAY' ? 'Koreksi manual' : 'Belum ada kunci';
-      return text + optionText(text);
+      return displayLabel(text) + optionText(text);
     }
 
     function questionMetadataLabel(q) {
@@ -4624,11 +4817,14 @@
       const meta = questionMetadataLabel(q);
       const img = safeImageSrc(q.QuestionImageURL)
         ? `<img class="question-mobile-thumb" src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar soal">` : '';
-      const options = (Array.isArray(q.Options) ? q.Options : []).map(o => {
+      const options = (Array.isArray(q.Options) ? q.Options : []).map((o, index) => {
+        const shownLabel = ['PG', 'PGK'].includes(q.QuestionType) ? displayOptionLabel(index) : String(index + 1);
         const oImg = safeImageSrc(o.OptionImageURL)
-          ? `<img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Gambar opsi ${escapeHtml(o.OptionLabel || '')}">` : '';
+          ? `<img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Gambar ${q.QuestionType === 'MENJODOHKAN' || q.QuestionType === 'BENAR_SALAH' ? 'pernyataan' : 'opsi'} ${shownLabel}">` : '';
+        const pairImg = safeImageSrc(o.PairImageURL)
+          ? `<img src="${escapeHtml(safeImageSrc(o.PairImageURL))}" alt="Gambar pasangan ${shownLabel}">` : '';
         const pair = o.PairText ? `<div style="margin-top:6px;color:var(--text-muted)">Pasangan: <strong>${escapeHtml(o.PairText)}</strong></div>` : '';
-        return `<div class="question-preview-option"><strong>${escapeHtml(o.OptionLabel || '')}.</strong> <span dir="auto">${formatRichText(o.OptionText || '')}</span>${pair}${oImg}</div>`;
+        return `<div class="question-preview-option"><strong>${shownLabel}.</strong> <span dir="auto">${formatRichText(o.OptionText || '')}</span>${oImg}${pair}${pairImg}</div>`;
       }).join('');
       const body = `
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
@@ -4641,7 +4837,7 @@
         ${img}
         ${options ? `<div class="question-preview-options">${options}</div>` : ''}
         <div class="question-mobile-key"><span>Kunci jawaban</span>${escapeHtml(humanQuestionAnswerKey(q))}</div>
-        ${q.Discussion ? `<div style="margin-top:14px;line-height:1.65"><strong>Pembahasan</strong><div dir="auto">${formatRichText(q.Discussion)}</div></div>` : ''}
+        ${q.Discussion ? `<div style="margin-top:14px;line-height:1.65"><strong>Pembahasan</strong><div dir="auto">${formatRichText(discussionForDisplayLabels(q, q.Discussion))}</div></div>` : ''}
       `;
       const footer = `
         <button class="btn btn-outline" onclick="closeUniversalModal()">Tutup</button>
@@ -5608,7 +5804,7 @@
       const validCount = list.filter(q => q.isValid).length;
       const invalidCount = list.length - validCount;
       const imageCount = list.reduce((sum, q) => sum + (safeImageSrc(q.QuestionImageURL) ? 1 : 0)
-        + (q.Options || []).filter(o => safeImageSrc(o.OptionImageURL)).length, 0);
+        + (q.Options || []).reduce((count, o) => count + (safeImageSrc(o.OptionImageURL) ? 1 : 0) + (safeImageSrc(o.PairImageURL) ? 1 : 0), 0), 0);
       document.getElementById('wordPreviewSummary').innerHTML =
         `Total dibaca: <strong>${list.length} soal</strong> | Gambar terdeteksi: <strong>${imageCount}</strong> | ` +
         `<span style="color:var(--success); font-weight:700;">Valid: ${validCount}</span> | ` +
@@ -5624,13 +5820,16 @@
           ? `<img class="import-preview-img" src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar soal ${q.Number || idx + 1}">` : '';
         const optsHtml = q.QuestionType === 'ESSAY'
           ? '<div class="import-preview-option"><span class="badge badge-yellow">Essay — koreksi manual guru</span></div>'
-          : (q.Options || []).map(o => {
+          : (q.Options || []).map((o, optionIndex) => {
+              const shownLabel = ['PG', 'PGK'].includes(q.QuestionType) ? displayOptionLabel(optionIndex) : String(optionIndex + 1);
               const oImg = safeImageSrc(o.OptionImageURL)
-                ? `<img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Gambar opsi ${escapeHtml(o.OptionLabel)}">` : '';
+                ? `<img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Gambar ${q.QuestionType === 'MENJODOHKAN' || q.QuestionType === 'BENAR_SALAH' ? 'pernyataan' : 'opsi'} ${shownLabel}">` : '';
+              const pairImg = safeImageSrc(o.PairImageURL)
+                ? `<img src="${escapeHtml(safeImageSrc(o.PairImageURL))}" alt="Gambar pasangan ${shownLabel}">` : '';
               const pair = q.QuestionType === 'MENJODOHKAN' || q.QuestionType === 'BENAR_SALAH'
                 ? ` <span class="badge badge-blue">${escapeHtml(o.PairText || '')}</span>` : '';
               const key = o.IsCorrect && q.QuestionType !== 'MENJODOHKAN' ? ' <span class="badge badge-green">Kunci</span>' : '';
-              return `<div class="import-preview-option"><strong>${escapeHtml(o.OptionLabel)}.</strong><div style="min-width:0;overflow-wrap:anywhere">${formatRichText(o.OptionText || '')}${pair}${key}${oImg}</div></div>`;
+              return `<div class="import-preview-option"><strong>${shownLabel}.</strong><div style="min-width:0;overflow-wrap:anywhere">${formatRichText(o.OptionText || '')}${oImg}${pair}${key}${pairImg}</div></div>`;
             }).join('');
         const statusHtml = q.isValid
           ? '<span class="badge badge-green"><i class="fa-solid fa-check"></i> Lengkap & valid</span>'
@@ -5788,9 +5987,15 @@
       }
 
       if (validQuestions.length < STATE.wordPreviewList.length) {
-        if (!confirm(`Terdapat ${STATE.wordPreviewList.length - validQuestions.length} soal yang belum valid dan akan dilewati. Lanjutkan mengimpor ${validQuestions.length} soal yang valid?`)) {
-          return;
-        }
+        const importConfirmed = await showAppConfirm({
+          tone: 'warning',
+          title: 'Ada Soal Belum Valid',
+          message: 'Soal yang belum valid akan dilewati. Soal yang valid tetap dapat diimpor sekarang.',
+          countText: (STATE.wordPreviewList.length - validQuestions.length) + ' soal dilewati • ' + validQuestions.length + ' soal valid',
+          cancelText: 'Periksa Lagi',
+          confirmText: 'Impor Soal Valid'
+        });
+        if (!importConfirmed) return;
       }
 
       const res = await callBackend('commitWordImportQuestions', [STATE.token, bankId, validQuestions], 'Menyimpan ' + validQuestions.length + ' soal ke Bank Soal...');
@@ -6464,19 +6669,35 @@
       }
 
       const s = res.summary;
-      const rowsHtml = (res.details || []).map(d => {
-        const stuAnsStr = typeof d.StudentAnswer === 'object' ? JSON.stringify(d.StudentAnswer) : String(d.StudentAnswer || '-');
-        const keyStr = typeof d.AnswerKey === 'object' ? JSON.stringify(d.AnswerKey) : String(d.AnswerKey || '-');
+      const details = (res.details || []).slice().sort((a, b) =>
+        Number(a.DisplayNumber || a.Number || 0) - Number(b.DisplayNumber || b.Number || 0));
+      const rowsHtml = details.map((d, detailIndex) => {
         const isEssay = d.QuestionType === 'ESSAY';
+        const stuAnsStr = isEssay
+          ? String(d.StudentAnswer || '-')
+          : formatAnswerWithDisplayLabels(d, d.StudentAnswer);
+        const keyHidden = d.AnswerKey === 'Disembunyikan';
+        const keyStr = keyHidden ? 'Disembunyikan' : formatAnswerWithDisplayLabels(d, d.AnswerKey);
+        const qImg = safeImageSrc(d.QuestionImageURL)
+          ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(d.QuestionImageURL))}" alt="Gambar soal ${detailIndex + 1}">` : '';
+        const optionsHtml = (Array.isArray(d.Options) ? d.Options : []).map((option, optionIndex) => {
+          const shownLabel = ['PG', 'PGK'].includes(d.QuestionType)
+            ? displayOptionLabel(optionIndex) : String(optionIndex + 1);
+          const optionImg = safeImageSrc(option.OptionImageURL)
+            ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(option.OptionImageURL))}" alt="Gambar ${d.QuestionType === 'MENJODOHKAN' || d.QuestionType === 'BENAR_SALAH' ? 'pernyataan' : 'opsi'} ${shownLabel}">` : '';
+          const pairImg = safeImageSrc(option.PairImageURL)
+            ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(option.PairImageURL))}" alt="Gambar pasangan ${shownLabel}">` : '';
+          return `<div class="gtka-review-option"><strong>${shownLabel}.</strong> <span dir="auto">${formatRichText(option.OptionText || '')}</span>${optionImg}${pairImg}</div>`;
+        }).join('');
         return `
           <tr>
-            <td><strong>#${d.Number}</strong></td>
+            <td><strong>#${escapeHtml(d.DisplayNumber || d.Number || detailIndex + 1)}</strong></td>
             <td><span class="badge ${isEssay ? 'badge-yellow' : 'badge-blue'}">${escapeHtml(d.QuestionType)}</span></td>
-            <td>${formatRichText(d.QuestionText)}</td>
+            <td>${formatRichText(d.QuestionText)}${qImg}${optionsHtml ? `<div class="gtka-review-options">${optionsHtml}</div>` : ''}</td>
             <td style="${isEssay ? 'white-space:pre-wrap; min-width:220px; background:#fefce8;' : ''}"><strong>${escapeHtml(stuAnsStr)}</strong></td>
             <td>${isEssay ? '<span class="badge badge-yellow">Koreksi Manual</span>' : `<span class="badge badge-green">${escapeHtml(keyStr)}</span>`}</td>
             <td>${isEssay ? '<span class="badge badge-gray">Manual</span>' : `<strong>${d.ScoreObtained} / ${d.MaxScore}</strong>`}</td>
-            <td style="font-size:12px;">${escapeHtml(d.Discussion)}</td>
+            <td style="font-size:12px;">${escapeHtml(discussionForDisplayLabels(d, d.Discussion || ''))}</td>
           </tr>
         `;
       }).join('');
@@ -6809,10 +7030,10 @@
       if (q.QuestionType === 'PG') {
         const curVal = saved.answer ? String(saved.answer) : '';
         area.innerHTML = (q.Options || []).map((opt, optIdx) => {
-          const displayLabel = String.fromCharCode(65 + optIdx);
+          const displayLabel = displayOptionLabel(optIdx);
           const selected = curVal === String(opt.OptionLabel);
           const imgHtml = safeImageSrc(opt.OptionImageURL)
-            ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" class="q-image-preview" style="max-height:180px;">`
+            ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" class="statement-image" alt="Gambar opsi ${displayLabel}">`
             : '';
           return `
             <div class="option-choice-card ${selected ? 'selected' : ''}" onclick="handleSelectPGAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
@@ -6828,10 +7049,10 @@
       } else if (q.QuestionType === 'PGK') {
         const curArr = Array.isArray(saved.answer) ? saved.answer : [];
         area.innerHTML = (q.Options || []).map((opt, optIdx) => {
-          const displayLabel = String.fromCharCode(65 + optIdx);
+          const displayLabel = displayOptionLabel(optIdx);
           const selected = curArr.includes(String(opt.OptionLabel));
           const imgHtml = safeImageSrc(opt.OptionImageURL)
-            ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" class="q-image-preview" style="max-height:180px;">`
+            ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" class="statement-image" alt="Gambar opsi ${displayLabel}">`
             : '';
           return `
             <div class="option-choice-card ${selected ? 'selected' : ''}" onclick="handleTogglePGKAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}')">
@@ -6846,8 +7067,25 @@
 
       } else if (q.QuestionType === 'MENJODOHKAN') {
         const curMap = (typeof saved.answer === 'object' && saved.answer !== null) ? saved.answer : {};
-        const choices = q.MatchingChoices || [];
+        const choices = (q.MatchingChoices || []).map(choice => {
+          if (choice && typeof choice === 'object') {
+            return {
+              text: String(choice.PairText || choice.Text || choice.Value || ''),
+              image: choice.PairImageURL || choice.ImageURL || choice.OptionImageURL || ''
+            };
+          }
+          const pairedOption = (q.Options || []).find(opt =>
+            String(opt.PairText || '') === String(choice) && safeImageSrc(opt.PairImageURL));
+          return { text: String(choice), image: pairedOption ? pairedOption.PairImageURL : '' };
+        }).filter(choice => choice.text);
+        const choiceGallery = choices.some(choice => safeImageSrc(choice.image))
+          ? `<div class="gtka-matching-choice-gallery" aria-label="Pilihan pasangan bergambar">${choices.map(choice => `
+              <div class="gtka-matching-choice">
+                ${safeImageSrc(choice.image) ? `<img class="gtka-pair-image" src="${escapeHtml(safeImageSrc(choice.image))}" alt="Gambar pasangan ${escapeHtml(choice.text)}">` : ''}
+                <strong>${escapeHtml(choice.text)}</strong>
+              </div>`).join('')}</div>` : '';
         area.innerHTML = `
+          ${choiceGallery}
           <div class="table-responsive">
             <table class="data-table exam-matching-table">
               <colgroup><col class="exam-match-statement-col"><col class="exam-match-answer-col"></colgroup>
@@ -6858,20 +7096,25 @@
                 </tr>
               </thead>
               <tbody>
-                ${(q.Options || []).map(opt => {
+                ${(q.Options || []).map((opt, optIdx) => {
                   const chosenVal = curMap[opt.OptionLabel] || '';
-                  const imgHtml = safeImageSrc(opt.OptionImageURL) ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" style="max-height:100px; display:block; margin-top:6px;">` : '';
+                  const chosenChoice = choices.find(choice => choice.text === chosenVal);
+                  const imgHtml = safeImageSrc(opt.OptionImageURL)
+                    ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" alt="Gambar pernyataan ${optIdx + 1}">` : '';
+                  const pairImgHtml = chosenChoice && safeImageSrc(chosenChoice.image)
+                    ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(chosenChoice.image))}" alt="Gambar pasangan terpilih ${escapeHtml(chosenChoice.text)}">` : '';
                   return `
                     <tr>
                       <td dir="auto" class="${hasArabicText(opt.OptionText) ? 'arabic-text' : ''}">
-                        <strong>${escapeHtml(opt.OptionLabel)}.</strong> ${formatRichText(opt.OptionText)}
+                        <strong>${optIdx + 1}.</strong> ${formatRichText(opt.OptionText)}
                         ${imgHtml}
                       </td>
                       <td>
-                        <select class="form-control" onchange="handleSelectMatchingAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}', this.value)">
+                        <select class="form-control" aria-label="Pilih pasangan untuk pernyataan ${optIdx + 1}" onchange="handleSelectMatchingAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}', this.value)">
                           <option value="">-- Pilih Pasangan Jawaban --</option>
-                          ${choices.map(ch => `<option value="${escapeHtml(ch)}" ${chosenVal === ch ? 'selected' : ''}>${escapeHtml(ch)}</option>`).join('')}
+                          ${choices.map(choice => `<option value="${escapeHtml(choice.text)}" ${chosenVal === choice.text ? 'selected' : ''}>${escapeHtml(choice.text)}</option>`).join('')}
                         </select>
+                        ${pairImgHtml}
                       </td>
                     </tr>
                   `;
@@ -6896,12 +7139,12 @@
                 </tr>
               </thead>
               <tbody>
-                ${(q.Options || []).map(opt => {
+                ${(q.Options || []).map((opt, optIdx) => {
                   const chosen = curMap[opt.OptionLabel] || '';
-                  const imgHtml = safeImageSrc(opt.OptionImageURL) ? `<img src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" style="max-height:100px; display:block; margin-top:6px;">` : '';
+                  const imgHtml = safeImageSrc(opt.OptionImageURL) ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(opt.OptionImageURL))}" alt="Gambar pernyataan ${optIdx + 1}">` : '';
                   return `
                     <tr>
-                      <td><strong>${escapeHtml(opt.OptionLabel)}</strong></td>
+                      <td><strong>${optIdx + 1}</strong></td>
                       <td dir="auto" class="${hasArabicText(opt.OptionText) ? 'arabic-text' : ''}">${formatRichText(opt.OptionText)}${imgHtml}</td>
                       <td class="exam-bs-choice-cell">
                         <input type="radio" name="bs_${q.QuestionID}_${opt.OptionLabel}" ${chosen === 'BENAR' ? 'checked' : ''} onchange="handleSelectBSAnswer('${q.QuestionID}', '${escapeHtml(opt.OptionLabel)}', 'BENAR')" style="transform:scale(1.3); cursor:pointer;">
@@ -6975,6 +7218,7 @@
       map[label] = pairVal;
       cur.answer = map;
       STATE.examRunner.answers[questionId] = cur;
+      renderCurrentExamQuestion();
       renderExamNavGrid();
       triggerAutoSaveAnswer(questionId);
     }
@@ -7032,7 +7276,7 @@
       }
     }
 
-    function confirmFinishExam() {
+    async function confirmFinishExam() {
       if (STATE.examRunner.isPreview) {
         exitTeacherExamPreview();
         return;
@@ -7055,24 +7299,22 @@
         if (st.isDoubt) doubtCount++;
       });
       const unanswered = qs.length - answeredCount;
-
-      const body = `
-        <div style="font-size:14px; line-height:1.6;">
-          <p>Apakah Anda yakin ingin mengakhiri dan mengumpulkan jawaban ujian ini?</p>
-          <div style="margin:14px 0; padding:14px; background:#f8fafc; border-radius:8px; border:1px solid var(--border);">
-            <div>Total Soal: <strong>${qs.length} Soal</strong></div>
-            <div style="color:var(--success);">Sudah Dijawab: <strong>${answeredCount} Soal</strong></div>
-            <div style="color:var(--danger);">Belum Dijawab: <strong>${unanswered} Soal</strong></div>
-            <div style="color:var(--warning);">Ditandai Ragu-Ragu: <strong>${doubtCount} Soal</strong></div>
-          </div>
-          ${unanswered > 0 ? '<p style="color:var(--danger); font-weight:700;">Masih ada soal yang belum Anda jawab. Periksa kembali jika waktu masih tersedia!</p>' : ''}
-        </div>
-      `;
-      const footer = `
-        <button class="btn btn-outline" onclick="closeUniversalModal()">Kembali Periksa Soal</button>
-        <button class="btn btn-success" onclick="executeSubmitStudentExam(false)"><i class="fa-solid fa-paper-plane"></i> Ya, Kumpulkan Ujian Sekarang</button>
-      `;
-      openUniversalModal('Konfirmasi Pengumpulan Ujian', body, footer);
+      const confirmed = await showAppConfirm({
+        tone: unanswered > 0 ? 'warning' : 'success',
+        icon: unanswered > 0 ? 'fa-triangle-exclamation' : 'fa-circle-check',
+        title: unanswered > 0 ? 'Masih Ada Soal Kosong' : 'Siap Mengumpulkan Ujian?',
+        message: unanswered > 0
+          ? 'Periksa lagi sebelum mengumpulkan. Soal yang kosong akan mendapat skor 0.'
+          : 'Semua soal sudah dijawab. Setelah dikumpulkan, jawaban tidak dapat diubah lagi.',
+        countText: unanswered > 0 ? unanswered + ' soal belum dijawab' : qs.length + ' soal sudah dijawab',
+        detailsHtml: '<div>Total soal: <strong>' + qs.length + ' soal</strong></div>' +
+          '<div style="color:var(--success)">Sudah dijawab: <strong>' + answeredCount + ' soal</strong></div>' +
+          '<div style="color:var(--danger)">Belum dijawab: <strong>' + unanswered + ' soal</strong></div>' +
+          '<div style="color:var(--warning)">Ditandai ragu-ragu: <strong>' + doubtCount + ' soal</strong></div>',
+        cancelText: 'Kembali Menjawab',
+        confirmText: 'Tetap Selesaikan'
+      });
+      if (confirmed) await executeSubmitStudentExam(false);
     }
 
     async function handleAutoTimeoutSubmit() {
@@ -7081,6 +7323,7 @@
     }
 
     async function executeSubmitStudentExam(isAutoTimeout) {
+      closeAppConfirm(false);
       closeUniversalModal();
       try {
         const res = await callBackend(
@@ -8603,12 +8846,13 @@
 
       const optsHtml = qType === 'ESSAY'
         ? `<textarea class="form-control" rows="3" disabled placeholder="Area ketik jawaban essay siswa (tidak diperiksa otomatis)..."></textarea>`
-        : opts.map(o => {
-        const lbl = escapeHtml(o.OptionLabel);
+        : opts.map((o, optionIndex) => {
+        const lbl = ['PG', 'PGK'].includes(qType) ? displayOptionLabel(optionIndex) : String(optionIndex + 1);
         const txt = formatRichText(o.OptionText);
         const isArOpt = hasArabicText(o.OptionText);
-        const oImg = safeImageSrc(o.OptionImageURL) ? `<br><img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" style="max-height:110px; border-radius:4px; margin-top:4px;">` : '';
-        const pair = (qType === 'MENJODOHKAN' || qType === 'BENAR_SALAH') ? ` &rarr; <span class="badge badge-blue">${escapeHtml(o.PairText)}</span>` : '';
+        const oImg = safeImageSrc(o.OptionImageURL) ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Gambar ${qType === 'MENJODOHKAN' || qType === 'BENAR_SALAH' ? 'pernyataan' : 'opsi'} ${lbl}">` : '';
+        const pairImg = safeImageSrc(o.PairImageURL) ? `<img class="statement-image" src="${escapeHtml(safeImageSrc(o.PairImageURL))}" alt="Gambar pasangan ${lbl}">` : '';
+        const pair = (qType === 'MENJODOHKAN' || qType === 'BENAR_SALAH') ? ` &rarr; <span class="badge badge-blue">${escapeHtml(o.PairText)}</span>${pairImg}` : '';
         const badge = (String(o.IsCorrect).toUpperCase() === 'TRUE' && (qType === 'PG' || qType === 'PGK')) ? ' <span class="badge badge-green">Kunci</span>' : '';
         return `<div dir="auto" class="${isArOpt ? 'arabic-text' : ''}" style="padding:7px 10px; border:1px solid var(--border); border-radius:6px; margin-bottom:6px; background:#f8fafc;"><b>${lbl}.</b> ${txt}${pair}${badge}${oImg}</div>`;
       }).join('');
@@ -8926,7 +9170,7 @@
         if ((raw.QuestionType === 'PG' || raw.QuestionType === 'PGK') && randomizeOpt) {
           opts = shuffleArr(opts);
         } else if (raw.QuestionType === 'MENJODOHKAN') {
-          matchingChoices = shuffleArr(opts.map(o => o.PairText || ''));
+          matchingChoices = shuffleArr(opts.map(o => safeImageSrc(o.PairImageURL) ? { PairText: o.PairText || '', PairImageURL: o.PairImageURL } : (o.PairText || '')));
         }
         return {
           Number: idx + 1,
@@ -9693,27 +9937,46 @@
       const optionsBox = gtkaEl('div', 'gtka-options');
       const options = gtkaArray(q.Options);
       if (q.QuestionType === 'PG' || q.QuestionType === 'PGK') {
-        options.forEach(function(option) {
+        options.forEach(function(option, optionIndex) {
           const label = String(option.OptionLabel || '');
-          const btn = gtkaButton(label + '. ' + gtkaText(option.OptionText, ''), 'gtka-option', function(){
+          const shownLabel = displayOptionLabel(optionIndex);
+          const btn = gtkaButton('', 'gtka-option', function(){
             if (q.Answered || state.busy) return;
             if (q.QuestionType === 'PG') state.selectedSet = new Set([label]);
             else if (state.selectedSet.has(label)) state.selectedSet.delete(label);
             else state.selectedSet.add(label);
             gtkaRenderRemoteSelection();
           });
+          const content = gtkaEl('span', 'gtka-option-content');
+          content.appendChild(gtkaEl('span', 'gtka-option-label', shownLabel));
+          const main = gtkaEl('span', 'gtka-option-main');
+          main.appendChild(gtkaEl('span', '', gtkaText(option.OptionText, '')));
+          const optImage = gtkaSafeImage(option.OptionImageURL, 'Gambar opsi ' + shownLabel);
+          if (optImage) {
+            optImage.className = 'gtka-option-image';
+            main.appendChild(optImage);
+          }
+          content.appendChild(main);
+          btn.appendChild(content);
           btn.dataset.gtkaRemoteChoice = label;
+          btn.setAttribute('aria-label', 'Opsi ' + shownLabel + (option.OptionText ? ': ' + option.OptionText : ' bergambar'));
           btn.setAttribute('aria-pressed', state.selectedSet.has(label) ? 'true' : 'false');
           btn.disabled = Boolean(q.Answered);
           optionsBox.appendChild(btn);
-          const optImage = gtkaSafeImage(option.OptionImageURL, 'Gambar opsi ' + label);
-          if (optImage) optionsBox.appendChild(optImage);
         });
       } else if (q.QuestionType === 'BENAR_SALAH') {
-        options.forEach(function(option) {
+        options.forEach(function(option, optionIndex) {
           const label = String(option.OptionLabel || '');
           const group = gtkaEl('div', 'gtka-card');
-          group.appendChild(gtkaEl('p', '', label + '. ' + gtkaText(option.OptionText, '')));
+          const head = gtkaEl('div', 'gtka-statement-head');
+          head.appendChild(gtkaEl('span', 'gtka-option-label', String(optionIndex + 1)));
+          head.appendChild(gtkaEl('p', '', gtkaText(option.OptionText, '')));
+          group.appendChild(head);
+          const statementImage = gtkaSafeImage(option.OptionImageURL, 'Gambar pernyataan ' + (optionIndex + 1));
+          if (statementImage) {
+            statementImage.className = 'gtka-statement-image';
+            group.appendChild(statementImage);
+          }
           const row = gtkaEl('div', 'gtka-actions');
           ['BENAR','SALAH'].forEach(function(value) {
             const btn = gtkaButton(value === 'BENAR' ? 'Benar' : 'Salah', 'gtka-option', function(){
@@ -9731,26 +9994,76 @@
           optionsBox.appendChild(group);
         });
       } else if (q.QuestionType === 'MENJODOHKAN') {
-        const choices = gtkaArray(q.MatchingChoices);
-        options.forEach(function(option) {
+        const choices = gtkaArray(q.MatchingChoices).map(function(choice) {
+          if (choice && typeof choice === 'object') {
+            return {
+              text:String(choice.PairText || choice.Text || choice.Value || ''),
+              image:choice.PairImageURL || choice.ImageURL || choice.OptionImageURL || ''
+            };
+          }
+          const pairedOption = options.find(function(option) {
+            return String(option.PairText || '') === String(choice) && safeImageSrc(option.PairImageURL);
+          });
+          return { text:String(choice), image:pairedOption ? pairedOption.PairImageURL : '' };
+        }).filter(function(choice){ return choice.text; });
+        if (choices.some(function(choice){ return safeImageSrc(choice.image); })) {
+          const gallery = gtkaEl('div', 'gtka-matching-choice-gallery');
+          gallery.setAttribute('aria-label', 'Pilihan pasangan bergambar');
+          choices.forEach(function(choice) {
+            const card = gtkaEl('div', 'gtka-matching-choice');
+            const pairImage = gtkaSafeImage(choice.image, 'Gambar pasangan ' + choice.text);
+            if (pairImage) {
+              pairImage.className = 'gtka-pair-image';
+              card.appendChild(pairImage);
+            }
+            card.appendChild(gtkaEl('strong', '', choice.text));
+            gallery.appendChild(card);
+          });
+          optionsBox.appendChild(gallery);
+        }
+        options.forEach(function(option, optionIndex) {
           const label = String(option.OptionLabel || '');
           const group = gtkaEl('div', 'gtka-card');
-          group.appendChild(gtkaEl('p', '', label + '. ' + gtkaText(option.OptionText, '')));
+          const head = gtkaEl('div', 'gtka-statement-head');
+          head.appendChild(gtkaEl('span', 'gtka-option-label', String(optionIndex + 1)));
+          head.appendChild(gtkaEl('p', '', gtkaText(option.OptionText, '')));
+          group.appendChild(head);
+          const statementImage = gtkaSafeImage(option.OptionImageURL, 'Gambar pernyataan ' + (optionIndex + 1));
+          if (statementImage) {
+            statementImage.className = 'gtka-statement-image';
+            group.appendChild(statementImage);
+          }
           const select = document.createElement('select');
           select.className = 'gtka-select-answer';
           select.disabled = Boolean(q.Answered);
-          select.setAttribute('aria-label', 'Pilih pasangan untuk pernyataan ' + label);
+          select.setAttribute('aria-label', 'Pilih pasangan untuk pernyataan ' + (optionIndex + 1));
           const blank = document.createElement('option');
           blank.value = ''; blank.textContent = '— Pilih pasangan —';
           select.appendChild(blank);
           choices.forEach(function(choice) {
             const opt = document.createElement('option');
-            opt.value = String(choice); opt.textContent = String(choice);
+            opt.value = choice.text; opt.textContent = choice.text;
             select.appendChild(opt);
           });
           select.value = state.selectedMap[label] || '';
-          select.addEventListener('change', function(){ state.selectedMap[label] = select.value; });
+          const selectedPairBox = gtkaEl('div', 'gtka-selected-pair-image');
+          const renderSelectedPairImage = function() {
+            selectedPairBox.replaceChildren();
+            const selectedChoice = choices.find(function(choice){ return choice.text === select.value; });
+            const pairImage = selectedChoice
+              ? gtkaSafeImage(selectedChoice.image, 'Gambar pasangan terpilih ' + selectedChoice.text) : null;
+            if (pairImage) {
+              pairImage.className = 'gtka-pair-image';
+              selectedPairBox.appendChild(pairImage);
+            }
+          };
+          renderSelectedPairImage();
+          select.addEventListener('change', function(){
+            state.selectedMap[label] = select.value;
+            renderSelectedPairImage();
+          });
           group.appendChild(select);
+          group.appendChild(selectedPairBox);
           optionsBox.appendChild(group);
         });
       } else {
@@ -9822,19 +10135,7 @@
       throw new Error('Jenis soal ini belum dapat dijawab pada latihan otomatis.');
     }
     function gtkaFormatAnswerKey(q, key) {
-      const options = gtkaArray(q.Options);
-      function optionText(label) {
-        const found = options.find(function(o){ return String(o.OptionLabel) === String(label); });
-        return found ? label + '. ' + gtkaText(found.OptionText, '') : String(label);
-      }
-      if (typeof key === 'string') return optionText(key);
-      if (Array.isArray(key)) return key.map(optionText).join('; ');
-      if (key && typeof key === 'object') {
-        return Object.keys(key).sort().map(function(label){
-          return label + ' → ' + String(key[label]);
-        }).join('; ');
-      }
-      return '-';
+      return formatAnswerWithDisplayLabels(q, key);
     }
     function gtkaHasCompleteRemoteFeedback(feedback) {
       return Boolean(feedback && typeof feedback === 'object' &&
@@ -9859,7 +10160,26 @@
       box.appendChild(gtkaEl('strong', '', feedback.isFullCorrect ? 'Benar penuh. ' : (score > 0 ? 'Sebagian benar. ' : 'Belum tepat. ')));
       box.appendChild(gtkaEl('span', '', 'Skor server: ' + gtkaFmt(score) + ' dari ' + gtkaFmt(max) + '.'));
       box.appendChild(gtkaEl('div', '', 'Jawaban benar: ' + gtkaFormatAnswerKey(q, feedback.answerKey)));
-      if (feedback.discussion) box.appendChild(gtkaEl('div', '', 'Pembahasan: ' + feedback.discussion));
+      const keyLabels = Array.isArray(feedback.answerKey)
+        ? feedback.answerKey.map(String)
+        : (feedback.answerKey && typeof feedback.answerKey === 'object'
+          ? Object.keys(feedback.answerKey)
+          : [String(feedback.answerKey || '')]);
+      const feedbackImages = gtkaEl('div', 'gtka-feedback-images');
+      gtkaArray(q.Options).forEach(function(option, optionIndex) {
+        if (!keyLabels.includes(String(option.OptionLabel))) return;
+        const shownLabel = ['PG', 'PGK'].includes(q.QuestionType)
+          ? displayOptionLabel(optionIndex) : String(optionIndex + 1);
+        const image = gtkaSafeImage(option.OptionImageURL,
+          'Gambar ' + (['PG', 'PGK'].includes(q.QuestionType) ? 'opsi ' : 'pernyataan ') + shownLabel);
+        if (image) feedbackImages.appendChild(image);
+        const pairImage = gtkaSafeImage(option.PairImageURL, 'Gambar pasangan ' + shownLabel);
+        if (pairImage) feedbackImages.appendChild(pairImage);
+      });
+      if (feedbackImages.childNodes.length) box.appendChild(feedbackImages);
+      if (feedback.discussion) {
+        box.appendChild(gtkaEl('div', '', 'Pembahasan: ' + discussionForDisplayLabels(q, feedback.discussion)));
+      }
       if (feedback.topicName || feedback.cognitiveLevel) {
         box.appendChild(gtkaEl('div', 'gtka-muted', 'Topik: ' + gtkaText(feedback.topicName, '-') + ' • Level: ' + gtkaText(feedback.cognitiveLevel, '-')));
       }
@@ -9901,7 +10221,21 @@
       const state = gtkaRemotePractice;
       if (!state || state.busy) return;
       const unanswered = state.questions.filter(function(q){ return !q.Answered; }).length;
-      if (unanswered && !window.confirm('Masih ada ' + unanswered + ' soal belum dijawab. Selesaikan sesi sekarang? Soal kosong mendapat skor 0.')) return;
+      const isDaily = state.session.Mode === 'KUIS_HARIAN';
+      const confirmed = await showAppConfirm({
+        tone: unanswered > 0 ? 'warning' : 'success',
+        icon: unanswered > 0 ? 'fa-triangle-exclamation' : 'fa-circle-check',
+        title: unanswered > 0 ? 'Masih Ada Soal Kosong' : (isDaily ? 'Siap Menyelesaikan Kuis?' : 'Siap Menyelesaikan Latihan?'),
+        message: unanswered > 0
+          ? 'Kamu masih bisa kembali menjawab. Jika tetap selesai sekarang, soal yang kosong mendapat skor 0.'
+          : 'Semua soal sudah dijawab. Hasil dan pembahasan akan ditampilkan setelah sesi selesai.',
+        countText: unanswered > 0
+          ? unanswered + ' soal belum dijawab'
+          : state.questions.length + ' soal sudah dijawab',
+        cancelText: 'Kembali Menjawab',
+        confirmText: 'Tetap Selesaikan'
+      });
+      if (!confirmed) return;
       state.busy = true;
       gtkaRenderRemotePractice();
       try {
@@ -9994,6 +10328,29 @@
             gtkaText(q.QuestionType).replace('_', '/')));
           if (q.StimulusText) card.appendChild(gtkaEl('div', 'gtka-stimulus', q.StimulusText));
           card.appendChild(gtkaEl('p', '', gtkaText(q.QuestionText, 'Perhatikan gambar/pernyataan berikut.')));
+          const reviewQuestionImage = gtkaSafeImage(q.QuestionImageURL, 'Gambar soal ' + (idx + 1));
+          if (reviewQuestionImage) card.appendChild(reviewQuestionImage);
+          const reviewOptions = gtkaEl('div', 'gtka-review-options');
+          gtkaArray(q.Options).forEach(function(option, optionIndex) {
+            const shownLabel = ['PG', 'PGK'].includes(q.QuestionType)
+              ? displayOptionLabel(optionIndex) : String(optionIndex + 1);
+            const optionCard = gtkaEl('div', 'gtka-review-option');
+            optionCard.appendChild(gtkaEl('strong', '', shownLabel + '. '));
+            optionCard.appendChild(gtkaEl('span', '', gtkaText(option.OptionText, '')));
+            const optionImage = gtkaSafeImage(option.OptionImageURL,
+              'Gambar ' + (['PG', 'PGK'].includes(q.QuestionType) ? 'opsi ' : 'pernyataan ') + shownLabel);
+            if (optionImage) {
+              optionImage.className = 'gtka-option-image';
+              optionCard.appendChild(optionImage);
+            }
+            const pairImage = gtkaSafeImage(option.PairImageURL, 'Gambar pasangan ' + shownLabel);
+            if (pairImage) {
+              pairImage.className = 'gtka-pair-image';
+              optionCard.appendChild(pairImage);
+            }
+            reviewOptions.appendChild(optionCard);
+          });
+          if (reviewOptions.childNodes.length) card.appendChild(reviewOptions);
           card.appendChild(gtkaEl('div', 'gtka-muted', 'Jawaban Anda: ' +
             (q.StudentAnswer === null || q.StudentAnswer === undefined
               ? 'Tidak dijawab' : gtkaFormatAnswerKey(q, q.StudentAnswer))));
@@ -10976,10 +11333,14 @@
           actions.appendChild(gtkaButton('Terbitkan Paket', 'btn btn-primary', function(){ gtkaTeacherPackageAction('publishTkaPackage', pkg.PackageID); }));
         }
         if (pkg.Status !== 'ARCHIVED') {
-          actions.appendChild(gtkaButton('Arsipkan Paket', 'btn btn-outline', function(){
-            if (window.confirm('Arsipkan paket "' + gtkaText(pkg.Title) + '"? Siswa tidak dapat memulai paket ini lagi.')) {
-              gtkaTeacherPackageAction('archiveTkaPackage', pkg.PackageID);
-            }
+          actions.appendChild(gtkaButton('Arsipkan Paket', 'btn btn-outline', async function(){
+            const confirmed = await showAppConfirm({
+              tone: 'warning', icon: 'fa-box-archive',
+              title: 'Arsipkan Paket?',
+              message: 'Paket "' + gtkaText(pkg.Title) + '" akan diarsipkan. Siswa tidak dapat memulai paket ini lagi.',
+              cancelText: 'Batal', confirmText: 'Arsipkan Paket'
+            });
+            if (confirmed) gtkaTeacherPackageAction('archiveTkaPackage', pkg.PackageID);
           }));
         }
         row.appendChild(actions);
@@ -11443,17 +11804,25 @@
           }));
         }
         if (item.Status === 'PUBLISHED') {
-          actions.appendChild(gtkaButton('Tutup Sesi', 'btn btn-outline', function(){
-            if (window.confirm('Tutup Kuis Harian "' + gtkaText(item.Title) + '"? Attempt yang masih berjalan akan diselesaikan dengan jawaban yang sudah terkirim.')) {
-              gtkaTeacherDailyAction('closeDailyQuiz', item);
-            }
+          actions.appendChild(gtkaButton('Tutup Sesi', 'btn btn-outline', async function(){
+            const confirmed = await showAppConfirm({
+              tone: 'warning', icon: 'fa-lock',
+              title: 'Tutup Kuis Harian?',
+              message: 'Kuis "' + gtkaText(item.Title) + '" akan ditutup. Attempt yang masih berjalan diselesaikan dengan jawaban yang sudah terkirim.',
+              cancelText: 'Batal', confirmText: 'Tutup Sesi'
+            });
+            if (confirmed) gtkaTeacherDailyAction('closeDailyQuiz', item);
           }));
         }
         if (item.Status === 'CLOSED') {
-          actions.appendChild(gtkaButton('Buka Attempt Baru', 'btn btn-outline', function(){
-            if (window.confirm('Buka attempt baru untuk semua siswa kelas ini? Ranking memakai hasil terbaik tiap siswa dan poin kuis tidak diberikan dobel.')) {
-              gtkaTeacherDailyAction('reopenDailyQuizRetake', item);
-            }
+          actions.appendChild(gtkaButton('Buka Attempt Baru', 'btn btn-outline', async function(){
+            const confirmed = await showAppConfirm({
+              tone: 'info', icon: 'fa-rotate-right',
+              title: 'Buka Attempt Baru?',
+              message: 'Semua siswa kelas ini dapat mencoba lagi. Ranking memakai hasil terbaik tiap siswa dan poin kuis tidak diberikan dobel.',
+              cancelText: 'Batal', confirmText: 'Buka Attempt'
+            });
+            if (confirmed) gtkaTeacherDailyAction('reopenDailyQuizRetake', item);
           }));
         }
         actions.appendChild(gtkaButton('Lihat Ranking', 'btn btn-outline', function(){
@@ -11591,7 +11960,13 @@
         if (['ASSIGNED','IN_PROGRESS','NEEDS_TEACHER'].includes(item.Status)) {
           const actions = gtkaEl('div', 'gtka-inline-actions');
           actions.appendChild(gtkaButton('Batalkan Tugas', 'btn btn-outline', async function(){
-            if (!window.confirm('Batalkan tugas remedial ini?')) return;
+            const confirmed = await showAppConfirm({
+              tone: 'danger', icon: 'fa-ban',
+              title: 'Batalkan Tugas Remedial?',
+              message: 'Tugas Misi Perbaikan ini akan dibatalkan untuk siswa tersebut.',
+              cancelText: 'Batal', confirmText: 'Batalkan Tugas'
+            });
+            if (!confirmed) return;
             try {
               await callGameBackend('cancelRemedial', {RemedialID:item.RemedialID});
               showToast('Tugas remedial dibatalkan.', 'success');
