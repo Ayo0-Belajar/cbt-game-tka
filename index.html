@@ -1211,7 +1211,25 @@
     .gtka-sim-font-small .gtka-question,.gtka-sim-font-small .gtka-stimulus,.gtka-sim-font-small .gtka-option{font-size:15px}
     .gtka-sim-font-normal .gtka-question{font-size:19px}.gtka-sim-font-normal .gtka-stimulus,.gtka-sim-font-normal .gtka-option{font-size:17px}
     .gtka-sim-font-large .gtka-question{font-size:23px}.gtka-sim-font-large .gtka-stimulus,.gtka-sim-font-large .gtka-option{font-size:20px}
-    .gtka-doubt-btn[aria-pressed="true"]{background:#f59e0b!important;color:#111827!important;border-color:#d97706!important;font-weight:900}
+    .gtka-sim-standard-warning{display:flex;gap:12px;align-items:flex-start;border:3px solid #f59e0b;background:linear-gradient(180deg,#fff7ed,#ffedd5);color:#7c2d12;border-radius:16px;padding:15px 16px;margin:14px 0;font-size:16px;line-height:1.55;box-shadow:0 8px 22px rgba(217,119,6,.16)}
+    .gtka-sim-standard-warning.hidden{display:none!important}
+    .gtka-sim-standard-warning .gtka-sim-warning-icon{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f59e0b;color:#fff;font-size:21px}
+    .gtka-sim-standard-warning strong{display:block;font-size:17px;color:#9a3412}
+    .gtka-sim-standard-warning.is-standard{border-color:#22c55e;background:#f0fdf4;color:#14532d;box-shadow:none}
+    .gtka-sim-standard-warning.is-standard .gtka-sim-warning-icon{background:#16a34a}
+    .gtka-sim-standard-warning.is-standard strong{color:#166534}
+    #gtkaCreateMetadataSummary.gtka-summary-warning{border:3px solid #f59e0b;background:#fff7ed;color:#7c2d12;font-weight:700}
+    #gtkaPracticeBody{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
+    .gtka-nav-prev,.exam-prev-btn{background:#d9b98f!important;color:#3f2a16!important;border:2px solid #b98a56!important;font-weight:900!important}
+    .gtka-nav-prev:hover:not(:disabled),.exam-prev-btn:hover:not(:disabled){background:#cda878!important;color:#2f1f0f!important}
+    .gtka-nav-next,.exam-next-btn{background:#16a34a!important;color:#fff!important;border:2px solid #15803d!important;font-weight:900!important}
+    .gtka-nav-next:hover:not(:disabled),.exam-next-btn:hover:not(:disabled){background:#15803d!important;color:#fff!important}
+    .gtka-doubt-btn{background:#facc15!important;color:#422006!important;border:2px solid #ca8a04!important;font-weight:900!important}
+    .gtka-doubt-btn:hover:not(:disabled){background:#fde047!important;color:#422006!important}
+    .gtka-doubt-btn[aria-pressed="true"]{background:#eab308!important;color:#111827!important;border:3px solid #854d0e!important;font-weight:900!important;box-shadow:inset 0 0 0 2px #fef08a,0 0 0 3px rgba(234,179,8,.28)}
+    .gtka-nav-prev:disabled,.gtka-nav-next:disabled,.gtka-doubt-btn:disabled,.exam-prev-btn:disabled,.exam-next-btn:disabled{opacity:.42!important;filter:grayscale(.35);cursor:not-allowed!important;box-shadow:none!important}
+    .exam-doubt-label{background:#facc15!important;color:#422006!important;border:2px solid #ca8a04}
+    .exam-doubt-label:has(input:checked){background:#eab308!important;color:#111827!important;border-color:#854d0e;box-shadow:inset 0 0 0 2px #fef08a}
     .gtka-grid-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55);padding:14px}
     .gtka-grid-modal.hidden{display:none!important}
     .gtka-grid-box{background:#fff;border-radius:20px;padding:20px;width:min(560px,100%);max-height:min(86vh,760px);overflow:auto;box-shadow:0 24px 60px rgba(15,23,42,.35)}
@@ -2570,7 +2588,7 @@
               <div class="gtka-field"><label for="gtkaCreateMode">Mode paket</label><select id="gtkaCreateMode" onchange="gtkaCreateModeChanged()"><option value="LATIHAN">Latihan — pembahasan setelah menjawab</option><option value="SIMULASI">Simulasi TKA — 30 soal, 75 menit, kunci setelah selesai</option><option value="CAMPURAN">Campuran — bisa Latihan dan Simulasi</option></select></div>
               <div class="gtka-field"><label for="gtkaCreateTitle">Judul paket</label><input id="gtkaCreateTitle" type="text" maxlength="160" placeholder="Contoh: Latihan TKA Matematika 1"></div>
               <div class="gtka-field"><label for="gtkaCreateClassLevel">Tingkat kelas</label><input id="gtkaCreateClassLevel" type="text" maxlength="20" placeholder="Contoh: 6"></div>
-              <div class="gtka-field"><label for="gtkaCreateDuration">Durasi paket (menit)</label><input id="gtkaCreateDuration" type="number" min="1" max="600" value="60"></div>
+              <div class="gtka-field"><label for="gtkaCreateDuration">Durasi paket (menit)</label><input id="gtkaCreateDuration" type="number" min="1" max="600" value="60" oninput="gtkaRenderCreateMetadataSummary()"></div>
               <div class="gtka-field"><label for="gtkaCreateKkm">Target/KKM paket</label><input id="gtkaCreateKkm" type="number" min="0" max="100" value="75"></div>
               <div class="gtka-field"><label for="gtkaCreateTopicCode">Kode topik cadangan (soal lama)</label><input id="gtkaCreateTopicCode" type="text" maxlength="60" placeholder="Contoh: MTK-PECAHAN"></div>
               <div class="gtka-field"><label for="gtkaCreateTopicName">Nama topik cadangan (soal lama)</label><input id="gtkaCreateTopicName" type="text" maxlength="160" placeholder="Contoh: Pecahan"></div>
@@ -2578,8 +2596,9 @@
               <div class="gtka-field"><label for="gtkaCreateFilterTopic">Saring topik soal</label><input id="gtkaCreateFilterTopic" type="text" maxlength="160" placeholder="Ketik nama topik" oninput="gtkaRenderCreateQuestions()"></div>
               <div class="gtka-field"><label for="gtkaCreateFilterLevel">Saring level soal</label><select id="gtkaCreateFilterLevel" onchange="gtkaRenderCreateQuestions()"><option value="">Semua level</option><option value="C1">C1</option><option value="C2">C2</option><option value="C3">C3</option><option value="C4">C4</option><option value="C5">C5</option><option value="C6">C6</option><option value="UNSPECIFIED">Belum diisi</option></select></div>
               <div class="gtka-field"><label for="gtkaCreateFilterDifficulty">Saring kesulitan</label><select id="gtkaCreateFilterDifficulty" onchange="gtkaRenderCreateQuestions()"><option value="">Semua kesulitan</option><option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sukar">Sukar</option></select></div>
-              <div class="gtka-field"><label for="gtkaCreateCount">Ambil soal pertama sebanyak</label><input id="gtkaCreateCount" type="number" min="1" max="200" value="10"></div>
+              <div class="gtka-field"><label for="gtkaCreateCount">Ambil soal pertama sebanyak</label><input id="gtkaCreateCount" type="number" min="1" max="200" value="10" oninput="gtkaRenderCreateMetadataSummary()"></div>
             </div>
+            <div id="gtkaCreateSimulationWarning" class="gtka-sim-standard-warning hidden" role="alert" aria-live="assertive"></div>
             <details class="gtka-details">
               <summary>Kelas yang boleh mengakses (opsional)</summary>
               <div class="gtka-details-body">
@@ -2595,7 +2614,8 @@
             <div id="gtkaCreateQuestionsStatus" class="gtka-status info" aria-live="polite">Soal belum dimuat.</div>
             <div id="gtkaCreateMetadataSummary" class="gtka-note" aria-live="polite">Ringkasan topik/level soal terpilih akan tampil di sini.</div>
             <div id="gtkaCreateQuestions" class="gtka-checklist"></div>
-            <label class="gtka-check" style="margin-top:14px"><input id="gtkaCreatePublish" type="checkbox"><span><strong>Langsung terbitkan</strong><br><span class="gtka-muted">Backend menolak terbit bila soal belum valid atau metadata topik/level belum lengkap.</span></span></label>
+            <div id="gtkaCreateSimulationWarningBottom" class="gtka-sim-standard-warning hidden" role="alert" aria-live="assertive"></div>
+            <label class="gtka-check" style="margin-top:14px"><input id="gtkaCreatePublish" type="checkbox" onchange="gtkaRenderCreateMetadataSummary()"><span><strong>Langsung terbitkan</strong><br><span class="gtka-muted">Backend menolak terbit bila soal belum valid atau metadata topik/level belum lengkap.</span></span></label>
             <div class="gtka-inline-actions">
               <button type="button" id="gtkaCreateSubmit" class="btn btn-primary" onclick="gtkaSubmitCreatePackage()">Simpan Paket TKA</button>
             </div>
@@ -2893,7 +2913,7 @@
             <i class="fa-solid fa-arrow-left"></i> Soal Sebelumnya
           </button>
           <button id="btnNextQuestion" class="btn btn-primary exam-next-btn" onclick="navigateExamQuestion(1)">
-            Soal Berikutnya <i class="fa-solid fa-arrow-right"></i>
+            Soal Selanjutnya <i class="fa-solid fa-arrow-right"></i>
           </button>
         </div>
       </div>
@@ -7151,6 +7171,11 @@
       STATE.examRunner.currentIndex = idx;
       renderCurrentExamQuestion();
       renderExamNavGrid();
+      const examBody = document.querySelector('#examRunnerView .exam-body');
+      const stage = document.querySelector('#examRunnerView .question-stage');
+      if (examBody && stage) {
+        examBody.scrollTo({top:Math.max(0, stage.offsetTop - 12), behavior:'auto'});
+      }
     }
 
     function navigateExamQuestion(delta) {
@@ -10490,6 +10515,22 @@
       gtkaSyncRemotePracticeTimer('Soal ' + (state.index + 1) + ' dari ' + counts.total +
         ' • Terjawab ' + counts.answered + ' • Ragu ' + counts.doubt);
     }
+    function gtkaScrollToCurrentQuestion() {
+      const body = document.getElementById('gtkaPracticeBody');
+      if (!body) return;
+      const header = document.getElementById('gtkaSessionHeader');
+      const headerVisible = Boolean(header && !header.classList.contains('hidden') &&
+        header.getClientRects().length);
+      const stickyTop = headerVisible
+        ? Math.max(0, parseFloat(window.getComputedStyle(header).top) || 0) : 0;
+      const offset = headerVisible
+        ? Math.ceil(header.getBoundingClientRect().height + stickyTop + 12) : 12;
+      body.style.scrollMarginTop =
+        'calc(' + offset + 'px + env(safe-area-inset-top, 0px))';
+      window.requestAnimationFrame(function() {
+        body.scrollIntoView({behavior:'auto', block:'start'});
+      });
+    }
     function gtkaOpenQuestionGrid() {
       const state = gtkaRemotePractice;
       const modal = document.getElementById('gtkaQuestionGridModal');
@@ -10505,7 +10546,7 @@
           (idx === state.index ? 'sedang dibuka' : q.IsDoubt ? 'ragu-ragu' : q.Answered ? 'terjawab' : 'belum dijawab'));
         btn.addEventListener('click', function() {
           gtkaCloseQuestionGrid();
-          if (!state.locked) { state.index = idx; gtkaRenderRemotePractice(); window.scrollTo(0, 0); }
+          if (!state.locked) { state.index = idx; gtkaRenderRemotePractice(); gtkaScrollToCurrentQuestion(); }
         });
         grid.appendChild(btn);
       });
@@ -10745,13 +10786,16 @@
           : 'Jawaban tersimpan. Kunci, pembahasan, dan skor ditampilkan setelah kuis selesai.';
       } else if (state.feedback) gtkaShowRemoteFeedback(state.feedback, q, feedback);
       const actions = gtkaEl('div', 'gtka-actions');
-      if (state.index > 0) {
-        const prevBtn = gtkaButton('Soal Sebelumnya', 'btn btn-outline', function(){ if (!state.locked) { state.index--; gtkaRenderRemotePractice(); } });
-        prevBtn.disabled = Boolean((!isSim && state.busy) || state.locked);
-        actions.appendChild(prevBtn);
-      }
-      if (isSim && !state.locked) {
-        const doubtBtn = gtkaButton(q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu', 'btn btn-outline gtka-doubt-btn', function(){
+      const prevBtn = gtkaButton('← Soal Sebelumnya', 'btn gtka-nav-prev', function(){
+        if (!state.locked && state.index > 0) {
+          state.index--; gtkaRenderRemotePractice(); gtkaScrollToCurrentQuestion();
+        }
+      });
+      prevBtn.disabled = Boolean(state.index === 0 || (!isSim && state.busy) || state.locked);
+      prevBtn.setAttribute('aria-label', 'Soal sebelumnya');
+      actions.appendChild(prevBtn);
+      if (isSim) {
+        const doubtBtn = gtkaButton(q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu', 'btn gtka-doubt-btn', function(){
           q.IsDoubt = !q.IsDoubt;
           doubtBtn.textContent = q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu';
           doubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
@@ -10759,6 +10803,7 @@
           gtkaUpdateSimProgressText();
         });
         doubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+        doubtBtn.disabled = Boolean(state.locked);
         actions.appendChild(doubtBtn);
       }
       if (!isSim && !q.Answered && !state.locked) {
@@ -10768,11 +10813,15 @@
         checkBtn.disabled = state.busy;
         actions.appendChild(checkBtn);
       }
-      if (state.index < state.questions.length - 1) {
-        const nextBtn = gtkaButton('Soal Berikutnya', 'btn btn-outline', function(){ if (!state.locked) { state.index++; gtkaRenderRemotePractice(); } });
-        nextBtn.disabled = Boolean((!isSim && state.busy) || state.locked);
-        actions.appendChild(nextBtn);
-      }
+      const nextBtn = gtkaButton('Soal Selanjutnya →', 'btn gtka-nav-next', function(){
+        if (!state.locked && state.index < state.questions.length - 1) {
+          state.index++; gtkaRenderRemotePractice(); gtkaScrollToCurrentQuestion();
+        }
+      });
+      nextBtn.disabled = Boolean(state.index >= state.questions.length - 1 ||
+        (!isSim && state.busy) || state.locked);
+      nextBtn.setAttribute('aria-label', 'Soal selanjutnya');
+      actions.appendChild(nextBtn);
       const finishBtn = gtkaButton(state.session.Mode === 'KUIS_HARIAN'
           ? 'Selesaikan Kuis & Lihat Hasil'
           : isSim ? 'Selesai Simulasi & Lihat Hasil' : 'Selesaikan Sesi & Lihat Ringkasan',
@@ -12112,7 +12161,13 @@
         row.appendChild(gtkaEl('div', 'gtka-muted', gtkaPackageMeta(pkg) + ' • Kode ' + gtkaText(pkg.PackageCode) + ' • Versi ' + gtkaFmt(pkg.Version)));
         const actions = gtkaEl('div', 'gtka-inline-actions');
         if (pkg.Status === 'DRAFT') {
-          actions.appendChild(gtkaButton('Terbitkan Paket', 'btn btn-primary', function(){ gtkaTeacherPackageAction('publishTkaPackage', pkg.PackageID); }));
+          actions.appendChild(gtkaButton('Terbitkan Paket', 'btn btn-primary', async function(){
+            const simulationState = gtkaSimulationStandardState(
+              pkg.Mode, pkg.TotalQuestions, pkg.DurationMinutes);
+            if (await gtkaConfirmNonStandardSimulationPublish(simulationState, pkg.Title)) {
+              gtkaTeacherPackageAction('publishTkaPackage', pkg.PackageID);
+            }
+          }));
         }
         if (pkg.Status !== 'ARCHIVED') {
           actions.appendChild(gtkaButton('Arsipkan Paket', 'btn btn-outline', async function(){
@@ -12175,6 +12230,7 @@
         });
       }
       gtkaCreateBankChanged(false);
+      gtkaRenderCreateMetadataSummary();
     }
     function gtkaSelectedCreateBank() {
       const select = document.getElementById('gtkaCreateBank');
@@ -12271,6 +12327,69 @@
       gtkaBackendState.createSelectedIds = Array.from(ids);
       gtkaRenderCreateMetadataSummary();
     }
+    function gtkaSimulationStandardState(mode, selectedCount, durationMinutes) {
+      const normalizedMode = String(mode || '').toUpperCase();
+      const applies = normalizedMode === 'SIMULASI' || normalizedMode === 'CAMPURAN';
+      const count = Math.max(0, Math.round(Number(selectedCount) || 0));
+      const duration = Math.max(0, Math.round(Number(durationMinutes) || 0));
+      const isStandard = applies && count === 30 && duration === 75;
+      return {
+        applies:applies,
+        isStandard:isStandard,
+        needsWarning:applies && !isStandard,
+        mode:normalizedMode,
+        selectedCount:count,
+        durationMinutes:duration,
+        standardCount:30,
+        standardDuration:75
+      };
+    }
+    function gtkaSimulationStandardMessage(state) {
+      if (!state || !state.applies) return '';
+      if (state.isStandard) {
+        return 'Paket sudah sesuai standar Simulasi TKA: 30 soal dan 75 menit.';
+      }
+      return 'Paket ini saat ini ' + state.selectedCount + ' soal dan ' +
+        state.durationMinutes + ' menit. Standar Simulasi TKA adalah 30 soal dan 75 menit. ' +
+        'Paket tetap boleh diterbitkan untuk uji coba.';
+    }
+    function gtkaRenderSimulationStandardWarnings(state) {
+      ['gtkaCreateSimulationWarning','gtkaCreateSimulationWarningBottom'].forEach(function(id) {
+        const box = document.getElementById(id);
+        if (!box) return;
+        box.replaceChildren();
+        box.classList.toggle('hidden', !state || !state.applies);
+        box.classList.toggle('is-standard', Boolean(state && state.isStandard));
+        if (!state || !state.applies) return;
+        const icon = gtkaEl('span', 'gtka-sim-warning-icon', '');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.innerHTML = '<i class="fa-solid ' +
+          (state.isStandard ? 'fa-circle-check' : 'fa-triangle-exclamation') + '"></i>';
+        const text = gtkaEl('span', '');
+        text.appendChild(gtkaEl('strong', '', state.isStandard
+          ? 'Sudah Sesuai Standar Simulasi TKA'
+          : 'Peringatan: Belum Standar Simulasi TKA'));
+        text.appendChild(document.createTextNode(gtkaSimulationStandardMessage(state)));
+        box.appendChild(icon);
+        box.appendChild(text);
+      });
+    }
+    async function gtkaConfirmNonStandardSimulationPublish(state, packageTitle) {
+      if (!state || !state.needsWarning) return true;
+      return showAppConfirm({
+        tone:'warning',
+        icon:'fa-triangle-exclamation',
+        title:'Paket Simulasi Belum Standar',
+        message:'Paket "' + gtkaText(packageTitle, 'Simulasi TKA') +
+          '" belum mengikuti standar Simulasi TKA. Guru tetap boleh menerbitkannya untuk uji coba.',
+        countText:state.selectedCount + ' soal • ' + state.durationMinutes + ' menit',
+        detailsHtml:'<strong>Paket saat ini:</strong> ' + state.selectedCount +
+          ' soal, ' + state.durationMinutes + ' menit.<br>' +
+          '<strong>Standar Simulasi TKA:</strong> 30 soal, 75 menit.',
+        cancelText:'Kembali Perbaiki',
+        confirmText:'Tetap Terbitkan untuk Uji Coba'
+      });
+    }
     function gtkaCreateModeValue() {
       const el = document.getElementById('gtkaCreateMode');
       return el && ['LATIHAN','SIMULASI','CAMPURAN'].includes(el.value) ? el.value : 'LATIHAN';
@@ -12289,17 +12408,33 @@
             ' Kelas ' + gtkaText(bank && bank.ClassLevel, '');
           title.value = title.value.trim();
         }
-        showToast('Preset Simulasi TKA: 30 soal dan 75 menit. Jumlah/durasi masih dapat diubah bila bank belum cukup.', 'success');
       }
       gtkaCreateRequestId = '';
       gtkaRenderCreateMetadataSummary();
+      if (mode === 'SIMULASI' || mode === 'CAMPURAN') {
+        const simulationState = gtkaSimulationStandardState(
+          mode, gtkaSelectedCreateQuestions().length,
+          gtkaNum((document.getElementById('gtkaCreateDuration') || {}).value, 0));
+        showToast(simulationState.isStandard
+          ? 'Paket sudah sesuai standar Simulasi TKA: 30 soal dan 75 menit.'
+          : 'Peringatan Simulasi: ' + gtkaSimulationStandardMessage(simulationState),
+          simulationState.isStandard ? 'success' : 'warning');
+      }
     }
     function gtkaRenderCreateMetadataSummary() {
       const box = document.getElementById('gtkaCreateMetadataSummary');
-      if (!box) return;
       const selected = gtkaSelectedCreateQuestions();
+      const simulationState = gtkaSimulationStandardState(
+        gtkaCreateModeValue(), selected.length,
+        gtkaNum((document.getElementById('gtkaCreateDuration') || {}).value, 0));
+      gtkaRenderSimulationStandardWarnings(simulationState);
+      if (!box) return;
+      box.classList.toggle('gtka-summary-warning', simulationState.needsWarning);
       if (!selected.length) {
-        box.textContent = 'Belum ada soal terpilih. Ringkasan topik/level akan tampil setelah soal dicentang.';
+        box.textContent = (simulationState.needsWarning
+          ? '⚠ Peringatan Simulasi: ' + gtkaSimulationStandardMessage(simulationState) + ' '
+          : '') +
+          'Belum ada soal terpilih. Ringkasan topik/level akan tampil setelah soal dicentang.';
         return;
       }
       const countBy = function(values) {
@@ -12317,20 +12452,17 @@
       const incomplete = selected.filter(function(q){
         return effectiveTopic(q) === 'Tanpa topik' || !['C4','C5','C6'].includes(effectiveLevel(q));
       }).length;
-      const mode = gtkaCreateModeValue();
-      const duration = gtkaNum((document.getElementById('gtkaCreateDuration') || {}).value, 0);
-      const simWarning = (mode === 'SIMULASI' || mode === 'CAMPURAN') &&
-          (selected.length !== 30 || duration !== 75)
-        ? ' Peringatan Simulasi: TKA asli memakai 30 soal dan 75 menit; paket ini ' +
-          selected.length + ' soal dan ' + duration + ' menit. Tetap dapat diterbitkan untuk uji coba.'
-        : '';
-      box.textContent = selected.length + ' soal terpilih. Topik: ' +
+      const simWarning = simulationState.needsWarning
+        ? '⚠ Peringatan Simulasi: ' + gtkaSimulationStandardMessage(simulationState) + ' '
+        : simulationState.isStandard
+          ? '✓ ' + gtkaSimulationStandardMessage(simulationState) + ' ' : '';
+      box.textContent = simWarning + selected.length + ' soal terpilih. Topik: ' +
         countBy(selected.map(effectiveTopic)) + '. Level: ' +
         countBy(selected.map(effectiveLevel)) + '. Kesulitan: ' +
         countBy(selected.map(gtkaQuestionDifficulty)) + '.' +
         (incomplete
           ? ' ' + incomplete + ' soal belum siap terbit (topik kosong atau level bukan C4–C6); lengkapi metadata soal atau isian cadangan.'
-          : ' Semua soal terpilih siap diterbitkan dari sisi metadata.') + simWarning;
+          : ' Semua soal terpilih siap diterbitkan dari sisi metadata.');
     }
     function gtkaRenderCreateQuestions() {
       const container = document.getElementById('gtkaCreateQuestions');
@@ -12422,6 +12554,13 @@
           showToast(incomplete.length + ' soal belum siap terbit: topik wajib terisi dan level wajib C4/C5/C6. Simpan sebagai draft atau lengkapi metadata.', 'warning');
           return;
         }
+      }
+      if (publish) {
+        const simulationState = gtkaSimulationStandardState(
+          gtkaCreateModeValue(), selectedQuestions.length,
+          gtkaNum(document.getElementById('gtkaCreateDuration').value, 0));
+        gtkaRenderSimulationStandardWarnings(simulationState);
+        if (!await gtkaConfirmNonStandardSimulationPublish(simulationState, title)) return;
       }
       const allowedClassIds = Array.from(document.querySelectorAll('[data-gtka-create-class]:checked')).map(function(input){ return input.value; }).join(',');
       if (!gtkaCreateRequestId) gtkaCreateRequestId = gtkaRequestId('package-create');
@@ -12930,9 +13069,12 @@
       fb.textContent = status + ' Kamu mendapat ' + score + ' dari ' + q.weight + ' poin. Jawaban benar: ' + gtkaCorrectText(q) + '. Pembahasan: ' + q.discussion;
       const actions = gtkaEl('div', 'gtka-actions');
       const last = gtkaPractice.index === GTKA_QUESTIONS.length - 1;
-      actions.appendChild(gtkaButton(last ? 'Lihat Hasil' : 'Soal Berikutnya', 'btn btn-primary', function() {
+      actions.appendChild(gtkaButton(last ? 'Lihat Hasil' : 'Soal Selanjutnya →', 'btn gtka-nav-next', function() {
         if (last) gtkaFinishPractice();
-        else { gtkaPractice.index++; gtkaPractice.selected = new Set(); gtkaPractice.checked = false; gtkaRenderPractice(); }
+        else {
+          gtkaPractice.index++; gtkaPractice.selected = new Set();
+          gtkaPractice.checked = false; gtkaRenderPractice(); gtkaScrollToCurrentQuestion();
+        }
       }));
       document.getElementById('gtkaPracticeBody').appendChild(actions);
     }
