@@ -603,6 +603,63 @@
       .exam-header .fullscreen-toggle { min-height: 44px; }
     }
 
+
+    /* ================= EDITOR SOAL & IMPOR SOAL (PHONE-FIRST) ================= */
+    .q-editor-meta,.q-editor-image-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+    .q-editor-meta .form-group,.q-editor-image-grid .form-group{margin-bottom:0;min-width:0}
+    .q-editor-toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+    .q-editor-toolbar .btn{min-height:38px;padding:7px 10px}
+    .q-editor-question-text{width:100%;min-height:118px;font-size:16px;line-height:1.55;overflow-wrap:normal;word-break:normal}
+    .q-editor-image-box{background:#f8fafc;padding:14px;border-radius:12px;border:1px solid var(--border);margin:16px 0;min-width:0}
+    .q-editor-image-box input[type=file]{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+    .q-editor-options-card{padding:16px;background:#f8fafc;min-width:0;overflow:hidden}
+    .q-editor-options-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .q-editor-options-head strong{font-size:16px;color:var(--primary-dark)}
+    .editor-opt-row{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;min-width:0;overflow:hidden;box-shadow:var(--shadow-sm)}
+    .editor-opt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-width:0}
+    .editor-opt-title{display:flex;align-items:center;gap:10px;min-width:0;font-weight:800;color:var(--primary-dark)}
+    .editor-opt-badge{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-size:17px}
+    .editor-opt-delete{flex:0 0 auto;min-height:40px;padding:8px 11px;white-space:nowrap}
+    .editor-opt-text{width:100%;min-height:76px;font-size:16px;line-height:1.5;overflow-wrap:normal;word-break:normal;resize:vertical}
+    .editor-align-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+    .editor-align-bar .btn{min-height:38px;min-width:42px;padding:7px 9px;font-size:13px}
+    .editor-key-box{margin-top:12px;padding:12px;border:1px solid #bfdbfe;background:#eff6ff;border-radius:10px;min-width:0}
+    .editor-key-box label{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--primary-dark);cursor:pointer;min-height:44px}
+    .editor-key-box input[type=radio],.editor-key-box input[type=checkbox]{width:24px;height:24px;flex:0 0 auto}
+    .editor-key-box .form-control{font-size:16px;min-height:48px}
+    .editor-opt-image-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:12px;min-width:0}
+    .editor-opt-image-grid .form-group{margin:0;min-width:0}
+    .editor-opt-image-grid input{max-width:100%;font-size:14px}
+    .editor-image-note{font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.45}
+    .editor-image-preview{margin-top:10px;min-width:0}
+    .editor-image-preview img{max-width:100%;max-height:190px;display:block;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;object-fit:contain;background:#fff}
+    .import-format-help{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin:14px 0;color:#1e3a8a;line-height:1.6;overflow-wrap:anywhere}
+    .import-format-help code{background:#fff;border:1px solid #bfdbfe;border-radius:5px;padding:1px 5px;white-space:normal}
+    .import-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+    .import-actions .btn{min-height:48px}
+    .import-preview-cards{display:grid;gap:12px}
+    .import-preview-card{border:1px solid var(--border);border-radius:14px;padding:14px;background:#fff;min-width:0;overflow:hidden}
+    .import-preview-card.invalid{border-color:#fecaca;background:#fff7f7}
+    .import-preview-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start;margin-bottom:10px}
+    .import-preview-question{font-size:16px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
+    .import-preview-img{max-width:100%;max-height:240px;display:block;border:1px solid var(--border);border-radius:10px;margin:10px 0;object-fit:contain;background:#fff}
+    .import-preview-option{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #eef2f7;min-width:0}
+    .import-preview-option img{max-width:min(100%,220px);max-height:150px;border:1px solid var(--border);border-radius:8px;display:block;margin-top:6px;object-fit:contain}
+    .import-preview-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .import-preview-actions .btn{min-height:44px}
+    @media(max-width:768px){
+      .q-editor-meta,.q-editor-image-grid,.editor-opt-image-grid{grid-template-columns:minmax(0,1fr)}
+      .q-editor-options-card{padding:12px}
+      .q-editor-options-head{align-items:stretch}
+      .q-editor-options-head .btn{width:100%;min-height:48px;justify-content:center}
+      .editor-opt-row{padding:12px;border-radius:14px}
+      .editor-opt-delete{padding:8px 10px}
+      .editor-align-bar .btn{flex:1 1 52px}
+      .import-actions .btn{flex:1 1 100%;justify-content:center}
+      .page-header{flex-wrap:wrap}
+      .page-header .btn{width:100%;min-height:48px;justify-content:center}
+    }
+
     /* ================= HALAMAN UJIAN SISWA (FOCUS MODE TANPA SIDEBAR) ================= */
     .exam-runner-wrapper {
       height: var(--visual-vh, 100dvh);
@@ -1202,7 +1259,7 @@
           <i class="fa-solid fa-list-check"></i> Editor & Daftar Soal
         </button>
         <button class="nav-btn" data-tab="tabWordImport" onclick="switchTeacherTab('tabWordImport')">
-          <i class="fa-solid fa-file-word"></i> Impor Soal Word (.docx)
+          <i class="fa-solid fa-file-word"></i> Impor Soal Word & Excel
         </button>
 
 
@@ -1790,74 +1847,82 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 9: IMPOR SOAL DARI MICROSOFT WORD (.DOCX) ==================== -->
+        <!-- ==================== TAB 9: IMPOR SOAL WORD & EXCEL BERGAMBAR ==================== -->
         <section id="tabWordImport" class="teacher-tab hidden">
           <div class="page-header">
             <div class="page-title">
-              <h1>Impor Soal dari Microsoft Word (.docx) Beserta Gambar</h1>
-              <p>Ekstraksi otomatis teks soal, pilihan jawaban, kunci, pembahasan, dan gambar langsung ke Supabase Storage.</p>
+              <h1>Impor Soal Bergambar (Word & Excel)</h1>
+              <p>Baca soal, opsi, kunci, pembahasan, dan gambar tertanam. Hasilnya selalu ditampilkan sebagai preview dulu sebelum disimpan ke Bank Soal.</p>
             </div>
-            <button class="btn btn-primary" onclick="handleDownloadWordTemplate()">
-              <i class="fa-solid fa-download"></i> Download Template Resmi Word (.docx)
-            </button>
           </div>
 
           <div class="card">
-            <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-cloud-arrow-up" style="color:var(--primary);"></i> Langkah 1: Pilih Bank Soal & Unggah Dokumen Word (.docx)</div>
+            <div class="card-header"><div class="card-title">Langkah 1: Pilih Bank Soal Tujuan</div></div>
+            <div class="form-group">
+              <label>Pilih Bank Soal Tujuan Impor *</label>
+              <select id="wordImportBankSelect" class="form-control" required>
+                <option value="">-- Pilih Bank Soal Tujuan --</option>
+              </select>
             </div>
-            <div class="form-grid">
-              <div class="form-group">
-                <label>Pilih Bank Soal Tujuan Impor *</label>
-                <select id="wordImportBankSelect" class="form-control" required>
-                  <option value="">-- Pilih Bank Soal Tujuan --</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Pilih File Microsoft Word (.docx) *</label>
-                <input type="file" id="wordFileInput" class="form-control" accept=".docx" required>
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; gap:12px; margin-top:8px;">
-              <button class="btn btn-primary" onclick="handleParseWordDocument()">
-                <i class="fa-solid fa-magnifying-glass"></i> Baca & Validasi Dokumen Word
-              </button>
-              <span style="font-size:12.5px; color:var(--text-muted);">
-                * Gambar di dalam dokumen Word akan otomatis diekstrak ke Supabase Storage dan ditampilkan pada tabel preview di bawah.
-              </span>
+            <div class="import-format-help">
+              <strong>Format yang didukung:</strong> PG, PGK, Benar/Salah, Menjodohkan, dan Essay.
+              Gambar PNG/JPG/WebP tertanam akan dikompres otomatis. Topik dan level kognitif dibaca untuk preview;
+              metadata topik/level Game TKA tetap ditetapkan saat guru membuat paket dari bank soal.
             </div>
           </div>
 
-          <!-- AREA PREVIEW & VALIDASI HASIL PEMBACAAN WORD -->
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-file-word" style="color:#2563eb;"></i> Impor dari Word (.docx)</div></div>
+            <div class="import-format-help">
+              Setiap soal diawali baris <code>[SOAL]</code>. Gunakan <code>JENIS:</code>, <code>SOAL:</code>, opsi <code>A.</code>–<code>E.</code>,
+              <code>KUNCI:</code>, dan <code>PEMBAHASAN:</code>. Sisipkan gambar tepat di bawah teks soal atau opsi yang dimaksud.
+              Untuk Benar/Salah gunakan <code>PERNYATAAN_1: ... =&gt; BENAR</code>; untuk Menjodohkan gunakan
+              <code>PASANGAN_1: kiri =&gt; kanan</code>. Petunjuk sebelum <code>[SOAL]</code> pertama tidak dibaca sebagai soal.
+            </div>
+            <div class="form-group">
+              <label>Pilih File Microsoft Word (.docx) *</label>
+              <input type="file" id="wordFileInput" class="form-control" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            </div>
+            <div class="import-actions">
+              <button class="btn btn-primary" onclick="handleParseWordDocument()"><i class="fa-solid fa-magnifying-glass"></i> Baca & Preview Word</button>
+              <button class="btn btn-outline" onclick="handleDownloadWordTemplate()"><i class="fa-solid fa-download"></i> Template Word</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Impor dari Excel (.xlsx)</div></div>
+            <div class="import-format-help">
+              Gunakan sheet <code>Soal</code>, satu baris untuk satu soal. Kolom utama:
+              <code>No, Jenis, Topik, Level, Kesulitan, Bobot, Soal, Gambar Soal URL, Opsi A–E, Gambar A URL–Gambar E URL,
+              Pasangan A–E, Kunci, Pembahasan</code>.
+              Gambar tertanam ditempel tepat pada sel kolom <code>Gambar Soal URL</code> atau <code>Gambar A URL</code>–<code>Gambar E URL</code>
+              pada baris soal yang sama. Jangan menggeser gambar ke kolom lain. URL gambar harus HTTPS.
+              Untuk Menjodohkan, <code>Opsi A–E</code> adalah kolom kiri dan <code>Pasangan A–E</code> adalah jawabannya.
+              Untuk Benar/Salah, isi <code>Pasangan A–E</code> dengan BENAR/SALAH atau Kunci seperti <code>BENAR,SALAH,BENAR</code>.
+            </div>
+            <div class="form-group">
+              <label>Pilih File Excel (.xlsx) *</label>
+              <input type="file" id="excelQuestionFileInput" class="form-control" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            </div>
+            <div class="import-actions">
+              <button class="btn btn-success" onclick="handleParseExcelQuestions()"><i class="fa-solid fa-magnifying-glass"></i> Baca & Preview Excel</button>
+              <button class="btn btn-outline" onclick="downloadExcelQuestionTemplate()"><i class="fa-solid fa-download"></i> Template Excel</button>
+            </div>
+          </div>
+
           <div id="wordPreviewCard" class="card hidden">
             <div class="card-header">
               <div>
-                <div class="card-title"><i class="fa-solid fa-clipboard-check" style="color:var(--success);"></i> Langkah 2: Preview & Validasi Hasil Pembacaan Soal</div>
-                <p id="wordPreviewSummary" style="font-size:12.5px; color:var(--text-muted); margin-top:4px;"></p>
-              </div>
-              <div style="display:flex; gap:10px;">
-                <button class="btn btn-outline" onclick="clearWordPreview()">Batal / Reset</button>
-                <button id="btnCommitWordImport" class="btn btn-success" onclick="handleCommitWordImport()">
-                  <i class="fa-solid fa-check-double"></i> Setujui & Simpan ke Bank Soal
-                </button>
+                <div class="card-title"><i class="fa-solid fa-clipboard-check" style="color:var(--success);"></i> Langkah 2: Preview & Validasi</div>
+                <p id="wordPreviewSummary" style="font-size:13px; color:var(--text-muted); margin-top:4px;"></p>
               </div>
             </div>
-
-            <div class="table-responsive">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>No</th>
-                    <th>Jenis & Bobot</th>
-                    <th>Teks Soal & Gambar Soal</th>
-                    <th>Rincian Opsi / Pasangan & Gambar Opsi</th>
-                    <th>Kunci Jawaban</th>
-                    <th>Status Validasi</th>
-                    <th>Perbaiki / Hapus</th>
-                  </tr>
-                </thead>
-                <tbody id="wordPreviewTableBody"></tbody>
-              </table>
+            <div id="wordPreviewList" class="import-preview-cards"></div>
+            <div class="import-actions">
+              <button class="btn btn-outline" onclick="clearWordPreview()">Batal / Reset</button>
+              <button id="btnCommitWordImport" class="btn btn-success" onclick="handleCommitWordImport()">
+                <i class="fa-solid fa-check-double"></i> Setujui & Simpan ke Bank Soal
+              </button>
             </div>
           </div>
         </section>
@@ -3052,13 +3117,13 @@
 
     // Nama lama dipertahankan untuk parser Word. Fungsi ini TIDAK mengunggah
     // ke Storage; hasilnya data URL kecil yang disimpan lewat RPC terautorisasi.
-    async function uploadBinaryToSupabase(uint8Arr, mimeType = 'image/png', prefix = 'img_') {
+    async function uploadBinaryToSupabase(uint8Arr, mimeType = 'image/png', prefix = 'img_', kind = 'word') {
       const mime = String(mimeType || '').toLowerCase();
       if (!uint8Arr || uint8Arr.byteLength > 12 * 1024 * 1024) {
         throw new Error('Ukuran gambar melebihi batas 12 MB sebelum diperkecil.');
       }
       const blob = new Blob([uint8Arr], { type: mime });
-      const result = await compressImageUpload(blob, IMAGE_UPLOAD_LIMITS.word);
+      const result = await compressImageUpload(blob, IMAGE_UPLOAD_LIMITS[kind] || IMAGE_UPLOAD_LIMITS.word);
       return result.dataUrl;
     }
 
@@ -3071,8 +3136,8 @@
     }
 
     // Alias kompatibilitas untuk parser Word client-side
-    async function uploadBinaryToDriveGAS(uint8Arr, mimeType, prefix = 'img_') {
-      return await uploadBinaryToSupabase(uint8Arr, mimeType, prefix);
+    async function uploadBinaryToDriveGAS(uint8Arr, mimeType, prefix = 'img_', kind = 'word') {
+      return await uploadBinaryToSupabase(uint8Arr, mimeType, prefix, kind);
     }
 
     /* --- GENERATOR TEMPLATE WORD (.DOCX) CLIENT-SIDE (JSZIP) --- */
@@ -3081,27 +3146,29 @@
         'TEMPLATE RESMI IMPOR SOAL CBT PRO (MENDUKUNG GAMBAR & MATH EQUATION)',
         'Petunjuk Penggunaan:',
         '1. Pisahkan setiap nomor soal dengan penanda [SOAL].',
-        '2. Sisipkan gambar langsung di bawah baris soal atau opsi jawaban.',
-        '3. Anda dapat menulis rumus menggunakan Equation bawaan Word atau LaTeX.',
+        '2. Sisipkan gambar PNG/JPG/WebP tepat di bawah baris SOAL atau opsi/pernyataan yang dimaksud.',
+        '3. TOPIK dan LEVEL dibaca untuk preview; metadata paket Game TKA ditetapkan guru saat membuat paket.',
+        '4. Anda dapat menulis rumus menggunakan Equation bawaan Word atau LaTeX.',
+        '5. Semua petunjuk sebelum [SOAL] pertama tidak dibaca sebagai soal.',
         '--------------------------------------------------------------------------------',
-        '[SOAL]', 'NO: 1', 'JENIS: PG', 'BOBOT: 2', 'KESULITAN: Mudah',
+        '[SOAL]', 'NO: 1', 'JENIS: PG', 'TOPIK: Fotosintesis', 'LEVEL: C4', 'BOBOT: 2', 'KESULITAN: Mudah',
         'SOAL: Zat hijau daun yang berfungsi menyerap cahaya matahari pada proses fotosintesis disebut...',
         'A. Stomata', 'B. Klorofil', 'C. Kambium', 'D. Xilem', 'KUNCI: B',
         'PEMBAHASAN: Klorofil adalah pigmen hijau penyerap energi cahaya.', '',
-        '[SOAL]', 'NO: 2', 'JENIS: PGK', 'BOBOT: 3', 'KESULITAN: Sedang',
+        '[SOAL]', 'NO: 2', 'JENIS: PGK', 'TOPIK: Perangkat Komputer', 'LEVEL: C4', 'BOBOT: 3', 'KESULITAN: Sedang',
         'SOAL: Manakah yang termasuk perangkat keluaran (Output Device)? (Pilih lebih dari satu)',
         'A. Monitor', 'B. Speaker', 'C. Keyboard', 'D. Printer', 'KUNCI: A, B, D',
         'PEMBAHASAN: Monitor, Speaker, dan Printer menghasilkan keluaran.', '',
-        '[SOAL]', 'NO: 3', 'JENIS: MENJODOHKAN', 'BOBOT: 4', 'KESULITAN: Sedang',
+        '[SOAL]', 'NO: 3', 'JENIS: MENJODOHKAN', 'TOPIK: Besaran Pokok', 'LEVEL: C4', 'BOBOT: 4', 'KESULITAN: Sedang',
         'SOAL: Pasangkan besaran pokok berikut dengan satuan SI yang tepat!',
         'PASANGAN_1: Panjang => Meter (m)', 'PASANGAN_2: Massa => Kilogram (kg)', 'PASANGAN_3: Suhu => Kelvin (K)',
         'PEMBAHASAN: Satuan SI standar.', '',
-        '[SOAL]', 'NO: 4', 'JENIS: BENAR_SALAH', 'BOBOT: 3', 'KESULITAN: Sukar',
+        '[SOAL]', 'NO: 4', 'JENIS: BENAR_SALAH', 'TOPIK: Tata Surya', 'LEVEL: C5', 'BOBOT: 3', 'KESULITAN: Sukar',
         'SOAL: Tentukan apakah pernyataan berikut BENAR atau SALAH!',
         'PERNYATAAN_1: Bumi mengelilingi matahari dalam ~365,25 hari. => BENAR',
         'PERNYATAAN_2: Planet terdekat dari matahari adalah Venus. => SALAH',
         'PEMBAHASAN: Planet terdekat adalah Merkurius.', '',
-        '[SOAL]', 'NO: 5', 'JENIS: ESSAY', 'BOBOT: 10', 'KESULITAN: Sedang',
+        '[SOAL]', 'NO: 5', 'JENIS: ESSAY', 'TOPIK: Besaran', 'LEVEL: C5', 'BOBOT: 10', 'KESULITAN: Sedang',
         'SOAL: Jelaskan perbedaan besaran pokok dan besaran turunan beserta contohnya!',
         'PEMBAHASAN: Koreksi manual oleh guru.'
       ];
@@ -3173,6 +3240,48 @@
       return out;
     }
 
+
+    function validateImportedQuestion(item) {
+      item.errors = Array.isArray(item.errors) ? item.errors.filter(Boolean) : [];
+      const add = msg => { if (!item.errors.includes(msg)) item.errors.push(msg); };
+      item.Weight = parseFloat(item.Weight) || 1;
+      if (item.Weight <= 0) add('Bobot harus lebih dari 0.');
+      if (!item.QuestionText) add('Teks soal kosong.');
+      if (item.QuestionImageURL && !safeImageSrc(item.QuestionImageURL)) add('Gambar soal harus PNG/JPG/WebP tertanam atau URL HTTPS.');
+      (item.Options || []).forEach(o => {
+        if (o.OptionImageURL && !safeImageSrc(o.OptionImageURL)) add('Gambar opsi ' + o.OptionLabel + ' harus PNG/JPG/WebP tertanam atau URL HTTPS.');
+        if (!String(o.OptionText || '').trim() && !o.OptionImageURL) add('Opsi/pernyataan ' + o.OptionLabel + ' kosong.');
+      });
+      if (item.QuestionType === 'PG') {
+        const k = String(item.AnswerKeyRaw || '').trim().toUpperCase();
+        item.Options.forEach(o => { o.IsCorrect = (o.OptionLabel === k); });
+        if (item.Options.length < 4) add('PG minimal 4 opsi.');
+        if (!k || !item.Options.some(o => o.IsCorrect)) add('Kunci PG belum valid.');
+      } else if (item.QuestionType === 'PGK') {
+        const ks = String(item.AnswerKeyRaw || '').toUpperCase().split(/[\s,;]+/).filter(Boolean);
+        item.Options.forEach(o => { o.IsCorrect = ks.includes(o.OptionLabel); });
+        if (item.Options.length < 4) add('PGK minimal 4 opsi.');
+        if (!item.Options.some(o => o.IsCorrect)) add('Kunci PGK belum ditentukan.');
+      } else if (item.QuestionType === 'MENJODOHKAN') {
+        if (item.Options.length < 2) add('Menjodohkan minimal 2 pasangan.');
+        item.Options.forEach(o => { o.IsCorrect = true; if (!String(o.PairText || '').trim()) add('Pasangan ' + o.OptionLabel + ' kosong.'); });
+        item.AnswerKeyRaw = item.AnswerKeyRaw || 'Tersemat di pasangan';
+      } else if (item.QuestionType === 'BENAR_SALAH') {
+        if (item.Options.length < 2) add('Benar/Salah minimal 2 pernyataan.');
+        item.Options.forEach(o => {
+          o.PairText = String(o.PairText || '').trim().toUpperCase() === 'SALAH' ? 'SALAH' : 'BENAR';
+          o.IsCorrect = o.PairText === 'BENAR';
+        });
+        item.AnswerKeyRaw = item.Options.map(o => o.PairText).join(', ');
+      } else if (item.QuestionType === 'ESSAY') {
+        item.Options = []; item.AnswerKeyRaw = 'KOREKSI_MANUAL';
+      } else {
+        add('Jenis soal "' + item.QuestionType + '" tidak dikenali.');
+      }
+      item.isValid = item.errors.length === 0;
+      return item;
+    }
+
     async function parseWordDocumentClient(filePayload) {
       const clean = String(filePayload.base64Data || '').replace(/^data:.*;base64,/, '');
       const zip = await JSZip.loadAsync(clean, { base64: true });
@@ -3231,21 +3340,21 @@
       }
 
       const rawBlocks = [];
-      let curBlock = [];
+      let curBlock = null;
       for (const ln of extractedLines) {
         const t = ln.text;
-        if (t.startsWith('TEMPLATE RESMI IMPOR SOAL') || t.startsWith('Petunjuk Penggunaan:') || t.startsWith('---')) continue;
-        if (/^[123]\.\s*(Pisahkan|Sisipkan|Jangan|Anda dapat)/i.test(t)) continue;
         if (/^\[SOAL\]$/i.test(t)) {
-          if (curBlock.length > 0) { rawBlocks.push(curBlock); curBlock = []; }
+          if (curBlock && curBlock.length > 0) rawBlocks.push(curBlock);
+          curBlock = [];
           continue;
         }
-        curBlock.push(ln);
+        // Semua petunjuk sebelum [SOAL] pertama sengaja diabaikan.
+        if (curBlock) curBlock.push(ln);
       }
-      if (curBlock.length > 0) rawBlocks.push(curBlock);
+      if (curBlock && curBlock.length > 0) rawBlocks.push(curBlock);
 
       const questions = rawBlocks.map((blk, i) => {
-        const item = { Number: i + 1, QuestionType: 'PG', Weight: 1, Difficulty: 'Sedang', QuestionText: '', QuestionImageURL: '', Options: [], AnswerKeyRaw: '', Discussion: '', ScoringMode: 'PARTIAL', isValid: true, errors: [] };
+        const item = { Number: i + 1, QuestionType: 'PG', Topic: '', CognitiveLevel: '', Weight: 1, Difficulty: 'Sedang', QuestionText: '', QuestionImageURL: '', Options: [], AnswerKeyRaw: '', Discussion: '', ScoringMode: 'PARTIAL', isValid: true, errors: [] };
         let active = 'QUESTION', curOpt = null;
         for (const ln of blk) {
           const txt = ln.text || '', imgs = ln.images || [];
@@ -3263,6 +3372,14 @@
           }
           if ((m = txt.match(/^BOBOT\s*:\s*(.+)/i))) { item.Weight = parseFloat(m[1]) || 1; continue; }
           if ((m = txt.match(/^KESULITAN\s*:\s*(.+)/i))) { item.Difficulty = m[1].trim() || 'Sedang'; continue; }
+          if ((m = txt.match(/^TOPIK\s*:\s*(.*)/i))) { item.Topic = m[1].trim(); continue; }
+          if ((m = txt.match(/^(?:LEVEL|LEVEL_KOGNITIF|KOGNITIF)\s*:\s*(.*)/i))) { item.CognitiveLevel = m[1].trim().toUpperCase(); continue; }
+          if ((m = txt.match(/^GAMBAR_SOAL(?:_URL)?\s*:\s*(\S+)/i))) { item.QuestionImageURL = m[1].trim(); continue; }
+          if ((m = txt.match(/^GAMBAR_([A-E])(?:_URL)?\s*:\s*(\S+)/i))) {
+            const target = item.Options.find(o => o.OptionLabel === m[1].toUpperCase());
+            if (target) target.OptionImageURL = m[2].trim(); else item.errors.push('Gambar opsi ' + m[1].toUpperCase() + ' ditulis sebelum opsinya.');
+            continue;
+          }
           if ((m = txt.match(/^KUNCI\s*:\s*(.+)/i))) { item.AnswerKeyRaw = m[1].trim(); active = 'KEY'; continue; }
           if ((m = txt.match(/^PEMBAHASAN\s*:\s*(.*)/i))) { item.Discussion = m[1].trim(); active = 'DISCUSSION'; continue; }
           if (/^(SOAL|PERTANYAAN|PETUNJUK)\s*:/i.test(txt)) {
@@ -3295,20 +3412,7 @@
             if (imgs[0] && !item.QuestionImageURL) item.QuestionImageURL = imgs[0];
           }
         }
-        if (item.QuestionType === 'PG') {
-          const k = item.AnswerKeyRaw.trim().toUpperCase();
-          item.Options.forEach(o => { o.IsCorrect = (o.OptionLabel === k); });
-          if (!item.QuestionText && !item.QuestionImageURL) item.errors.push('Teks soal kosong.');
-          if (item.Options.length < 4) item.errors.push('PG minimal 4 opsi.');
-          if (!k || !item.Options.some(o => o.IsCorrect)) item.errors.push('Kunci PG belum valid.');
-        } else if (item.QuestionType === 'PGK') {
-          const ks = item.AnswerKeyRaw.toUpperCase().split(/[\s,;]+/).filter(Boolean);
-          item.Options.forEach(o => { o.IsCorrect = ks.includes(o.OptionLabel); });
-          if (!item.Options.some(o => o.IsCorrect)) item.errors.push('Kunci PGK belum ditentukan.');
-        } else if (item.QuestionType === 'ESSAY') {
-          item.Options = []; item.AnswerKeyRaw = 'KOREKSI_MANUAL';
-          if (!item.QuestionText && !item.QuestionImageURL) item.errors.push('Teks soal Essay kosong.');
-        }
+        validateImportedQuestion(item);
         item.isValid = item.errors.length === 0;
         return item;
       });
@@ -3853,7 +3957,7 @@
       `).join('');
 
       const body = `
-        <div class="form-grid">
+        <div class="q-editor-meta">
           <div class="form-group">
             <label>NIP (Opsional)</label>
             <input type="text" id="mdlTchNip" class="form-control" value="${escapeHtml(t.NIP || '')}">
@@ -4601,9 +4705,9 @@
         </div>
 
         <div class="form-group">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <label style="margin:0;">Teks Pertanyaan / Instruksi Soal *</label>
-            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+          <div>
+            <label>Teks Pertanyaan / Instruksi Soal *</label>
+            <div class="q-editor-toolbar" aria-label="Format teks soal">
               <button type="button" class="btn btn-outline btn-sm" onclick="insertFormatTag('mdlQText','<b>','</b>')"><b>B</b></button>
               <button type="button" class="btn btn-outline btn-sm" onclick="insertFormatTag('mdlQText','<i>','</i>')"><i>I</i></button>
               <button type="button" class="btn btn-outline btn-sm" onclick="insertFormatTag('mdlQText','<ul><li>','</li></ul>')"><i class="fa-solid fa-list-ul"></i> List</button>
@@ -4618,10 +4722,10 @@
               <button type="button" class="btn btn-outline btn-sm" onclick="insertQuestionImageInline()"><i class="fa-regular fa-image"></i> Gambar inline</button>
             </div>
           </div>
-          <textarea id="mdlQText" class="form-control" rows="4" dir="auto" oninput="updateRealtimeQuestionPreview()" placeholder="Tuliskan teks soal di sini... Mendukung rumus LaTeX seperti \\(x^2 + \\frac{1}{2}\\)">${escapeHtml(q.QuestionText || '')}</textarea>
+          <textarea id="mdlQText" class="form-control q-editor-question-text" rows="4" dir="auto" oninput="updateRealtimeQuestionPreview()" placeholder="Tuliskan teks soal di sini... Mendukung rumus LaTeX seperti \\(x^2 + \\frac{1}{2}\\)">${escapeHtml(q.QuestionText || '')}</textarea>
         </div>
 
-        <div class="form-grid" style="align-items:end; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid var(--border); margin-bottom:16px;">
+        <div class="q-editor-image-box"><div class="q-editor-image-grid">
           <div class="form-group" style="margin:0;">
             <label>URL Gambar Soal HTTPS (Opsional)</label>
             <input type="text" id="mdlQImageUrl" class="form-control" oninput="handleQuestionImageUrlInput()" value="${escapeHtml(/^https:\/\//i.test(q.QuestionImageURL || '') ? q.QuestionImageURL : '')}" placeholder="${isSafeImageDataUrl(q.QuestionImageURL) ? 'Gambar upload tersimpan — kosongkan untuk mempertahankannya' : 'https://... atau upload dari HP'}">
@@ -4646,10 +4750,11 @@
             <div id="mdlQImageStatus" style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">${isSafeImageDataUrl(q.QuestionImageURL) ? 'Gambar upload tersimpan. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.' : (safeImageSrc(q.QuestionImageURL) ? 'Gambar dari URL HTTPS.' : '')}</div>
             <button type="button" class="btn btn-outline btn-sm" onclick="removeQuestionImage()"><i class="fa-solid fa-trash"></i> Hapus Gambar Soal</button>
           </div>
+          </div>
         </div>
 
-        <div id="mdlOptionsCard" class="card ${q.QuestionType === 'ESSAY' ? 'hidden' : ''}" style="padding:16px; background:#f8fafc;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div id="mdlOptionsCard" class="card q-editor-options-card ${q.QuestionType === 'ESSAY' ? 'hidden' : ''}" >
+          <div class="q-editor-options-head">
             <strong id="mdlOptionsHeaderTitle">Daftar Pilihan Jawaban & Kunci</strong>
             <button type="button" class="btn btn-outline btn-sm" onclick="addEditorOptionRow()">
               <i class="fa-solid fa-plus"></i> Tambah Baris Opsi / Pernyataan
@@ -4671,7 +4776,7 @@
 
         <div class="form-group">
           <label>Pembahasan Soal (Opsional - Ditampilkan jika diizinkan Guru)</label>
-          <textarea id="mdlQDiscussion" class="form-control" rows="2">${escapeHtml(q.Discussion || '')}</textarea>
+          <textarea id="mdlQDiscussion" class="form-control" rows="3" style="width:100%;font-size:16px;line-height:1.55">${escapeHtml(q.Discussion || '')}</textarea>
         </div>
       `;
 
@@ -4835,13 +4940,13 @@
         if (qType === 'PG') {
           keyControlHtml = `
             <label style="display:flex; align-items:center; gap:6px; font-weight:700; color:var(--primary-dark); cursor:pointer;">
-              <input type="radio" name="pgKeyRadio" class="opt-correct-radio" onchange="updateRealtimeQuestionPreview()" ${isChecked ? 'checked' : ''}> Kunci (${label})
+              <input type="radio" name="pgKeyRadio" class="opt-correct-radio" onchange="updateRealtimeQuestionPreview()" ${isChecked ? 'checked' : ''}> Jadikan kunci jawaban ${label}
             </label>
           `;
         } else if (qType === 'PGK') {
           keyControlHtml = `
             <label style="display:flex; align-items:center; gap:6px; font-weight:700; color:var(--primary-dark); cursor:pointer;">
-              <input type="checkbox" class="opt-correct-chk" onchange="updateRealtimeQuestionPreview()" ${isChecked ? 'checked' : ''}> Benar (${label})
+              <input type="checkbox" class="opt-correct-chk" onchange="updateRealtimeQuestionPreview()" ${isChecked ? 'checked' : ''}> Opsi ${label} benar
             </label>
           `;
         } else if (qType === 'MENJODOHKAN') {
@@ -4858,32 +4963,39 @@
           `;
         }
 
+        const optionTitle = qType === 'MENJODOHKAN' ? 'Pernyataan ' + label
+          : (qType === 'BENAR_SALAH' ? 'Pernyataan ' + label : 'Opsi ' + label);
         return `
-          <div class="editor-opt-row" style="background:#fff; border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:10px;">
-            <div style="display:grid; grid-template-columns: 1fr 220px 40px; gap:10px; align-items:center;">
-              <div>
-                <textarea rows="2" dir="auto" class="form-control opt-text-input" oninput="updateRealtimeQuestionPreview()" placeholder="${qType === 'MENJODOHKAN' ? 'Pernyataan Kolom Kiri #' + label : 'Teks Opsi / Pernyataan ' + label}">${escapeHtml(o.OptionText || '')}</textarea>
-                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;">
-                  <button type="button" class="btn btn-outline btn-sm" onclick="setOptionAlignment(this,'left')">Kiri</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="setOptionAlignment(this,'center')">Tengah</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="setOptionAlignment(this,'right')">Kanan</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="setOptionAlignment(this,'justify')">Justify</button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="toggleOptionArabicRtl(this)" style="font-weight:700;">عربي (RTL)</button>
-                </div>
+          <div class="editor-opt-row">
+            <div class="editor-opt-head">
+              <div class="editor-opt-title"><span class="editor-opt-badge">${label}</span><span>${optionTitle}</span></div>
+              <button type="button" class="btn btn-danger editor-opt-delete" onclick="removeEditorOptionRow(${idx})" aria-label="Hapus ${optionTitle}"><i class="fa-solid fa-trash"></i> Hapus</button>
+            </div>
+            <textarea rows="3" dir="auto" class="form-control opt-text-input editor-opt-text" oninput="updateRealtimeQuestionPreview()" placeholder="${qType === 'MENJODOHKAN' ? 'Tulis pernyataan kolom kiri nomor ' + label : 'Tulis teks ' + optionTitle.toLowerCase() + ' di sini'}">${escapeHtml(o.OptionText || '')}</textarea>
+            <div class="editor-align-bar" aria-label="Perataan teks ${optionTitle}">
+              <button type="button" class="btn btn-outline" onclick="setOptionAlignment(this,'left')" title="Rata kiri"><i class="fa-solid fa-align-left"></i></button>
+              <button type="button" class="btn btn-outline" onclick="setOptionAlignment(this,'center')" title="Rata tengah"><i class="fa-solid fa-align-center"></i></button>
+              <button type="button" class="btn btn-outline" onclick="setOptionAlignment(this,'right')" title="Rata kanan"><i class="fa-solid fa-align-right"></i></button>
+              <button type="button" class="btn btn-outline" onclick="setOptionAlignment(this,'justify')" title="Rata kanan-kiri"><i class="fa-solid fa-align-justify"></i></button>
+              <button type="button" class="btn btn-outline" onclick="toggleOptionArabicRtl(this)" title="Teks Arab kanan-ke-kiri" style="font-weight:700;">عربي</button>
+            </div>
+            <div class="editor-key-box">${qType === 'MENJODOHKAN' ? '<label style="cursor:default">Pasangan jawaban benar</label>' : ''}${keyControlHtml}</div>
+            <div class="editor-opt-image-grid">
+              <div class="form-group">
+                <label>URL gambar ${optionTitle} (HTTPS, opsional)</label>
+                <input type="text" class="form-control opt-img-url" oninput="updateRealtimeQuestionPreview()" value="${escapeHtml(/^https:\/\//i.test(o.OptionImageURL || '') ? o.OptionImageURL : '')}" placeholder="${isSafeImageDataUrl(o.OptionImageURL) ? 'Gambar upload tersimpan — kosongkan untuk mempertahankannya' : 'https://...'}">
               </div>
-              <div>${keyControlHtml}</div>
-              <button type="button" class="btn btn-danger btn-sm" onclick="removeEditorOptionRow(${idx})"><i class="fa-solid fa-xmark"></i></button>
+              <div class="form-group">
+                <label>Upload gambar ${optionTitle} dari HP</label>
+                <input type="file" class="form-control opt-img-file" accept="image/png,image/jpeg,image/webp" onchange="handleOptionImageFileInput(this, ${idx})">
+              </div>
             </div>
-            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
-              <input type="text" class="form-control opt-img-url" oninput="updateRealtimeQuestionPreview()" value="${escapeHtml(/^https:\/\//i.test(o.OptionImageURL || '') ? o.OptionImageURL : '')}" placeholder="${isSafeImageDataUrl(o.OptionImageURL) ? 'Gambar upload tersimpan — kosongkan untuk mempertahankannya' : 'URL HTTPS Gambar Opsi ' + label + ' (Opsional)'}" style="font-size:12px; padding:6px 10px;">
-              <input type="file" class="form-control opt-img-file" accept="image/png,image/jpeg,image/webp" onchange="handleOptionImageFileInput(this, ${idx})" style="font-size:12px; padding:5px;">
-            </div>
-            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Upload PNG/JPG/WebP dari HP; otomatis diperkecil maks. 1024×1024 px dan ±240 KB.</div>
+            <div class="editor-image-note">PNG/JPG/WebP; otomatis diperkecil maks. 1024×1024 px dan ±240 KB.</div>
             ${safeImageSrc(o.OptionImageURL) ? `
-            <div style="margin-top:8px;">
-              <img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Pratinjau gambar opsi ${label}" style="max-width:100%; max-height:140px; display:block; border-radius:8px; border:1px solid var(--border); margin-bottom:6px;">
-              <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">${isSafeImageDataUrl(o.OptionImageURL) ? 'Gambar upload. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.' : 'Gambar dari URL HTTPS.'}</div>
-              <button type="button" class="btn btn-outline btn-sm" onclick="removeOptionImage(${idx})"><i class="fa-solid fa-trash"></i> Hapus Gambar Opsi ${label}</button>
+            <div class="editor-image-preview">
+              <img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Pratinjau gambar ${optionTitle}">
+              <div class="editor-image-note">${isSafeImageDataUrl(o.OptionImageURL) ? 'Gambar upload. Pilih file baru untuk mengganti, atau Hapus untuk mengosongkan.' : 'Gambar dari URL HTTPS.'}</div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="removeOptionImage(${idx})"><i class="fa-solid fa-trash"></i> Hapus Gambar ${optionTitle}</button>
             </div>` : ''}
           </div>
         `;
@@ -4995,6 +5107,239 @@
       }
     }
 
+    /* ================= IMPOR SOAL EXCEL (.XLSX) + GAMBAR TERTANAM =================
+       Gambar tertanam dipetakan dari anchor drawing Excel (kolom/baris awal
+       gambar) ke sel header Gambar Soal/Gambar A-E pada baris soal yang sama.
+       Ini format yang dibuat template contoh dan dapat diverifikasi; gambar
+       yang digeser ke kolom lain tidak ditebak posisinya. */
+    function normalizeImportHeader(value) {
+      return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+    }
+
+    function excelColumnName(index) {
+      let n = index + 1, out = '';
+      while (n > 0) { const r = (n - 1) % 26; out = String.fromCharCode(65 + r) + out; n = Math.floor((n - 1) / 26); }
+      return out;
+    }
+
+    function resolveZipTarget(baseDir, target) {
+      const raw = String(target || '').replace(/\\/g, '/');
+      if (raw.startsWith('/')) return raw.replace(/^\/+/, '');
+      const parts = (baseDir + '/' + raw).split('/');
+      const out = [];
+      parts.forEach(part => {
+        if (!part || part === '.') return;
+        if (part === '..') out.pop(); else out.push(part);
+      });
+      return out.join('/');
+    }
+
+    async function parseExcelEmbeddedImages(arrayBuffer, preferredSheetName) {
+      const zip = await JSZip.loadAsync(arrayBuffer);
+      const parser = new DOMParser();
+      const result = { images: {}, omitted: 0, sheetName: '' };
+      const workbookFile = zip.file('xl/workbook.xml');
+      if (!workbookFile) return result;
+      const workbookDom = parser.parseFromString(await workbookFile.async('string'), 'application/xml');
+      const sheets = Array.from(workbookDom.getElementsByTagNameNS('*', 'sheet')).map(el => ({
+        name: el.getAttribute('name') || '',
+        rid: el.getAttribute('r:id') || el.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')
+      }));
+      const chosen = sheets.find(sh => normalizeImportHeader(sh.name) === normalizeImportHeader(preferredSheetName))
+        || sheets.find(sh => normalizeImportHeader(sh.name) === 'soal')
+        || sheets.find(sh => !/petunjuk|instruksi|readme/i.test(sh.name)) || sheets[0];
+      if (!chosen) return result;
+      result.sheetName = chosen.name;
+      const wbRelsFile = zip.file('xl/_rels/workbook.xml.rels');
+      if (!wbRelsFile) return result;
+      const wbRelsDom = parser.parseFromString(await wbRelsFile.async('string'), 'application/xml');
+      const wbRels = {};
+      Array.from(wbRelsDom.getElementsByTagName('Relationship')).forEach(rel => { wbRels[rel.getAttribute('Id')] = rel.getAttribute('Target') || ''; });
+      const sheetPath = resolveZipTarget('xl', wbRels[chosen.rid] || '');
+      const sheetDir = sheetPath.split('/').slice(0, -1).join('/');
+      const sheetFileName = sheetPath.split('/').pop();
+      const sheetRelsFile = zip.file(sheetDir + '/_rels/' + sheetFileName + '.rels');
+      if (!sheetRelsFile) return result;
+      const sheetRelsDom = parser.parseFromString(await sheetRelsFile.async('string'), 'application/xml');
+      const drawingRel = Array.from(sheetRelsDom.getElementsByTagName('Relationship'))
+        .find(rel => /\/drawing$/i.test(rel.getAttribute('Type') || '') || /drawings\//i.test(rel.getAttribute('Target') || ''));
+      if (!drawingRel) return result;
+      const drawingPath = resolveZipTarget(sheetDir, drawingRel.getAttribute('Target') || '');
+      const drawingDir = drawingPath.split('/').slice(0, -1).join('/');
+      const drawingFileName = drawingPath.split('/').pop();
+      const drawingFile = zip.file(drawingPath);
+      const drawingRelsFile = zip.file(drawingDir + '/_rels/' + drawingFileName + '.rels');
+      if (!drawingFile || !drawingRelsFile) return result;
+      const drawingRelsDom = parser.parseFromString(await drawingRelsFile.async('string'), 'application/xml');
+      const mediaRels = {};
+      Array.from(drawingRelsDom.getElementsByTagName('Relationship')).forEach(rel => {
+        mediaRels[rel.getAttribute('Id')] = resolveZipTarget(drawingDir, rel.getAttribute('Target') || '');
+      });
+      const drawingDom = parser.parseFromString(await drawingFile.async('string'), 'application/xml');
+      const anchors = Array.from(drawingDom.getElementsByTagNameNS('*', 'oneCellAnchor'))
+        .concat(Array.from(drawingDom.getElementsByTagNameNS('*', 'twoCellAnchor')));
+      for (const anchor of anchors) {
+        const from = anchor.getElementsByTagNameNS('*', 'from')[0];
+        const blip = anchor.getElementsByTagNameNS('*', 'blip')[0];
+        if (!from || !blip) continue;
+        const colEl = from.getElementsByTagNameNS('*', 'col')[0];
+        const rowEl = from.getElementsByTagNameNS('*', 'row')[0];
+        const col = parseInt(colEl && colEl.textContent, 10);
+        const row = parseInt(rowEl && rowEl.textContent, 10);
+        const rid = blip.getAttribute('r:embed') || blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed');
+        const mediaPath = mediaRels[rid] || '';
+        const mediaFile = zip.file(mediaPath);
+        if (!mediaFile || Number.isNaN(col) || Number.isNaN(row)) { result.omitted++; continue; }
+        const lower = mediaPath.toLowerCase();
+        const mime = lower.endsWith('.png') ? 'image/png'
+          : (lower.endsWith('.webp') ? 'image/webp'
+          : ((lower.endsWith('.jpg') || lower.endsWith('.jpeg')) ? 'image/jpeg' : ''));
+        if (!mime) { result.omitted++; continue; }
+        result.images[row + ':' + col] = { bytes: await mediaFile.async('uint8array'), mime, path: mediaPath };
+      }
+      return result;
+    }
+
+    async function parseExcelQuestionsClient(file) {
+      if (typeof XLSX === 'undefined') throw new Error('Pustaka Excel belum termuat. Periksa koneksi lalu coba lagi.');
+      const arrayBuffer = await file.arrayBuffer();
+      const workbook = XLSX.read(arrayBuffer, { type: 'array' });
+      const sheetName = workbook.SheetNames.find(n => normalizeImportHeader(n) === 'soal')
+        || workbook.SheetNames.find(n => !/petunjuk|instruksi|readme/i.test(n)) || workbook.SheetNames[0];
+      const sheet = workbook.Sheets[sheetName];
+      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '', raw: false });
+      if (!rows.length) return { success: false, message: 'Sheet Excel kosong.' };
+      const headerRowIndex = rows.findIndex(row => row.some(cell => normalizeImportHeader(cell) === 'soal'));
+      if (headerRowIndex < 0) return { success: false, message: 'Header kolom "Soal" tidak ditemukan. Gunakan sheet Soal dari template.' };
+      const headers = rows[headerRowIndex].map(normalizeImportHeader);
+      const colOf = aliases => {
+        const wanted = aliases.map(normalizeImportHeader);
+        return headers.findIndex(h => wanted.includes(h));
+      };
+      const cols = {
+        number: colOf(['No', 'Nomor']), type: colOf(['Jenis', 'Jenis Soal']), topic: colOf(['Topik', 'Materi']),
+        level: colOf(['Level', 'Level Kognitif', 'Kognitif']), difficulty: colOf(['Kesulitan', 'Tingkat Kesulitan']),
+        weight: colOf(['Bobot', 'Skor', 'Skor Maksimal']), question: colOf(['Soal', 'Pertanyaan', 'Teks Soal']),
+        questionImage: colOf(['Gambar Soal URL', 'Gambar Soal', 'URL Gambar Soal']),
+        key: colOf(['Kunci', 'Kunci Jawaban']), discussion: colOf(['Pembahasan', 'Penjelasan'])
+      };
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      letters.forEach(letter => {
+        cols['option' + letter] = colOf(['Opsi ' + letter, 'Pilihan ' + letter, 'Pernyataan ' + letter]);
+        cols['image' + letter] = colOf(['Gambar ' + letter + ' URL', 'Gambar Opsi ' + letter, 'URL Gambar ' + letter]);
+        cols['pair' + letter] = colOf(['Pasangan ' + letter, 'Jawaban Pasangan ' + letter, 'Kunci Pernyataan ' + letter]);
+      });
+      const embedded = await parseExcelEmbeddedImages(arrayBuffer, sheetName);
+      let omittedImages = embedded.omitted || 0;
+      const compressedCache = {};
+      async function imageAt(rowIndex, colIndex, kind) {
+        if (colIndex < 0) return '';
+        const key = rowIndex + ':' + colIndex;
+        const found = embedded.images[key];
+        if (!found) return '';
+        const cacheKey = key + ':' + kind;
+        if (!compressedCache[cacheKey]) {
+          try { compressedCache[cacheKey] = await uploadBinaryToSupabase(found.bytes, found.mime, 'excel_img_', kind); }
+          catch (e) { compressedCache[cacheKey] = ''; omittedImages++; }
+        }
+        return compressedCache[cacheKey];
+      }
+      const cell = (row, colIndex) => colIndex >= 0 ? String(row[colIndex] ?? '').trim() : '';
+      const questions = [];
+      for (let r = headerRowIndex + 1; r < rows.length; r++) {
+        const row = rows[r] || [];
+        if (!row.some(v => String(v ?? '').trim())) continue;
+        const questionText = cell(row, cols.question);
+        const typeRaw = cell(row, cols.type).toUpperCase().replace(/[\s-]+/g, '_');
+        if (!questionText && !typeRaw) continue;
+        const typeMap = { PG: 'PG', PILIHAN_GANDA: 'PG', PGK: 'PGK', PILIHAN_GANDA_KOMPLEKS: 'PGK', MENJODOHKAN: 'MENJODOHKAN', BENAR_SALAH: 'BENAR_SALAH', 'BENAR/SALAH': 'BENAR_SALAH', BS: 'BENAR_SALAH', ESSAY: 'ESSAY', ESAI: 'ESSAY', URAIAN: 'ESSAY' };
+        const item = {
+          Number: parseInt(cell(row, cols.number), 10) || questions.length + 1,
+          QuestionType: typeMap[typeRaw] || typeRaw || 'PG',
+          Topic: cell(row, cols.topic), CognitiveLevel: cell(row, cols.level).toUpperCase(),
+          Difficulty: cell(row, cols.difficulty) || 'Sedang', Weight: parseFloat(cell(row, cols.weight)) || 1,
+          QuestionText: questionText, QuestionImageURL: cell(row, cols.questionImage),
+          Options: [], AnswerKeyRaw: cell(row, cols.key), Discussion: cell(row, cols.discussion),
+          ScoringMode: 'PARTIAL', isValid: true, errors: []
+        };
+        const embeddedQuestionImage = await imageAt(r, cols.questionImage, 'question');
+        if (embeddedQuestionImage) item.QuestionImageURL = embeddedQuestionImage;
+        const bsKeys = item.AnswerKeyRaw.toUpperCase().split(/[\s,;]+/).filter(Boolean);
+        for (let i = 0; i < letters.length; i++) {
+          const letter = letters[i];
+          const text = cell(row, cols['option' + letter]);
+          const pair = cell(row, cols['pair' + letter]);
+          let image = cell(row, cols['image' + letter]);
+          const embeddedImage = await imageAt(r, cols['image' + letter], 'option');
+          if (embeddedImage) image = embeddedImage;
+          if (!text && !pair && !image) continue;
+          const label = (item.QuestionType === 'PG' || item.QuestionType === 'PGK') ? letter : String(item.Options.length + 1);
+          item.Options.push({
+            OptionLabel: label, OptionText: text, OptionImageURL: image,
+            PairText: item.QuestionType === 'BENAR_SALAH' ? (pair || bsKeys[i] || 'BENAR') : pair,
+            IsCorrect: false
+          });
+        }
+        validateImportedQuestion(item);
+        questions.push(item);
+      }
+      return {
+        success: true, totalRead: questions.length,
+        validCount: questions.filter(q => q.isValid).length,
+        invalidCount: questions.filter(q => !q.isValid).length,
+        omittedImages,
+        message: omittedImages ? omittedImages + ' gambar Excel dilewati karena format/posisinya tidak sesuai; tempel gambar tepat pada sel kolom Gambar Soal/Gambar A-E.' : '',
+        questions
+      };
+    }
+
+    async function handleParseExcelQuestions() {
+      const bankId = document.getElementById('wordImportBankSelect').value;
+      const fileInput = document.getElementById('excelQuestionFileInput');
+      if (!bankId) { showToast('Pilih Bank Soal tujuan terlebih dahulu.', 'warning'); return; }
+      if (!fileInput.files || !fileInput.files[0]) { showToast('Pilih file Excel (.xlsx) terlebih dahulu.', 'warning'); return; }
+      try {
+        showLoading('Membaca soal & gambar tertanam dari Excel...');
+        const res = await parseExcelQuestionsClient(fileInput.files[0]);
+        hideLoading();
+        if (!res.success) { showToast(res.message, 'error'); return; }
+        STATE.wordPreviewList = res.questions || [];
+        renderWordPreviewTable();
+        document.getElementById('wordPreviewCard').classList.remove('hidden');
+        document.getElementById('wordPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Pembacaan Excel selesai: ' + res.totalRead + ' soal ditemukan.' + (res.message ? ' ' + res.message : ''), res.message ? 'warning' : 'success');
+      } catch (err) {
+        hideLoading();
+        showToast('Gagal membaca Excel: ' + ((err && err.message) ? err.message : err), 'error');
+      }
+    }
+
+    function downloadExcelQuestionTemplate() {
+      if (typeof XLSX === 'undefined') { showToast('Pustaka Excel belum termuat. Periksa koneksi lalu coba lagi.', 'error'); return; }
+      const headers = ['No','Jenis','Topik','Level','Kesulitan','Bobot','Soal','Gambar Soal URL','Opsi A','Gambar A URL','Opsi B','Gambar B URL','Opsi C','Gambar C URL','Opsi D','Gambar D URL','Opsi E','Gambar E URL','Pasangan A','Pasangan B','Pasangan C','Pasangan D','Pasangan E','Kunci','Pembahasan'];
+      const examples = [
+        [1,'PG','Pecahan','C4','Sedang',2,'Hasil dari 3/4 + 1/2 adalah ...','','1 1/4','','1 1/2','','5/6','','2/3','','','','','','','A','3/4 + 2/4 = 5/4 = 1 1/4.'],
+        [2,'BENAR_SALAH','Bilangan','C4','Sedang',3,'Tentukan apakah pernyataan berikut BENAR atau SALAH!','','0,75 sama dengan 3/4.','','1/5 lebih besar daripada 1/4.','','50% sama dengan 1/2.','','','','BENAR','SALAH','BENAR','','','BENAR,SALAH,BENAR','Periksa nilai setiap pernyataan.']
+      ];
+      const petunjuk = XLSX.utils.aoa_to_sheet([
+        ['PETUNJUK TEMPLATE SOAL EXCEL BERGAMBAR'],
+        ['1. Isi soal pada sheet Soal, satu baris untuk satu soal.'],
+        ['2. Jenis: PG, PGK, BENAR_SALAH, MENJODOHKAN, atau ESSAY.'],
+        ['3. Gambar tertanam: tempel tepat pada sel Gambar Soal URL atau Gambar A URL-E URL di baris soal yang sama.'],
+        ['4. URL gambar harus HTTPS. Gambar tertanam PNG/JPG/WebP akan dikompres otomatis.'],
+        ['5. Menjodohkan: Opsi A-E = kolom kiri, Pasangan A-E = jawaban. Benar/Salah: Pasangan A-E = BENAR/SALAH.'],
+        ['6. Topik dan Level dibaca untuk preview; metadata paket Game TKA ditetapkan saat membuat paket.']
+      ]);
+      petunjuk['!cols'] = [{ wch: 110 }];
+      const soal = XLSX.utils.aoa_to_sheet([headers].concat(examples));
+      soal['!cols'] = headers.map(h => ({ wch: h === 'Soal' || h === 'Pembahasan' ? 42 : (h.startsWith('Opsi') || h.startsWith('Pasangan') ? 24 : 16) }));
+      soal['!freeze'] = { xSplit: 0, ySplit: 1 };
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, petunjuk, 'Petunjuk');
+      XLSX.utils.book_append_sheet(wb, soal, 'Soal');
+      XLSX.writeFile(wb, 'Template_Soal_Excel_Bergambar.xlsx');
+    }
+
     async function handleParseWordDocument() {
       const bankId = document.getElementById('wordImportBankSelect').value;
       const fileInput = document.getElementById('wordFileInput');
@@ -5011,7 +5356,7 @@
       const res = await callBackend(
         'parseWordDocumentForPreview',
         [STATE.token, { fileName: fileData.fileName, base64Data: fileData.base64 }],
-        'Mengekstrak teks & gambar dari dokumen Word ke Supabase Storage...'
+        'Mengekstrak teks & gambar dari dokumen Word...'
       );
 
       if (!res.success) {
@@ -5022,6 +5367,7 @@
       STATE.wordPreviewList = res.questions || [];
       renderWordPreviewTable();
       document.getElementById('wordPreviewCard').classList.remove('hidden');
+      document.getElementById('wordPreviewCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
       showToast('Pembacaan selesai: ' + res.totalRead + ' soal ditemukan.', 'info');
     }
 
@@ -5029,67 +5375,55 @@
       const list = STATE.wordPreviewList;
       const validCount = list.filter(q => q.isValid).length;
       const invalidCount = list.length - validCount;
-
+      const imageCount = list.reduce((sum, q) => sum + (safeImageSrc(q.QuestionImageURL) ? 1 : 0)
+        + (q.Options || []).filter(o => safeImageSrc(o.OptionImageURL)).length, 0);
       document.getElementById('wordPreviewSummary').innerHTML =
-        `Total Dibaca: <strong>${list.length} Soal</strong> | ` +
+        `Total dibaca: <strong>${list.length} soal</strong> | Gambar terdeteksi: <strong>${imageCount}</strong> | ` +
         `<span style="color:var(--success); font-weight:700;">Valid: ${validCount}</span> | ` +
-        `<span style="color:var(--danger); font-weight:700;">Perlu Perbaikan: ${invalidCount}</span>`;
-
-      const tbody = document.getElementById('wordPreviewTableBody');
+        `<span style="color:var(--danger); font-weight:700;">Perlu perbaikan: ${invalidCount}</span>`;
+      const wrap = document.getElementById('wordPreviewList');
+      if (!wrap) return;
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:20px;">Tidak ada soal dalam daftar preview.</td></tr>';
+        wrap.innerHTML = '<div class="import-preview-card">Tidak ada soal dalam daftar preview.</div>';
         return;
       }
-
-      tbody.innerHTML = list.map((q, idx) => {
-        const qImgHtml = safeImageSrc(q.QuestionImageURL)
-          ? `<img src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" style="max-height:85px; border-radius:6px; margin-top:6px; border:1px solid var(--border); display:block;">`
-          : '';
-
+      wrap.innerHTML = list.map((q, idx) => {
+        const qImg = safeImageSrc(q.QuestionImageURL)
+          ? `<img class="import-preview-img" src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar soal ${q.Number || idx + 1}">` : '';
         const optsHtml = q.QuestionType === 'ESSAY'
-          ? '<span class="badge badge-yellow">Soal Uraian (Jawaban Teks Bebas - Koreksi Manual)</span>'
+          ? '<div class="import-preview-option"><span class="badge badge-yellow">Essay — koreksi manual guru</span></div>'
           : (q.Options || []).map(o => {
-          const oImg = safeImageSrc(o.OptionImageURL)
-            ? `<br><img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" style="max-height:55px; border-radius:4px; margin-top:4px;">`
-            : '';
-          if (q.QuestionType === 'MENJODOHKAN') {
-            return `<div style="margin-bottom:4px;"><b>${escapeHtml(o.OptionLabel)}.</b> ${escapeHtml(o.OptionText)} &rarr; <span class="badge badge-blue">${escapeHtml(o.PairText)}</span>${oImg}</div>`;
-          }
-          if (q.QuestionType === 'BENAR_SALAH') {
-            return `<div style="margin-bottom:4px;"><b>${escapeHtml(o.OptionLabel)}.</b> ${escapeHtml(o.OptionText)} &rarr; <span class="badge badge-green">${escapeHtml(o.PairText)}</span>${oImg}</div>`;
-          }
-          return `<div style="margin-bottom:4px;"><b>${escapeHtml(o.OptionLabel)}.</b> ${escapeHtml(o.OptionText)} ${o.IsCorrect ? '<span class="badge badge-green">Kunci</span>' : ''}${oImg}</div>`;
-        }).join('');
-
+              const oImg = safeImageSrc(o.OptionImageURL)
+                ? `<img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Gambar opsi ${escapeHtml(o.OptionLabel)}">` : '';
+              const pair = q.QuestionType === 'MENJODOHKAN' || q.QuestionType === 'BENAR_SALAH'
+                ? ` <span class="badge badge-blue">${escapeHtml(o.PairText || '')}</span>` : '';
+              const key = o.IsCorrect && q.QuestionType !== 'MENJODOHKAN' ? ' <span class="badge badge-green">Kunci</span>' : '';
+              return `<div class="import-preview-option"><strong>${escapeHtml(o.OptionLabel)}.</strong><div style="min-width:0;overflow-wrap:anywhere">${formatRichText(o.OptionText || '')}${pair}${key}${oImg}</div></div>`;
+            }).join('');
         const statusHtml = q.isValid
-          ? `<span class="badge badge-green"><i class="fa-solid fa-check"></i> Lengkap & Valid</span>`
-          : `<span class="badge badge-red"><i class="fa-solid fa-triangle-exclamation"></i> Tidak Valid</span>
-             <ul style="color:var(--danger); font-size:11.5px; margin-top:6px; padding-left:16px;">
-               ${(q.errors || []).map(err => `<li>${escapeHtml(err)}</li>`).join('')}
-             </ul>`;
-
+          ? '<span class="badge badge-green"><i class="fa-solid fa-check"></i> Lengkap & valid</span>'
+          : `<span class="badge badge-red"><i class="fa-solid fa-triangle-exclamation"></i> Perlu perbaikan</span>
+             <ul style="color:var(--danger);font-size:13px;margin:8px 0 0 18px">${(q.errors || []).map(err => `<li>${escapeHtml(err)}</li>`).join('')}</ul>`;
+        const meta = [q.Topic, q.CognitiveLevel, q.Difficulty, 'Bobot ' + q.Weight].filter(Boolean).join(' • ');
         return `
-          <tr>
-            <td><strong>#${q.Number || (idx + 1)}</strong></td>
-            <td>
-              <span class="badge badge-blue">${escapeHtml(q.QuestionType)}</span>
-              <div style="font-size:11.5px; margin-top:4px;">Bobot: ${q.Weight} | ${escapeHtml(q.Difficulty)}</div>
-            </td>
-            <td style="max-width:300px;">
-              <div>${formatRichText(q.QuestionText)}</div>
-              ${qImgHtml}
-            </td>
-            <td style="font-size:12px; max-width:280px;">${optsHtml}</td>
-            <td><strong>${escapeHtml(q.AnswerKeyRaw || 'Tersemat di Opsi')}</strong></td>
-            <td>${statusHtml}</td>
-            <td>
-              <button class="btn btn-outline btn-sm" onclick="openFixWordPreviewModal(${idx})"><i class="fa-solid fa-wrench"></i> Edit</button>
-              <button class="btn btn-danger btn-sm" onclick="removeWordPreviewItem(${idx})"><i class="fa-solid fa-trash"></i></button>
-            </td>
-          </tr>
-        `;
+          <article class="import-preview-card ${q.isValid ? '' : 'invalid'}">
+            <div class="import-preview-head">
+              <div><strong>Soal #${q.Number || (idx + 1)}</strong> <span class="badge badge-blue">${escapeHtml(q.QuestionType)}</span>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-top:4px">${escapeHtml(meta)}</div></div>
+              <div class="import-preview-actions">
+                <button class="btn btn-outline btn-sm" onclick="openFixWordPreviewModal(${idx})"><i class="fa-solid fa-wrench"></i> Perbaiki</button>
+                <button class="btn btn-danger btn-sm" onclick="removeWordPreviewItem(${idx})"><i class="fa-solid fa-trash"></i> Hapus</button>
+              </div>
+            </div>
+            <div class="import-preview-question">${formatRichText(q.QuestionText || '')}</div>
+            ${qImg}
+            ${optsHtml}
+            <div style="margin-top:10px"><strong>Kunci:</strong> ${escapeHtml(q.AnswerKeyRaw || 'Tersemat di opsi')}</div>
+            ${q.Discussion ? `<div style="margin-top:6px;color:var(--text-muted)"><strong>Pembahasan:</strong> ${formatRichText(q.Discussion)}</div>` : ''}
+            <div style="margin-top:10px">${statusHtml}</div>
+          </article>`;
       }).join('');
-      renderMathJax(tbody);
+      renderMathJax(wrap);
     }
 
     function removeWordPreviewItem(idx) {
@@ -5101,6 +5435,8 @@
       STATE.wordPreviewList = [];
       document.getElementById('wordPreviewCard').classList.add('hidden');
       document.getElementById('wordFileInput').value = '';
+      const excelInput = document.getElementById('excelQuestionFileInput');
+      if (excelInput) excelInput.value = '';
     }
 
     function openFixWordPreviewModal(idx) {
@@ -5130,14 +5466,22 @@
             <input type="text" id="fixWKey" class="form-control" value="${escapeHtml(q.AnswerKeyRaw || '')}">
           </div>
         </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Topik (preview)</label><input id="fixWTopic" class="form-control" value="${escapeHtml(q.Topic || '')}"></div>
+          <div class="form-group"><label>Level Kognitif (preview)</label><input id="fixWLevel" class="form-control" value="${escapeHtml(q.CognitiveLevel || '')}" placeholder="C4/C5/C6"></div>
+          <div class="form-group"><label>Kesulitan</label><select id="fixWDifficulty" class="form-control">${['Mudah','Sedang','Sukar'].map(v => `<option value="${v}" ${q.Difficulty === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+          <div class="form-group"><label>Bobot</label><input id="fixWWeight" type="number" step="0.5" min="0.5" class="form-control" value="${q.Weight || 1}"></div>
+        </div>
         <div class="form-group">
           <label>Teks Soal</label>
-          <textarea id="fixWText" class="form-control" rows="3">${escapeHtml(q.QuestionText || '')}</textarea>
+          <textarea id="fixWText" class="form-control" rows="4" style="font-size:16px">${escapeHtml(q.QuestionText || '')}</textarea>
+          ${safeImageSrc(q.QuestionImageURL) ? '<div class="editor-image-note">Gambar soal tertanam dipertahankan.</div>' : ''}
         </div>
         <div class="form-group">
           <label>Daftar Opsi / Pasangan (Satu baris per opsi)</label>
           <textarea id="fixWOpts" class="form-control" rows="5">${escapeHtml(optsText)}</textarea>
         </div>
+        <div class="form-group"><label>Pembahasan</label><textarea id="fixWDiscussion" class="form-control" rows="3" style="font-size:16px">${escapeHtml(q.Discussion || '')}</textarea></div>
       `;
       const footer = `
         <button class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>
@@ -5151,6 +5495,11 @@
       q.QuestionType = document.getElementById('fixWType').value;
       q.AnswerKeyRaw = document.getElementById('fixWKey').value.trim().toUpperCase();
       q.QuestionText = document.getElementById('fixWText').value.trim();
+      q.Topic = document.getElementById('fixWTopic').value.trim();
+      q.CognitiveLevel = document.getElementById('fixWLevel').value.trim().toUpperCase();
+      q.Difficulty = document.getElementById('fixWDifficulty').value;
+      q.Weight = parseFloat(document.getElementById('fixWWeight').value) || 1;
+      q.Discussion = document.getElementById('fixWDiscussion').value.trim();
 
       const rawLines = document.getElementById('fixWOpts').value.split('\n').map(s => s.trim()).filter(Boolean);
       const oldImgs = {};
@@ -5186,13 +5535,8 @@
       });
 
       q.Options = q.QuestionType === 'ESSAY' ? [] : newOpts;
-      if (q.QuestionType === 'ESSAY') q.AnswerKeyRaw = 'KOREKSI_MANUAL';
       q.errors = [];
-      if (!q.QuestionText && !q.QuestionImageURL) q.errors.push('Teks soal kosong.');
-      if ((q.QuestionType === 'PG' || q.QuestionType === 'PGK') && !q.Options.some(o => o.IsCorrect)) {
-        q.errors.push('Kunci jawaban belum cocok dengan opsi.');
-      }
-      q.isValid = (q.errors.length === 0);
+      validateImportedQuestion(q);
 
       closeUniversalModal();
       renderWordPreviewTable();
