@@ -1,7 +1,7 @@
 /* CBT Pro Game TKA service worker.
    Hanya app shell + aset CDN statis yang di-cache.
    Respons Supabase/RPC, token, jawaban, dan data siswa TIDAK pernah di-cache. */
-const CACHE_VERSION = 'cbt-game-tka-v5-ai-model-20261218';
+const CACHE_VERSION = 'cbt-game-tka-v6-gabung-mapel-20261218';
 const SHELL_CACHE = CACHE_VERSION + '-shell';
 const RUNTIME_CACHE = CACHE_VERSION + '-runtime';
 const APP_SHELL = [
