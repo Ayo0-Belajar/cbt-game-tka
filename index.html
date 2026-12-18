@@ -1163,6 +1163,17 @@
     .gtka-rocket-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0}
     .gtka-rocket-rules span{background:#fff;border:1px solid var(--border);border-radius:14px;padding:11px 6px;font-weight:900;line-height:1.35}
     @media(max-width:640px){.gtka-rocket-card{padding:16px;border-radius:20px}.gtka-rocket-timer strong{font-size:34px}.gtka-choice{min-height:68px;font-size:26px}.gtka-rocket-rules{grid-template-columns:1fr}.gtka-rocket-rules span{padding:9px}}
+    .gtka-session-header{position:sticky;top:8px;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border:2px solid #bfdbfe;border-radius:16px;background:rgba(239,246,255,.97);box-shadow:0 10px 24px rgba(15,23,42,.13)}
+    .gtka-session-header.hidden{display:none!important}
+    .gtka-session-heading{min-width:0}.gtka-session-heading strong{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+    .gtka-session-heading span{display:block;color:var(--text-muted);font-size:13px;font-weight:800;margin-top:3px}
+    .gtka-session-timer{flex:0 0 auto;text-align:center;border-radius:14px;padding:8px 13px;background:#1d4ed8;color:#fff;font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
+    .gtka-session-timer small{display:block;font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;opacity:.92}
+    .gtka-session-timer strong{display:block;font-size:27px;line-height:1.1}
+    .gtka-session-header.warn{border-color:#fcd34d;background:rgba(255,251,235,.98)}.gtka-session-header.warn .gtka-session-timer{background:#d97706}
+    .gtka-session-header.danger{border-color:#fca5a5;background:rgba(254,242,242,.98)}.gtka-session-header.danger .gtka-session-timer{background:#dc2626}
+    .gtka-session-header.local{border-color:var(--border);background:rgba(248,250,252,.98)}.gtka-session-header.local .gtka-session-timer{background:#475569}
+    @media(max-width:640px){.gtka-session-header{top:6px;padding:10px 11px}.gtka-session-heading strong{font-size:15px}.gtka-session-timer{padding:7px 10px}.gtka-session-timer strong{font-size:24px}}
     .gtka-note{border-left:5px solid #f59e0b;background:#fffbeb;padding:14px;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}
     .gtka-view button:focus-visible,.gtka-card button:focus-visible{outline:4px solid #93c5fd;outline-offset:2px}
 
@@ -1182,6 +1193,37 @@
     .gtka-question-image{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--border);margin:12px 0}
     details.gtka-details{border:1px solid var(--border);border-radius:14px;background:#fff;margin:14px 0;overflow:hidden}details.gtka-details>summary{cursor:pointer;font-weight:900;padding:16px;min-height:52px}details.gtka-details>.gtka-details-body{padding:0 16px 16px}
     @media(max-width:640px){.gtka-view{padding:10px}.gtka-panel{padding:16px}.gtka-question{font-size:18px}}
+    .gtka-badge.simulasi{background:#ede9fe;color:#5b21b6}
+    .gtka-sim-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+    .gtka-sim-toolbar .btn{min-height:48px}
+    .gtka-font-controls{display:inline-flex;gap:6px;margin-left:auto}
+    .gtka-font-controls button{min-width:52px;min-height:48px;border:2px solid var(--border);border-radius:12px;background:#fff;font-weight:900;cursor:pointer}
+    .gtka-font-controls button[aria-pressed="true"]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+    .gtka-save-state{font-weight:800;color:#166534}.gtka-save-state.saving{color:#92400e}.gtka-save-state.error{color:#b91c1c}
+    .gtka-instruction{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700;border:1px solid}
+    .gtka-instruction.pg{background:#dbeafe;border-color:#93c5fd;color:#1e3a8a}
+    .gtka-instruction.pgk{background:#ede9fe;border-color:#c4b5fd;color:#4c1d95}
+    .gtka-instruction.bs{background:#dcfce7;border-color:#86efac;color:#14532d}
+    .gtka-instruction.match{background:#fef3c7;border-color:#fcd34d;color:#78350f}
+    .gtka-sim-layout{display:grid;gap:16px}
+    @media(min-width:900px){.gtka-sim-layout.has-stimulus{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.gtka-sim-layout.has-stimulus .gtka-stimulus{position:sticky;top:96px;margin:0}}
+    .gtka-sim-layout .gtka-question{margin-top:0}
+    .gtka-sim-font-small .gtka-question,.gtka-sim-font-small .gtka-stimulus,.gtka-sim-font-small .gtka-option{font-size:15px}
+    .gtka-sim-font-normal .gtka-question{font-size:19px}.gtka-sim-font-normal .gtka-stimulus,.gtka-sim-font-normal .gtka-option{font-size:17px}
+    .gtka-sim-font-large .gtka-question{font-size:23px}.gtka-sim-font-large .gtka-stimulus,.gtka-sim-font-large .gtka-option{font-size:20px}
+    .gtka-doubt-btn[aria-pressed="true"]{background:#f59e0b!important;color:#111827!important;border-color:#d97706!important;font-weight:900}
+    .gtka-grid-modal{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55);padding:14px}
+    .gtka-grid-modal.hidden{display:none!important}
+    .gtka-grid-box{background:#fff;border-radius:20px;padding:20px;width:min(560px,100%);max-height:min(86vh,760px);overflow:auto;box-shadow:0 24px 60px rgba(15,23,42,.35)}
+    .gtka-question-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+    .gtka-question-grid button{min-height:54px;border-radius:14px;border:2px solid var(--border);background:#fff;font-weight:900;font-size:17px;cursor:pointer;position:relative}
+    .gtka-question-grid button.answered{background:#dcfce7;border-color:#22c55e;color:#14532d}
+    .gtka-question-grid button.doubt{background:#fef3c7;border-color:#f59e0b;color:#78350f}
+    .gtka-question-grid button.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+    .gtka-grid-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;font-weight:700}
+    .gtka-grid-legend span{display:inline-flex;align-items:center;gap:6px}
+    .gtka-legend-dot{width:18px;height:18px;border-radius:6px;border:2px solid var(--border);background:#fff;display:inline-block}
+    .gtka-legend-dot.answered{background:#dcfce7;border-color:#22c55e}.gtka-legend-dot.doubt{background:#fef3c7;border-color:#f59e0b}.gtka-legend-dot.active{background:#1d4ed8;border-color:#1d4ed8}
     @media(prefers-reduced-motion:reduce){.gtka-progress>div{transition:none}}
     .gtka-option-content{display:flex;align-items:flex-start;gap:12px;min-width:0}
     .gtka-option-label{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--primary-light);color:var(--primary-dark);font-weight:900}
@@ -1959,7 +2001,11 @@
             <div class="card-header"><div class="card-title"><i class="fa-solid fa-file-word" style="color:#2563eb;"></i> Impor dari Word (.docx)</div></div>
             <div class="import-format-help">
               Setiap soal diawali baris <code>[SOAL]</code>. Gunakan <code>JENIS:</code>, <code>SOAL:</code>, opsi <code>A.</code>–<code>E.</code>,
-              <code>KUNCI:</code>, dan <code>PEMBAHASAN:</code>. Sisipkan gambar tepat di bawah teks soal atau opsi yang dimaksud.
+              <code>KUNCI:</code>, dan <code>PEMBAHASAN:</code>. Untuk stimulus berkelompok (satu teks/gambar untuk beberapa soal
+              berurutan seperti TKA asli), tulis <code>STIMULUS_GRUP: TAMAN-KOTA</code> lalu <code>STIMULUS: teks stimulus...</code>
+              sebelum <code>SOAL:</code>; soal berikutnya dengan kode grup yang sama memakai stimulus yang sama
+              (tulis ulang <code>STIMULUS:</code> pada tiap soal grup, atau cukup pada soal pertama grup).
+              Sisipkan gambar tepat di bawah teks soal atau opsi yang dimaksud.
               Untuk Benar/Salah gunakan <code>PERNYATAAN_1: ... =&gt; BENAR</code>; untuk Menjodohkan gunakan
               <code>PASANGAN_1: kiri =&gt; kanan</code>. Petunjuk sebelum <code>[SOAL]</code> pertama tidak dibaca sebagai soal.
             </div>
@@ -1977,8 +2023,10 @@
             <div class="card-header"><div class="card-title"><i class="fa-solid fa-file-excel" style="color:#16a34a;"></i> Impor dari Excel (.xlsx)</div></div>
             <div class="import-format-help">
               Gunakan sheet <code>Soal</code>, satu baris untuk satu soal. Kolom utama:
-              <code>No, Jenis, Topik, Level, Kesulitan, Bobot, Soal, Gambar Soal URL, Opsi A–E, Gambar A URL–Gambar E URL,
-              Pasangan A–E, Kunci, Pembahasan</code>.
+              <code>No, Jenis, Topik, Level, Kesulitan, Bobot, Stimulus Grup, Stimulus, Soal, Gambar Soal URL, Opsi A–E,
+              Gambar A URL–Gambar E URL, Pasangan A–E, Kunci, Pembahasan</code>.
+              Stimulus berkelompok: isi kolom <code>Stimulus Grup</code> dengan kode yang sama pada soal-soal berurutan
+              dan kolom <code>Stimulus</code> dengan teksnya (boleh hanya pada baris pertama grup).
               Gambar tertanam ditempel tepat pada sel kolom <code>Gambar Soal URL</code> atau <code>Gambar A URL</code>–<code>Gambar E URL</code>
               pada baris soal yang sama. Jangan menggeser gambar ke kolom lain. URL gambar harus HTTPS.
               Untuk Menjodohkan, <code>Opsi A–E</code> adalah kolom kiri dan <code>Pasangan A–E</code> adalah jawabannya.
@@ -2516,13 +2564,14 @@
 
           <div data-gtka-teacher-section="buat" class="hidden">
             <h2>Buat Paket Sederhana dari Bank Soal</h2>
-            <div id="gtkaCreateHelp" class="gtka-note">Pilih bank soal, muat soalnya, lalu saring dan centang soal PG/PGK/Benar-Salah/Menjodohkan. Topik, level, dan kesulitan tiap soal dipakai apa adanya; isian cadangan di bawah hanya mengisi soal lama yang metadata-nya masih kosong. Paket terbit wajib semua soal bertopik dan berlevel C4/C5/C6.</div>
+            <div id="gtkaCreateHelp" class="gtka-note">Pilih mode paket dan bank soal, muat soalnya, lalu saring dan centang soal PG/PGK/Benar-Salah/Menjodohkan. Mode Simulasi TKA menyarankan 30 soal dan 75 menit seperti TKA asli; bila bank belum berisi 30 soal, paket tetap dapat dibuat dan diterbitkan dengan peringatan. Topik, level, dan kesulitan tiap soal dipakai apa adanya; isian cadangan di bawah hanya mengisi soal lama yang metadata-nya masih kosong. Paket terbit wajib semua soal bertopik dan berlevel C4/C5/C6.</div>
             <div class="gtka-form">
               <div class="gtka-field"><label for="gtkaCreateBank">Bank soal</label><select id="gtkaCreateBank" onchange="gtkaCreateBankChanged()"></select></div>
+              <div class="gtka-field"><label for="gtkaCreateMode">Mode paket</label><select id="gtkaCreateMode" onchange="gtkaCreateModeChanged()"><option value="LATIHAN">Latihan — pembahasan setelah menjawab</option><option value="SIMULASI">Simulasi TKA — 30 soal, 75 menit, kunci setelah selesai</option><option value="CAMPURAN">Campuran — bisa Latihan dan Simulasi</option></select></div>
               <div class="gtka-field"><label for="gtkaCreateTitle">Judul paket</label><input id="gtkaCreateTitle" type="text" maxlength="160" placeholder="Contoh: Latihan TKA Matematika 1"></div>
               <div class="gtka-field"><label for="gtkaCreateClassLevel">Tingkat kelas</label><input id="gtkaCreateClassLevel" type="text" maxlength="20" placeholder="Contoh: 6"></div>
-              <div class="gtka-field"><label for="gtkaCreateDuration">Durasi latihan (menit)</label><input id="gtkaCreateDuration" type="number" min="1" max="600" value="60"></div>
-              <div class="gtka-field"><label for="gtkaCreateKkm">Target/KKM latihan</label><input id="gtkaCreateKkm" type="number" min="0" max="100" value="75"></div>
+              <div class="gtka-field"><label for="gtkaCreateDuration">Durasi paket (menit)</label><input id="gtkaCreateDuration" type="number" min="1" max="600" value="60"></div>
+              <div class="gtka-field"><label for="gtkaCreateKkm">Target/KKM paket</label><input id="gtkaCreateKkm" type="number" min="0" max="100" value="75"></div>
               <div class="gtka-field"><label for="gtkaCreateTopicCode">Kode topik cadangan (soal lama)</label><input id="gtkaCreateTopicCode" type="text" maxlength="60" placeholder="Contoh: MTK-PECAHAN"></div>
               <div class="gtka-field"><label for="gtkaCreateTopicName">Nama topik cadangan (soal lama)</label><input id="gtkaCreateTopicName" type="text" maxlength="160" placeholder="Contoh: Pecahan"></div>
               <div class="gtka-field"><label for="gtkaCreateLevel">Level cadangan (soal lama)</label><select id="gtkaCreateLevel"><option value="">Tidak mengisi</option><option value="C4">C4 — Menganalisis</option><option value="C5">C5 — Mengevaluasi</option><option value="C6">C6 — Mencipta</option></select></div>
@@ -2683,6 +2732,7 @@
         <div id="gtkaStudentBadges" class="gtka-inline-actions" aria-label="Badge Game TKA"></div>
         <div class="gtka-grid">
           <article class="gtka-card"><div class="gtka-icon"><i class="fa-solid fa-bullseye" aria-hidden="true"></i></div><h3>Latihan TKA</h3><span class="gtka-badge sync">Tersinkron bila paket tersedia</span><p>Pilih paket terbit dari guru. Skor dan pembahasan dihitung server.</p><button type="button" class="btn btn-primary gtka-btn" onclick="gtkaOpen('latihan', false)">Pilih Paket Latihan</button></article>
+          <article class="gtka-card"><div class="gtka-icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div><h3>Simulasi TKA</h3><span id="gtkaSimulasiCardBadge" class="gtka-badge simulasi">30 soal • 75 menit</span><p>Ujian simulasi seperti TKA asli: stimulus berkelompok, daftar soal, ragu-ragu, kunci dan pembahasan setelah selesai.</p><button type="button" class="btn btn-primary gtka-btn" onclick="gtkaOpen('simulasi', false)">Pilih Paket Simulasi</button></article>
           <article class="gtka-card"><div class="gtka-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div><h3>Kuis Harian</h3><span id="gtkaDailyCardBadge" class="gtka-badge sync">Tersinkron bila guru membuka sesi</span><p id="gtkaDailyCardText">Ikuti kuis singkat kelas Anda. Satu attempt, skor dan ranking dari server.</p><button type="button" class="btn btn-primary gtka-btn" onclick="gtkaOpen('kuis', false)">Lihat Kuis Harian</button></article>
           <article class="gtka-card"><div class="gtka-icon"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div><h3>Rocket Rush</h3><span class="gtka-badge sync">Tersinkron untuk siswa login</span><p>Level naik otomatis. Server mengatur soal, timer, skor, dan poin.</p><button type="button" class="btn btn-primary gtka-btn" onclick="gtkaOpen('rocket', false)">Main Rocket</button></article>
           <article class="gtka-card"><div class="gtka-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div><h3>Misi Perbaikan</h3><span class="gtka-badge sync">Remedial dari guru</span><p>Kerjakan misi topik yang ditugaskan guru.</p><button type="button" class="btn btn-outline gtka-btn" onclick="gtkaOpen('misi', false)">Buka Misi</button></article>
@@ -2690,6 +2740,10 @@
         <details class="gtka-details" open>
           <summary>Paket latihan terbit untuk kelas saya</summary>
           <div class="gtka-details-body"><div id="gtkaStudentPackages" class="gtka-list"></div></div>
+        </details>
+        <details class="gtka-details" open>
+          <summary>Paket Simulasi TKA untuk kelas saya</summary>
+          <div class="gtka-details-body"><div id="gtkaStudentSimulasi" class="gtka-list"></div></div>
         </details>
         <details class="gtka-details" open>
           <summary>Kuis Harian kelas saya</summary>
@@ -2733,6 +2787,20 @@
 
 
   <!-- ==================== GAME TKA VIEW (SLICE 2C) ==================== -->
+  <div id="gtkaQuestionGridModal" class="gtka-grid-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gtkaQuestionGridTitle">
+    <div class="gtka-grid-box">
+      <h2 id="gtkaQuestionGridTitle" style="margin-top:0;">Daftar Soal</h2>
+      <div class="gtka-grid-legend" aria-label="Legenda status soal">
+        <span><i class="gtka-legend-dot answered"></i>Terjawab</span>
+        <span><i class="gtka-legend-dot doubt"></i>Ragu-ragu</span>
+        <span><i class="gtka-legend-dot"></i>Belum dijawab</span>
+        <span><i class="gtka-legend-dot active"></i>Soal aktif</span>
+      </div>
+      <div id="gtkaQuestionGrid" class="gtka-question-grid"></div>
+      <button type="button" class="btn btn-outline" style="width:100%;min-height:52px;" onclick="gtkaCloseQuestionGrid()">Tutup Daftar Soal</button>
+    </div>
+  </div>
+
   <div id="gtkaView" class="gtka-view hidden">
     <div class="gtka-shell">
       <div class="gtka-top">
@@ -2740,6 +2808,16 @@
         <button type="button" class="btn btn-outline" style="min-height:52px;" onclick="gtkaClose()"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali</button>
       </div>
       <section id="gtkaPanelLatihan" class="gtka-panel hidden" aria-labelledby="gtkaLatihanHeading">
+        <div id="gtkaSessionHeader" class="gtka-session-header hidden" aria-label="Timer dan progres sesi">
+          <div class="gtka-session-heading">
+            <strong id="gtkaSessionTitle">Latihan TKA</strong>
+            <span id="gtkaSessionProgress">Memuat sesi…</span>
+          </div>
+          <div class="gtka-session-timer" role="timer" aria-label="Sisa waktu">
+            <small id="gtkaSessionTimerLabel">Sisa waktu</small>
+            <strong id="gtkaSessionTimerText">--:--</strong>
+          </div>
+        </div>
         <h2 id="gtkaLatihanHeading">Latihan TKA</h2>
         <p id="gtkaPracticeMeta" aria-live="polite"></p>
         <div class="gtka-progress" role="progressbar" aria-label="Progres latihan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gtkaProgressWrap"><div id="gtkaProgressBar" style="width:0%"></div></div>
@@ -2801,7 +2879,8 @@
           <div class="exam-progress-track"><div id="runnerProgressFill"></div></div>
         </div>
 
-        <!-- Teks & Gambar Soal -->
+        <!-- Stimulus berkelompok, lalu teks & gambar soal -->
+        <div id="runnerStimulus" class="gtka-stimulus hidden"></div>
         <div id="runnerQuestionText"></div>
         <div id="runnerQuestionImageBox"></div>
 
@@ -2856,6 +2935,19 @@
       </div>
       <div id="universalModalBody" class="modal-body"></div>
       <div id="universalModalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="gtkaTimeoutModal" class="app-confirm-backdrop hidden">
+    <div class="app-confirm-box danger" role="alertdialog" aria-modal="true" aria-labelledby="gtkaTimeoutTitle" aria-describedby="gtkaTimeoutMessage">
+      <div class="app-confirm-icon" aria-hidden="true"><i class="fa-solid fa-hourglass-end"></i></div>
+      <h3 id="gtkaTimeoutTitle">Waktu Habis</h3>
+      <p id="gtkaTimeoutMessage" class="app-confirm-message">Waktu pengerjaan sudah habis. Jawaban terkunci dan sesi sedang diselesaikan ke server. Soal yang kosong mendapat skor 0.</p>
+      <div id="gtkaTimeoutStatus" class="app-confirm-details">Mengirim penyelesaian sesi…</div>
+      <div class="app-confirm-actions">
+        <button type="button" id="gtkaTimeoutBack" class="btn btn-outline hidden">Kembali ke Dashboard</button>
+        <button type="button" id="gtkaTimeoutRetry" class="btn btn-primary hidden">Coba Lagi</button>
+      </div>
     </div>
   </div>
 
@@ -3253,6 +3345,7 @@
         '3. TOPIK, LEVEL (C1-C6), dan KESULITAN disimpan per butir soal untuk analisis dan paket Game TKA.',
         '4. Anda dapat menulis rumus menggunakan Equation bawaan Word atau LaTeX.',
         '5. Semua petunjuk sebelum [SOAL] pertama tidak dibaca sebagai soal.',
+        '6. Stimulus berkelompok: STIMULUS_GRUP: KODE-GRUP lalu STIMULUS: teks... sebelum SOAL:. Soal berurutan dengan kode grup sama memakai stimulus yang sama (contoh soal 6-7).',
         '--------------------------------------------------------------------------------',
         '[SOAL]', 'NO: 1', 'JENIS: PG', 'TOPIK: Fotosintesis', 'LEVEL: C4', 'BOBOT: 2', 'KESULITAN: Mudah',
         'SOAL: Zat hijau daun yang berfungsi menyerap cahaya matahari pada proses fotosintesis disebut...',
@@ -3273,7 +3366,19 @@
         'PEMBAHASAN: Planet terdekat adalah Merkurius.', '',
         '[SOAL]', 'NO: 5', 'JENIS: ESSAY', 'TOPIK: Besaran', 'LEVEL: C5', 'BOBOT: 10', 'KESULITAN: Sedang',
         'SOAL: Jelaskan perbedaan besaran pokok dan besaran turunan beserta contohnya!',
-        'PEMBAHASAN: Koreksi manual oleh guru.'
+        'PEMBAHASAN: Koreksi manual oleh guru.', '',
+        '[SOAL]', 'NO: 6', 'JENIS: PG', 'TOPIK: Penyajian Data', 'LEVEL: C4', 'BOBOT: 2', 'KESULITAN: Sedang',
+        'STIMULUS_GRUP: TAMAN-KOTA',
+        'STIMULUS: Taman kota berbentuk persegi panjang dengan panjang 40 m dan lebar 25 m. Di sekeliling taman akan dipasang lampu setiap 5 m.',
+        'SOAL: Keliling taman kota tersebut adalah ...',
+        'A. 65 m', 'B. 100 m', 'C. 130 m', 'D. 1.000 m', 'KUNCI: C',
+        'PEMBAHASAN: Keliling = 2 x (40 + 25) = 130 m.', '',
+        '[SOAL]', 'NO: 7', 'JENIS: PG', 'TOPIK: Penyajian Data', 'LEVEL: C5', 'BOBOT: 2', 'KESULITAN: Sedang',
+        'STIMULUS_GRUP: TAMAN-KOTA',
+        'STIMULUS: Taman kota berbentuk persegi panjang dengan panjang 40 m dan lebar 25 m. Di sekeliling taman akan dipasang lampu setiap 5 m.',
+        'SOAL: Banyak lampu yang dibutuhkan di sekeliling taman adalah ...',
+        'A. 13 lampu', 'B. 26 lampu', 'C. 52 lampu', 'D. 130 lampu', 'KUNCI: B',
+        'PEMBAHASAN: Keliling 130 m dibagi jarak 5 m = 26 lampu.'
       ];
       const escXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       const bodyXml = lines.map(l => '<w:p><w:r><w:t xml:space="preserve">' + escXml(l) + '</w:t></w:r></w:p>').join('');
@@ -3361,6 +3466,10 @@
       else if (difficultyRaw === 'sedang' || difficultyRaw === '') item.Difficulty = 'Sedang';
       else if (difficultyRaw === 'sukar' || difficultyRaw === 'sulit') item.Difficulty = 'Sukar';
       else add('Kesulitan harus Mudah, Sedang, atau Sukar.');
+      item.StimulusGroupID = String(item.StimulusGroupID || '').replace(/\s+/g, ' ').trim();
+      item.StimulusText = String(item.StimulusText || '').trim();
+      if (item.StimulusGroupID.length > 80) add('Kode kelompok stimulus maksimal 80 karakter.');
+      if (item.StimulusText.length > 20000) add('Teks stimulus maksimal 20000 karakter.');
       if (item.Weight <= 0) add('Bobot harus lebih dari 0.');
       if (!item.QuestionText) add('Teks soal kosong.');
       if (item.QuestionImageURL && !safeImageSrc(item.QuestionImageURL)) add('Gambar soal harus PNG/JPG/WebP tertanam atau URL HTTPS.');
@@ -3396,6 +3505,19 @@
       }
       item.isValid = item.errors.length === 0;
       return item;
+    }
+
+    function inheritStimulusGroupText(questions) {
+      // Stimulus cukup ditulis pada soal pertama grup; soal berikutnya dengan
+      // kode grup sama mewarisi teksnya agar snapshot paket lengkap.
+      const byGroup = {};
+      (questions || []).forEach(q => {
+        const group = String(q.StimulusGroupID || '').trim();
+        if (!group) return;
+        if (q.StimulusText) byGroup[group] = q.StimulusText;
+        else if (byGroup[group]) q.StimulusText = byGroup[group];
+      });
+      return questions;
     }
 
     async function parseWordDocumentClient(filePayload) {
@@ -3470,7 +3592,7 @@
       if (curBlock && curBlock.length > 0) rawBlocks.push(curBlock);
 
       const questions = rawBlocks.map((blk, i) => {
-        const item = { Number: i + 1, QuestionType: 'PG', Topic: '', CognitiveLevel: '', Weight: 1, Difficulty: 'Sedang', QuestionText: '', QuestionImageURL: '', Options: [], AnswerKeyRaw: '', Discussion: '', ScoringMode: 'PARTIAL', isValid: true, errors: [] };
+        const item = { Number: i + 1, QuestionType: 'PG', Topic: '', CognitiveLevel: '', Weight: 1, Difficulty: 'Sedang', StimulusGroupID: '', StimulusText: '', QuestionText: '', QuestionImageURL: '', Options: [], AnswerKeyRaw: '', Discussion: '', ScoringMode: 'PARTIAL', isValid: true, errors: [] };
         let active = 'QUESTION', curOpt = null;
         for (const ln of blk) {
           const txt = ln.text || '', imgs = ln.images || [];
@@ -3490,6 +3612,8 @@
           if ((m = txt.match(/^KESULITAN\s*:\s*(.+)/i))) { item.Difficulty = m[1].trim() || 'Sedang'; continue; }
           if ((m = txt.match(/^TOPIK\s*:\s*(.*)/i))) { item.Topic = m[1].trim(); continue; }
           if ((m = txt.match(/^(?:LEVEL|LEVEL_KOGNITIF|KOGNITIF)\s*:\s*(.*)/i))) { item.CognitiveLevel = m[1].trim().toUpperCase(); continue; }
+          if ((m = txt.match(/^STIMULUS_GRUP\s*:\s*(.*)/i))) { item.StimulusGroupID = m[1].trim(); continue; }
+          if ((m = txt.match(/^STIMULUS\s*:\s*(.*)/i))) { item.StimulusText = m[1].trim(); active = 'STIMULUS'; curOpt = null; continue; }
           if ((m = txt.match(/^GAMBAR_SOAL(?:_URL)?\s*:\s*(\S+)/i))) { item.QuestionImageURL = m[1].trim(); continue; }
           if ((m = txt.match(/^GAMBAR_([A-E])(?:_URL)?\s*:\s*(\S+)/i))) {
             const target = item.Options.find(o => o.OptionLabel === m[1].toUpperCase());
@@ -3523,6 +3647,8 @@
             if (imgs[0] && !curOpt.OptionImageURL) curOpt.OptionImageURL = imgs[0];
           } else if (active === 'DISCUSSION') {
             if (txt) item.Discussion += ' ' + txt;
+          } else if (active === 'STIMULUS') {
+            if (txt) item.StimulusText += (item.StimulusText ? '\n' : '') + txt;
           } else {
             if (txt) item.QuestionText += (item.QuestionText ? '\n' : '') + txt;
             if (imgs[0] && !item.QuestionImageURL) item.QuestionImageURL = imgs[0];
@@ -3532,6 +3658,7 @@
         item.isValid = item.errors.length === 0;
         return item;
       });
+      inheritStimulusGroupText(questions);
       return { success: true, totalRead: questions.length, validCount: questions.filter(q => q.isValid).length, invalidCount: questions.filter(q => !q.isValid).length, omittedImages, message: omittedImages ? (omittedImages + ' gambar Word dilewati karena formatnya bukan PNG/JPG/WebP atau terlalu besar; tambahkan gambar dari editor soal atau URL HTTPS.') : '', questions };
     }
 
@@ -4833,6 +4960,7 @@
           <span class="badge badge-gray">${escapeHtml(meta.level)}</span>
           <span class="badge badge-gray">${escapeHtml(meta.difficulty)}</span>
         </div>
+        ${q.StimulusText ? `<div class="gtka-stimulus">${q.StimulusGroupID ? `<strong>Stimulus: ${escapeHtml(q.StimulusGroupID)}</strong><br>` : ''}${formatRichText(q.StimulusText)}</div>` : ''}
         <div class="question-mobile-text" dir="auto">${formatRichText(q.QuestionText || '')}</div>
         ${img}
         ${options ? `<div class="question-preview-options">${options}</div>` : ''}
@@ -5056,6 +5184,8 @@
         Topic: '',
         TopicName: '',
         CognitiveLevel: '',
+        StimulusGroupID: '',
+        StimulusText: '',
         Difficulty: 'Sedang',
         Weight: 1,
         ScoringMode: 'PARTIAL',
@@ -5127,6 +5257,18 @@
             <option value="PARTIAL" ${q.ScoringMode !== 'FULL' ? 'selected' : ''}>Skor Parsial Proporsional (Sesuai ketepatan pilihan benar dikurangi pilihan salah)</option>
             <option value="FULL" ${q.ScoringMode === 'FULL' ? 'selected' : ''}>Benar Penuh Mutlak (Harus tepat semua pilihan baru mendapat nilai)</option>
           </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Kode Kelompok Stimulus (opsional)</label>
+            <input type="text" id="mdlQStimulusGroup" class="form-control" maxlength="80" value="${escapeHtml(q.StimulusGroupID || '')}" placeholder="Contoh: TAMAN-KOTA" oninput="updateRealtimeQuestionPreview()">
+            <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Soal berurutan dengan kode sama tampil sebagai satu blok stimulus seperti TKA asli.</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Teks Stimulus (opsional)</label>
+          <textarea id="mdlQStimulus" class="form-control" rows="3" style="width:100%;font-size:16px;line-height:1.55" oninput="updateRealtimeQuestionPreview()" placeholder="Teks bacaan/data bersama untuk kelompok soal ini. Boleh dikosongkan pada soal lanjutan bila sudah ditulis pada soal pertama grup.">${escapeHtml(q.StimulusText || '')}</textarea>
         </div>
 
         <div class="form-group">
@@ -5456,6 +5598,8 @@
         Topic: document.getElementById('mdlQTopic').value.replace(/\s+/g, ' ').trim(),
         TopicName: document.getElementById('mdlQTopic').value.replace(/\s+/g, ' ').trim(),
         CognitiveLevel: document.getElementById('mdlQCognitiveLevel').value,
+        StimulusGroupID: document.getElementById('mdlQStimulusGroup').value.replace(/\s+/g, ' ').trim(),
+        StimulusText: document.getElementById('mdlQStimulus').value.trim(),
         Difficulty: document.getElementById('mdlQDifficulty').value,
         Weight: parseFloat(document.getElementById('mdlQWeight').value) || 1,
         ScoringMode: document.getElementById('mdlQScoringMode').value,
@@ -5647,7 +5791,10 @@
       const cols = {
         number: colOf(['No', 'Nomor']), type: colOf(['Jenis', 'Jenis Soal']), topic: colOf(['Topik', 'Materi']),
         level: colOf(['Level', 'Level Kognitif', 'Kognitif']), difficulty: colOf(['Kesulitan', 'Tingkat Kesulitan']),
-        weight: colOf(['Bobot', 'Skor', 'Skor Maksimal']), question: colOf(['Soal', 'Pertanyaan', 'Teks Soal']),
+        weight: colOf(['Bobot', 'Skor', 'Skor Maksimal']),
+        stimulusGroup: colOf(['Stimulus Grup', 'Grup Stimulus', 'StimulusGroupID', 'Kode Stimulus']),
+        stimulus: colOf(['Stimulus', 'Teks Stimulus', 'StimulusText']),
+        question: colOf(['Soal', 'Pertanyaan', 'Teks Soal']),
         questionImage: colOf(['Gambar Soal URL', 'Gambar Soal', 'URL Gambar Soal']),
         key: colOf(['Kunci', 'Kunci Jawaban']), discussion: colOf(['Pembahasan', 'Penjelasan'])
       };
@@ -5686,6 +5833,7 @@
           QuestionType: typeMap[typeRaw] || typeRaw || 'PG',
           Topic: cell(row, cols.topic), CognitiveLevel: cell(row, cols.level).toUpperCase(),
           Difficulty: cell(row, cols.difficulty) || 'Sedang', Weight: parseFloat(cell(row, cols.weight)) || 1,
+          StimulusGroupID: cell(row, cols.stimulusGroup), StimulusText: cell(row, cols.stimulus),
           QuestionText: questionText, QuestionImageURL: cell(row, cols.questionImage),
           Options: [], AnswerKeyRaw: cell(row, cols.key), Discussion: cell(row, cols.discussion),
           ScoringMode: 'PARTIAL', isValid: true, errors: []
@@ -5711,6 +5859,7 @@
         validateImportedQuestion(item);
         questions.push(item);
       }
+      inheritStimulusGroupText(questions);
       return {
         success: true, totalRead: questions.length,
         validCount: questions.filter(q => q.isValid).length,
@@ -5744,10 +5893,12 @@
 
     function downloadExcelQuestionTemplate() {
       if (typeof XLSX === 'undefined') { showToast('Pustaka Excel belum termuat. Periksa koneksi lalu coba lagi.', 'error'); return; }
-      const headers = ['No','Jenis','Topik','Level','Kesulitan','Bobot','Soal','Gambar Soal URL','Opsi A','Gambar A URL','Opsi B','Gambar B URL','Opsi C','Gambar C URL','Opsi D','Gambar D URL','Opsi E','Gambar E URL','Pasangan A','Pasangan B','Pasangan C','Pasangan D','Pasangan E','Kunci','Pembahasan'];
+      const headers = ['No','Jenis','Topik','Level','Kesulitan','Bobot','Stimulus Grup','Stimulus','Soal','Gambar Soal URL','Opsi A','Gambar A URL','Opsi B','Gambar B URL','Opsi C','Gambar C URL','Opsi D','Gambar D URL','Opsi E','Gambar E URL','Pasangan A','Pasangan B','Pasangan C','Pasangan D','Pasangan E','Kunci','Pembahasan'];
       const examples = [
-        [1,'PG','Pecahan','C4','Sedang',2,'Hasil dari 3/4 + 1/2 adalah ...','','1 1/4','','1 1/2','','5/6','','2/3','','','','','','','A','3/4 + 2/4 = 5/4 = 1 1/4.'],
-        [2,'BENAR_SALAH','Bilangan','C4','Sedang',3,'Tentukan apakah pernyataan berikut BENAR atau SALAH!','','0,75 sama dengan 3/4.','','1/5 lebih besar daripada 1/4.','','50% sama dengan 1/2.','','','','BENAR','SALAH','BENAR','','','BENAR,SALAH,BENAR','Periksa nilai setiap pernyataan.']
+        [1,'PG','Pecahan','C4','Sedang',2,'','','Hasil dari 3/4 + 1/2 adalah ...','','1 1/4','','1 1/2','','5/6','','2/3','','','','','','','','','A','3/4 + 2/4 = 5/4 = 1 1/4.'],
+        [2,'BENAR_SALAH','Bilangan','C4','Sedang',3,'','','Tentukan apakah pernyataan berikut BENAR atau SALAH!','','0,75 sama dengan 3/4.','','1/5 lebih besar daripada 1/4.','','50% sama dengan 1/2.','','','','','','BENAR','SALAH','BENAR','','','BENAR,SALAH,BENAR','Periksa nilai setiap pernyataan.'],
+        [3,'PG','Penyajian Data','C4','Sedang',2,'TAMAN-KOTA','Taman kota berbentuk persegi panjang dengan panjang 40 m dan lebar 25 m. Di sekeliling taman akan dipasang lampu setiap 5 m.','Keliling taman kota tersebut adalah ...','','65 m','','100 m','','130 m','','1.000 m','','','','','','','','','C','Keliling = 2 x (40 + 25) = 130 m.'],
+        [4,'PG','Penyajian Data','C5','Sedang',2,'TAMAN-KOTA','','Banyak lampu yang dibutuhkan di sekeliling taman adalah ...','','13 lampu','','26 lampu','','52 lampu','','130 lampu','','','','','','','','','B','Keliling 130 m dibagi jarak 5 m = 26 lampu.']
       ];
       const petunjuk = XLSX.utils.aoa_to_sheet([
         ['PETUNJUK TEMPLATE SOAL EXCEL BERGAMBAR'],
@@ -5756,11 +5907,12 @@
         ['3. Gambar tertanam: tempel tepat pada sel Gambar Soal URL atau Gambar A URL-E URL di baris soal yang sama.'],
         ['4. URL gambar harus HTTPS. Gambar tertanam PNG/JPG/WebP akan dikompres otomatis.'],
         ['5. Menjodohkan: Opsi A-E = kolom kiri, Pasangan A-E = jawaban. Benar/Salah: Pasangan A-E = BENAR/SALAH.'],
-        ['6. Topik dan Level dibaca untuk preview; metadata paket Game TKA ditetapkan saat membuat paket.']
+        ['6. Topik dan Level dibaca untuk preview; metadata paket Game TKA ditetapkan saat membuat paket.'],
+        ['7. Stimulus berkelompok: isi Stimulus Grup dengan kode yang sama pada soal berurutan; Stimulus cukup ditulis pada baris pertama grup (contoh soal 3-4).']
       ]);
       petunjuk['!cols'] = [{ wch: 110 }];
       const soal = XLSX.utils.aoa_to_sheet([headers].concat(examples));
-      soal['!cols'] = headers.map(h => ({ wch: h === 'Soal' || h === 'Pembahasan' ? 42 : (h.startsWith('Opsi') || h.startsWith('Pasangan') ? 24 : 16) }));
+      soal['!cols'] = headers.map(h => ({ wch: h === 'Soal' || h === 'Pembahasan' || h === 'Stimulus' ? 42 : (h.startsWith('Opsi') || h.startsWith('Pasangan') ? 24 : 16) }));
       soal['!freeze'] = { xSplit: 0, ySplit: 1 };
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, petunjuk, 'Petunjuk');
@@ -5835,7 +5987,10 @@
           ? '<span class="badge badge-green"><i class="fa-solid fa-check"></i> Lengkap & valid</span>'
           : `<span class="badge badge-red"><i class="fa-solid fa-triangle-exclamation"></i> Perlu perbaikan</span>
              <ul style="color:var(--danger);font-size:13px;margin:8px 0 0 18px">${(q.errors || []).map(err => `<li>${escapeHtml(err)}</li>`).join('')}</ul>`;
-        const meta = [q.Topic, q.CognitiveLevel, q.Difficulty, 'Bobot ' + q.Weight].filter(Boolean).join(' • ');
+        const meta = [q.Topic, q.CognitiveLevel, q.Difficulty, 'Bobot ' + q.Weight,
+          q.StimulusGroupID ? 'Stimulus: ' + q.StimulusGroupID : ''].filter(Boolean).join(' • ');
+        const stimulusHtml = q.StimulusText
+          ? `<div class="gtka-stimulus">${q.StimulusGroupID ? `<strong>Stimulus: ${escapeHtml(q.StimulusGroupID)}</strong><br>` : ''}${formatRichText(q.StimulusText)}</div>` : '';
         return `
           <article class="import-preview-card ${q.isValid ? '' : 'invalid'}">
             <div class="import-preview-head">
@@ -5846,6 +6001,7 @@
                 <button class="btn btn-danger btn-sm" onclick="removeWordPreviewItem(${idx})"><i class="fa-solid fa-trash"></i> Hapus</button>
               </div>
             </div>
+            ${stimulusHtml}
             <div class="import-preview-question">${formatRichText(q.QuestionText || '')}</div>
             ${qImg}
             ${optsHtml}
@@ -5903,6 +6059,10 @@
           <div class="form-group"><label>Kesulitan</label><select id="fixWDifficulty" class="form-control">${['Mudah','Sedang','Sukar'].map(v => `<option value="${v}" ${q.Difficulty === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
           <div class="form-group"><label>Bobot</label><input id="fixWWeight" type="number" step="0.5" min="0.5" class="form-control" value="${q.Weight || 1}"></div>
         </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Kode Kelompok Stimulus</label><input id="fixWStimulusGroup" class="form-control" maxlength="80" value="${escapeHtml(q.StimulusGroupID || '')}" placeholder="Contoh: TAMAN-KOTA"></div>
+        </div>
+        <div class="form-group"><label>Teks Stimulus (opsional)</label><textarea id="fixWStimulus" class="form-control" rows="3" style="font-size:16px">${escapeHtml(q.StimulusText || '')}</textarea></div>
         <div class="form-group">
           <label>Teks Soal</label>
           <textarea id="fixWText" class="form-control" rows="4" style="font-size:16px">${escapeHtml(q.QuestionText || '')}</textarea>
@@ -5932,6 +6092,8 @@
       q.Difficulty = document.getElementById('fixWDifficulty').value;
       q.Weight = parseFloat(document.getElementById('fixWWeight').value) || 1;
       q.Discussion = document.getElementById('fixWDiscussion').value.trim();
+      q.StimulusGroupID = document.getElementById('fixWStimulusGroup').value.replace(/\s+/g, ' ').trim();
+      q.StimulusText = document.getElementById('fixWStimulus').value.trim();
 
       const rawLines = document.getElementById('fixWOpts').value.split('\n').map(s => s.trim()).filter(Boolean);
       const oldImgs = {};
@@ -6693,7 +6855,7 @@
           <tr>
             <td><strong>#${escapeHtml(d.DisplayNumber || d.Number || detailIndex + 1)}</strong></td>
             <td><span class="badge ${isEssay ? 'badge-yellow' : 'badge-blue'}">${escapeHtml(d.QuestionType)}</span></td>
-            <td>${formatRichText(d.QuestionText)}${qImg}${optionsHtml ? `<div class="gtka-review-options">${optionsHtml}</div>` : ''}</td>
+            <td>${d.StimulusText ? `<div class="gtka-stimulus">${d.StimulusGroupID ? `<strong>Stimulus: ${escapeHtml(d.StimulusGroupID)}</strong><br>` : ''}${formatRichText(d.StimulusText)}</div>` : ''}${formatRichText(d.QuestionText)}${qImg}${optionsHtml ? `<div class="gtka-review-options">${optionsHtml}</div>` : ''}</td>
             <td style="${isEssay ? 'white-space:pre-wrap; min-width:220px; background:#fefce8;' : ''}"><strong>${escapeHtml(stuAnsStr)}</strong></td>
             <td>${isEssay ? '<span class="badge badge-yellow">Koreksi Manual</span>' : `<span class="badge badge-green">${escapeHtml(keyStr)}</span>`}</td>
             <td>${isEssay ? '<span class="badge badge-gray">Manual</span>' : `<strong>${d.ScoreObtained} / ${d.MaxScore}</strong>`}</td>
@@ -7014,6 +7176,18 @@
       document.getElementById('runnerQTypeBadge').textContent = typeLabels[q.QuestionType] || q.QuestionType;
       document.getElementById('runnerDoubtCheckbox').checked = Boolean(saved.isDoubt);
 
+      const stimBox = document.getElementById('runnerStimulus');
+      if (stimBox) {
+        if (q.StimulusText) {
+          stimBox.innerHTML = (q.StimulusGroupID
+            ? '<strong>Stimulus: ' + escapeHtml(q.StimulusGroupID) + '</strong><br>' : '') +
+            formatRichText(q.StimulusText);
+          stimBox.classList.remove('hidden');
+        } else {
+          stimBox.innerHTML = '';
+          stimBox.classList.add('hidden');
+        }
+      }
       document.getElementById('runnerQuestionText').innerHTML = renderQuestionWithImagePosition(
         q.QuestionText,
         q.QuestionImageURL || '',
@@ -8199,6 +8373,10 @@
         body += mkP('JENIS: ' + (q.QuestionType || 'PG'), false);
         body += mkP('BOBOT: ' + (q.Weight || 1), false);
         body += mkP('KESULITAN: ' + (q.Difficulty || 'Sedang'), false);
+        if (q.TopicName || q.Topic) body += mkP('TOPIK: ' + (q.TopicName || q.Topic), false);
+        if (q.CognitiveLevel && q.CognitiveLevel !== 'UNSPECIFIED') body += mkP('LEVEL: ' + q.CognitiveLevel, false);
+        if (q.StimulusGroupID) body += mkP('STIMULUS_GRUP: ' + q.StimulusGroupID, false);
+        if (q.StimulusText) body += mkP('STIMULUS: ' + stripHtml(q.StimulusText), false);
         body += mkP('SOAL: ' + stripHtml(q.QuestionText), true);
         const opts = q.Options || [];
         if (q.QuestionType === 'MENJODOHKAN') {
@@ -8861,7 +9039,12 @@
         ? renderQuestionWithImagePosition(qText, qImg, qImgPos, 'max-height:180px;')
         : (qImg ? `<img src="${escapeHtml(qImg)}" style="max-height:180px; border-radius:6px; margin-bottom:10px; display:block; border:1px solid var(--border);">` : '<em style="color:var(--text-muted);">Ketik teks soal di atas untuk melihat tampilan realtime siswa...</em>');
 
+      const stimGroup = document.getElementById('mdlQStimulusGroup') ? document.getElementById('mdlQStimulusGroup').value.trim() : '';
+      const stimText = document.getElementById('mdlQStimulus') ? document.getElementById('mdlQStimulus').value.trim() : '';
+      const stimHtml = stimText
+        ? `<div class="gtka-stimulus">${stimGroup ? `<strong>Stimulus: ${escapeHtml(stimGroup)}</strong><br>` : ''}${formatRichText(stimText)}</div>` : '';
       previewBox.innerHTML = `
+        ${stimHtml}
         <div style="font-size:14.5px; line-height:1.6; margin-bottom:10px;">${qContentHtml}</div>
         <div>${optsHtml}</div>
       `;
@@ -9274,6 +9457,8 @@
     let gtkaLastWeakTopic = '';
     let gtkaRocketTimeout = null;
     let gtkaRocketGeneration = 0;
+    let gtkaPracticeTimer = null; // satu interval untuk Latihan/Misi/Kuis/lokal
+    let gtkaPracticeTimerGeneration = 0;
 
     function gtkaEl(tag, className, text) {
       const el = document.createElement(tag);
@@ -9287,7 +9472,177 @@
       btn.addEventListener('click', handler);
       return btn;
     }
+
+    function gtkaFormatCountdown(totalSeconds) {
+      const total = Math.max(0, Math.ceil(Number(totalSeconds) || 0));
+      const hours = Math.floor(total / 3600);
+      const minutes = Math.floor((total % 3600) / 60);
+      const seconds = total % 60;
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+      return hours > 0 ? hours + ':' + mm + ':' + ss : mm + ':' + ss;
+    }
+    function gtkaPracticeTimerRemainingSeconds(timer, nowMs) {
+      if (!timer) return 0;
+      const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+      if (timer.kind === 'local') return Math.max(0, (now - timer.startedAtMs) / 1000);
+      return Math.max(0, (timer.deadlineClientMs - now) / 1000);
+    }
+    function gtkaRemoteRemainingSeconds(session, nowMs) {
+      session = session || {};
+      const now = Number.isFinite(nowMs) ? nowMs : Date.now();
+      // RemainingSeconds relatif dari server adalah acuan utama: jam HP yang
+      // berbeda tidak menggeser countdown. DeadlineAt hanya fallback untuk
+      // backend lama yang belum mengirim RemainingSeconds.
+      if (session.RemainingSeconds !== null && session.RemainingSeconds !== undefined &&
+          Number.isFinite(Number(session.RemainingSeconds))) {
+        return Math.max(0, Number(session.RemainingSeconds));
+      }
+      const deadline = Date.parse(session.DeadlineAt || '');
+      if (Number.isFinite(deadline)) return Math.max(0, (deadline - now) / 1000);
+      const duration = Number(session.DurationMinutes);
+      return Number.isFinite(duration) && duration > 0 ? duration * 60 : null;
+    }
+    function gtkaHidePracticeTimerHeader() {
+      const header = document.getElementById('gtkaSessionHeader');
+      if (header) header.classList.add('hidden');
+    }
+    function gtkaStopPracticeTimer(hideHeader) {
+      gtkaPracticeTimerGeneration++;
+      if (gtkaPracticeTimer && gtkaPracticeTimer.interval) {
+        clearInterval(gtkaPracticeTimer.interval);
+      }
+      gtkaPracticeTimer = null;
+      if (hideHeader !== false) gtkaHidePracticeTimerHeader();
+    }
+    function gtkaUpdatePracticeTimerDisplay() {
+      const timer = gtkaPracticeTimer;
+      const header = document.getElementById('gtkaSessionHeader');
+      if (!timer || !header) return 0;
+      const remaining = gtkaPracticeTimerRemainingSeconds(timer);
+      header.classList.remove('hidden');
+      header.classList.toggle('local', timer.kind === 'local');
+      header.classList.toggle('warn', timer.kind !== 'local' && remaining <= 300 && remaining > 60);
+      header.classList.toggle('danger', timer.kind !== 'local' && remaining <= 60);
+      document.getElementById('gtkaSessionTitle').textContent = timer.title;
+      document.getElementById('gtkaSessionProgress').textContent = timer.progressText || '';
+      document.getElementById('gtkaSessionTimerLabel').textContent =
+        timer.kind === 'local' ? 'Waktu berjalan' :
+        (remaining <= 60 ? 'Segera selesai' : (remaining <= 300 ? 'Waktu hampir habis' : 'Sisa waktu'));
+      document.getElementById('gtkaSessionTimerText').textContent = gtkaFormatCountdown(remaining);
+      return remaining;
+    }
+    function gtkaStartPracticeTimerClock(timer) {
+      const generation = ++gtkaPracticeTimerGeneration;
+      timer.generation = generation;
+      gtkaPracticeTimer = timer;
+      const tick = function() {
+        if (!gtkaPracticeTimer || gtkaPracticeTimer.generation !== generation) return;
+        const remaining = gtkaUpdatePracticeTimerDisplay();
+        if (timer.kind === 'remote' && remaining <= 0 && !timer.timeoutHandled) {
+          timer.timeoutHandled = true;
+          clearInterval(timer.interval);
+          timer.interval = null;
+          gtkaHandleRemotePracticeTimeout(timer.sessionId, generation);
+        }
+      };
+      tick();
+      // Tick awal bisa langsung timeout dan membersihkan timer; jangan
+      // memasang interval baru untuk generasi yang sudah selesai.
+      if (gtkaPracticeTimer && gtkaPracticeTimer.generation === generation && !timer.timeoutHandled) {
+        timer.interval = setInterval(tick, 250);
+      }
+    }
+    function gtkaRemoteSessionTitle(session) {
+      session = session || {};
+      if (session.Mode === 'KUIS_HARIAN') {
+        return 'Kuis Harian' + (session.DailyTitle ? ' • ' + session.DailyTitle : '');
+      }
+      if (session.Mode === 'REMEDIAL') {
+        return 'Misi Perbaikan' + (session.PackageTitle ? ' • ' + session.PackageTitle : '');
+      }
+      if (session.Mode === 'SIMULASI_TKA') {
+        return 'Simulasi TKA' + (session.PackageTitle ? ' • ' + session.PackageTitle : '');
+      }
+      return 'Latihan TKA' + (session.PackageTitle ? ' • ' + session.PackageTitle : '');
+    }
+    function gtkaSyncRemotePracticeTimer(progressText) {
+      const state = gtkaRemotePractice;
+      if (!state || !state.session || state.session.Status === 'SUBMITTED') {
+        gtkaStopPracticeTimer();
+        return;
+      }
+      const sessionId = String(state.session.SessionID || '');
+      const existing = gtkaPracticeTimer;
+      if (existing && existing.kind === 'remote' && existing.sessionId === sessionId) {
+        existing.title = gtkaRemoteSessionTitle(state.session);
+        if (progressText) existing.progressText = progressText;
+        gtkaUpdatePracticeTimerDisplay();
+        return;
+      }
+      const remaining = gtkaRemoteRemainingSeconds(state.session);
+      if (remaining === null) {
+        // Backend lama tanpa deadline: tampilkan jujur, jangan mengarang waktu.
+        gtkaStopPracticeTimer(false);
+        const header = document.getElementById('gtkaSessionHeader');
+        if (header) {
+          header.classList.remove('hidden', 'warn', 'danger', 'local');
+          document.getElementById('gtkaSessionTitle').textContent = gtkaRemoteSessionTitle(state.session);
+          document.getElementById('gtkaSessionProgress').textContent = progressText || '';
+          document.getElementById('gtkaSessionTimerLabel').textContent = 'Sisa waktu';
+          document.getElementById('gtkaSessionTimerText').textContent = '--:--';
+        }
+        return;
+      }
+      if (existing && existing.interval) clearInterval(existing.interval);
+      gtkaStartPracticeTimerClock({
+        kind:'remote', sessionId:sessionId, interval:null, timeoutHandled:false,
+        deadlineClientMs:Date.now() + remaining * 1000,
+        title:gtkaRemoteSessionTitle(state.session),
+        progressText:progressText || ''
+      });
+    }
+    function gtkaSyncLocalPracticeTimer(progressText) {
+      const existing = gtkaPracticeTimer;
+      if (existing && existing.kind === 'local') {
+        if (progressText) existing.progressText = progressText;
+        gtkaUpdatePracticeTimerDisplay();
+        return;
+      }
+      if (existing && existing.interval) clearInterval(existing.interval);
+      gtkaStartPracticeTimerClock({
+        kind:'local', sessionId:'local', interval:null, timeoutHandled:false,
+        startedAtMs:Date.now(),
+        title:'Latihan Contoh Lokal • tanpa batas resmi',
+        progressText:progressText || ''
+      });
+    }
+    function gtkaShowTimeoutModal(statusText, canRetry) {
+      const modal = document.getElementById('gtkaTimeoutModal');
+      if (!modal) return;
+      document.getElementById('gtkaTimeoutStatus').textContent = statusText;
+      document.getElementById('gtkaTimeoutRetry').classList.toggle('hidden', !canRetry);
+      document.getElementById('gtkaTimeoutBack').classList.toggle('hidden', !canRetry);
+      modal.classList.remove('hidden');
+      if (canRetry) {
+        setTimeout(function(){
+          const btn = document.getElementById('gtkaTimeoutRetry');
+          if (btn) btn.focus({preventScroll:true});
+        }, 30);
+      }
+    }
+    function gtkaHideTimeoutModal() {
+      const modal = document.getElementById('gtkaTimeoutModal');
+      if (modal) modal.classList.add('hidden');
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      const retry = document.getElementById('gtkaTimeoutRetry');
+      if (retry) retry.addEventListener('click', function(){ gtkaRetryTimeoutFinish(); });
+      const back = document.getElementById('gtkaTimeoutBack');
+      if (back) back.addEventListener('click', function(){ gtkaHideTimeoutModal(); gtkaClose(); });
+    });
     function gtkaShowPanel(name) {
+      if (name !== 'Latihan') gtkaStopPracticeTimer();
       ['Latihan','Rocket','Info'].forEach(function(n) {
         document.getElementById('gtkaPanel' + n).classList.toggle('hidden', n !== name);
       });
@@ -9303,6 +9658,8 @@
     }
     function gtkaResetState() {
       gtkaStopRocketTimer();
+      gtkaStopPracticeTimer();
+      gtkaHideTimeoutModal();
       gtkaPractice = null;
       gtkaRocket = null;
       gtkaLastWeakTopic = '';
@@ -9316,7 +9673,7 @@
       gtkaDailyCreateRequestId = '';
       if (typeof gtkaFreshBackendState === 'function') gtkaBackendState = gtkaFreshBackendState();
       gtkaReturnTarget = 'student';
-      ['gtkaStudentProfile','gtkaStudentBadges','gtkaStudentPackages','gtkaStudentDaily','gtkaStudentMissions',
+      ['gtkaStudentProfile','gtkaStudentBadges','gtkaStudentPackages','gtkaStudentSimulasi','gtkaStudentDaily','gtkaStudentMissions',
        'gtkaTeacherStats','gtkaTeacherPackages','gtkaTeacherProposals','gtkaTeacherRemedials',
        'gtkaTeacherMasteryStats','gtkaTeacherMastery','gtkaTeacherDailyList','gtkaTeacherDailyRanking','gtkaCreateQuestions','gtkaAnalysisStats','gtkaAnalysisGroups','gtkaAnalysisWeakTopics','gtkaAnalysisWeakLevels','gtkaAnalysisAttention'].forEach(function(id){
         const el = document.getElementById(id);
@@ -9364,6 +9721,7 @@
         return false;
       }
       gtkaStopRocketTimer();
+      gtkaStopPracticeTimer();
       gtkaReturnTarget = returnTarget;
       gtkaDemoMode = returnTarget === 'login';
       const useLocal = gtkaDemoMode || returnTarget === 'teacher' || gtkaForceLocal;
@@ -9384,6 +9742,18 @@
         gtkaShowPanel('Latihan');
         if (useLocal) gtkaStartLocalPractice();
         else if (!gtkaOptions.skipChooser) gtkaOpenRemotePracticeChooser();
+      } else if (mode === 'simulasi') {
+        document.getElementById('gtkaTitle').textContent = 'Simulasi TKA';
+        gtkaShowPanel('Latihan');
+        if (useLocal) {
+          gtkaSetModeBadge(gtkaDemoMode
+            ? 'DEMO LOKAL TANPA LOGIN — Simulasi TKA tersinkron tidak tersedia'
+            : 'CONTOH LOKAL — Simulasi TKA dikelola dari tab guru', 'local');
+          document.getElementById('gtkaLatihanHeading').textContent = 'Simulasi TKA';
+          document.getElementById('gtkaPracticeMeta').textContent = '';
+          document.getElementById('gtkaPracticeBody').replaceChildren(gtkaEl('div', 'gtka-note',
+            'Simulasi TKA memerlukan login siswa dan paket simulasi terbit dari guru (30 soal, 75 menit, kunci dan pembahasan setelah selesai). Contoh Latihan lokal tetap terpisah dan tidak memberi poin.'));
+        } else if (!gtkaOptions.skipChooser) gtkaOpenRemoteSimulationChooser();
       } else if (mode === 'rocket') {
         document.getElementById('gtkaTitle').textContent = 'Rocket Rush';
         gtkaShowPanel('Rocket');
@@ -9428,6 +9798,8 @@
       const returnTarget = gtkaReturnTarget;
       const wasDemo = gtkaDemoMode || returnTarget === 'login';
       gtkaStopRocketTimer();
+      gtkaStopPracticeTimer();
+      gtkaHideTimeoutModal();
       document.getElementById('gtkaView').classList.add('hidden');
       if (wasDemo) {
         // Demo ditutup: bersihkan seluruh state contoh dan kembali ke login saja.
@@ -9473,7 +9845,7 @@
     function gtkaFreshBackendState() {
       return {
         studentLoaded:false, studentLoading:false, studentError:'',
-        profile:null, packages:[], missions:[], dailyQuizzes:[], dailyError:'', availablePackageCount:0,
+        profile:null, packages:[], simulationPackages:[], missions:[], dailyQuizzes:[], dailyError:'', availablePackageCount:0, availableSimulationPackageCount:0,
         teacherLoaded:false, teacherLoading:false, teacherError:'',
         teacherDashboard:null, teacherPackages:[], teacherDailyQuizzes:[], proposals:[], remedials:[], mastery:[], rocketRanking:[], analysis:null, analysisError:'',
         createQuestions:[], createBankId:''
@@ -9628,13 +10000,15 @@
         callGameBackend('getStudentGameDashboard', {}),
         callGameBackend('listPublishedTkaPackages', {}),
         callGameBackend('getStudentMissions', {}),
-        callGameBackend('listStudentDailyQuizzes', {})
+        callGameBackend('listStudentDailyQuizzes', {}),
+        callGameBackend('listPublishedTkaPackages', {Mode:'SIMULASI'})
       ]);
       gtkaBackendState.studentLoading = false;
       const errors = [];
       if (results[0].status === 'fulfilled') {
         gtkaBackendState.profile = results[0].value.profile || null;
         gtkaBackendState.availablePackageCount = gtkaNum(results[0].value.availablePackageCount, 0);
+        gtkaBackendState.availableSimulationPackageCount = gtkaNum(results[0].value.availableSimulationPackageCount, 0);
         if (!gtkaBackendState.missions.length) gtkaBackendState.missions = gtkaArray(results[0].value.activeRemedials);
       } else errors.push(results[0].reason.message);
       if (results[1].status === 'fulfilled') gtkaBackendState.packages = gtkaArray(results[1].value.packages);
@@ -9649,6 +10023,8 @@
         gtkaBackendState.dailyError = results[3].reason.message;
         errors.push(results[3].reason.message);
       }
+      if (results[4].status === 'fulfilled') gtkaBackendState.simulationPackages = gtkaArray(results[4].value.packages);
+      else { gtkaBackendState.simulationPackages = []; errors.push(results[4].reason.message); }
       gtkaBackendState.studentLoaded = errors.length < results.length;
       gtkaBackendState.studentError = errors.length ? errors[0] : '';
       gtkaRenderStudentGame();
@@ -9662,7 +10038,8 @@
         ['Level', gtkaFmt(profile.CurrentLevel || 1)],
         ['Streak hari', gtkaFmt(profile.CurrentStreakDays)],
         ['Skor Rocket terbaik', gtkaFmt(profile.BestRocketScore)],
-        ['Paket tersedia', gtkaBackendState.packages.length || gtkaBackendState.availablePackageCount || 0],
+        ['Paket latihan', gtkaBackendState.packages.length || gtkaBackendState.availablePackageCount || 0],
+        ['Paket simulasi', gtkaBackendState.simulationPackages.length || gtkaBackendState.availableSimulationPackageCount || 0],
         ['Misi aktif', gtkaBackendState.missions.filter(function(m){ return ['ASSIGNED','IN_PROGRESS'].includes(m.Status); }).length],
         ['Kuis Harian terbuka', (gtkaBackendState.dailyQuizzes || []).filter(function(d){ return d.Status === 'PUBLISHED'; }).length]
       ]);
@@ -9683,7 +10060,13 @@
       } else if (gtkaBackendState.studentLoaded) {
         gtkaSetStatus('gtkaStudentStatus', 'Backend Game TKA tersinkron. Paket, misi, poin, level, streak, dan badge di bawah berasal dari server.', 'ok');
       }
-      gtkaRenderStudentPackages(document.getElementById('gtkaStudentPackages'), false);
+      gtkaRenderStudentPackages(document.getElementById('gtkaStudentPackages'), false, 'LATIHAN');
+      gtkaRenderStudentPackages(document.getElementById('gtkaStudentSimulasi'), false, 'SIMULASI');
+      const simulasiBadge = document.getElementById('gtkaSimulasiCardBadge');
+      if (simulasiBadge) {
+        const simCount = gtkaBackendState.simulationPackages.length;
+        simulasiBadge.textContent = simCount ? simCount + ' paket simulasi tersedia' : '30 soal • 75 menit';
+      }
       gtkaRenderStudentDaily(document.getElementById('gtkaStudentDaily'), false);
       gtkaRenderStudentMissions(document.getElementById('gtkaStudentMissions'), false);
       const dailyBadge = document.getElementById('gtkaDailyCardBadge');
@@ -9711,26 +10094,44 @@
         'Target ' + gtkaFmt(pkg.KKM)
       ].join(' • ');
     }
-    function gtkaRenderStudentPackages(container, inGameView) {
+    function gtkaPackageModeLabel(mode) {
+      if (mode === 'SIMULASI') return 'SIMULASI TKA';
+      if (mode === 'CAMPURAN') return 'CAMPURAN (Latihan + Simulasi)';
+      return 'LATIHAN';
+    }
+    function gtkaRenderStudentPackages(container, inGameView, listMode) {
       if (!container) return;
+      const isSimulasi = listMode === 'SIMULASI';
+      const packages = isSimulasi ? gtkaBackendState.simulationPackages : gtkaBackendState.packages;
       container.replaceChildren();
-      if (!gtkaBackendState.packages.length) {
+      if (!packages.length) {
         container.appendChild(gtkaEmptyRow(gtkaBackendState.studentLoaded
-          ? 'Belum ada paket latihan terbit untuk kelas Anda. Minta guru menerbitkan paket dari tab Game TKA.'
+          ? (isSimulasi
+            ? 'Belum ada paket Simulasi TKA terbit untuk kelas Anda. Minta guru menerbitkan paket mode Simulasi dari tab Game TKA.'
+            : 'Belum ada paket latihan terbit untuk kelas Anda. Minta guru menerbitkan paket dari tab Game TKA.')
           : 'Paket tersinkron belum dapat dimuat. Gunakan contoh lokal terpisah bila ingin berlatih sekarang.'));
         return;
       }
-      gtkaBackendState.packages.forEach(function(pkg) {
+      packages.forEach(function(pkg) {
         const row = gtkaEl('article', 'gtka-row');
-        row.appendChild(gtkaEl('h3', '', gtkaText(pkg.Title, 'Paket Latihan TKA')));
+        row.appendChild(gtkaEl('h3', '', gtkaText(pkg.Title, isSimulasi ? 'Paket Simulasi TKA' : 'Paket Latihan TKA')));
+        row.appendChild(gtkaEl('span', 'gtka-badge ' + (isSimulasi ? 'simulasi' : 'sync'),
+          gtkaPackageModeLabel(pkg.Mode)));
         row.appendChild(gtkaEl('div', 'gtka-muted', gtkaPackageMeta(pkg)));
         const attempts = gtkaNum(pkg.AttemptCount, 0);
         const best = pkg.BestPercent === null || pkg.BestPercent === undefined ? 'belum ada' : gtkaFmt(pkg.BestPercent) + '%';
-        row.appendChild(gtkaEl('div', 'gtka-muted', 'Percobaan: ' + attempts + ' • Nilai latihan terbaik: ' + best));
+        row.appendChild(gtkaEl('div', 'gtka-muted', 'Percobaan: ' + attempts +
+          (isSimulasi ? ' • Nilai simulasi terbaik: ' : ' • Nilai latihan terbaik: ') + best +
+          (pkg.ActiveSessionID ? ' • Sesi sedang berjalan, dapat dilanjutkan.' : '')));
         const actions = gtkaEl('div', 'gtka-inline-actions');
-        actions.appendChild(gtkaButton(attempts ? 'Latihan Lagi / Lanjutkan' : 'Mulai Latihan Tersinkron', 'btn btn-primary', function(){
-          gtkaStartRemotePractice(pkg.PackageID, inGameView);
-        }));
+        actions.appendChild(gtkaButton(
+          pkg.ActiveSessionID ? (isSimulasi ? 'Lanjutkan Simulasi' : 'Lanjutkan Latihan')
+            : attempts ? (isSimulasi ? 'Simulasi Lagi' : 'Latihan Lagi')
+            : (isSimulasi ? 'Mulai Simulasi TKA' : 'Mulai Latihan Tersinkron'),
+          'btn btn-primary', function(){
+            if (isSimulasi) gtkaStartRemoteSimulation(pkg.PackageID, inGameView);
+            else gtkaStartRemotePractice(pkg.PackageID, inGameView);
+          }));
         row.appendChild(actions);
         container.appendChild(row);
       });
@@ -9774,6 +10175,7 @@
 
     /* ---------- Latihan tersinkron ---------- */
     async function gtkaOpenRemotePracticeChooser() {
+      gtkaStopPracticeTimer();
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('LATIHAN TERSINKRON — skor dari server, bukan nilai resmi', 'sync');
       document.getElementById('gtkaLatihanHeading').textContent = 'Pilih Paket Latihan TKA';
@@ -9791,7 +10193,7 @@
           ' Contoh lokal berikut terpisah, tidak tersinkron, dan tidak memberi poin.'));
       }
       const list = gtkaEl('div', 'gtka-list');
-      gtkaRenderStudentPackages(list, true);
+      gtkaRenderStudentPackages(list, true, 'LATIHAN');
       body.appendChild(list);
       const actions = gtkaEl('div', 'gtka-actions');
       actions.appendChild(gtkaButton('Muat Ulang Paket', 'btn btn-outline', function(){ gtkaBackendState.studentLoaded = false; gtkaOpenRemotePracticeChooser(); }));
@@ -9800,6 +10202,62 @@
       document.getElementById('gtkaPracticeMeta').textContent = gtkaBackendState.packages.length
         ? gtkaBackendState.packages.length + ' paket terbit tersedia.'
         : 'Belum ada paket tersinkron yang dapat dimulai.';
+    }
+    async function gtkaOpenRemoteSimulationChooser() {
+      gtkaStopPracticeTimer();
+      gtkaPracticeSource = 'remote';
+      gtkaSetModeBadge('SIMULASI TKA TERSINKRON — kunci setelah selesai, bukan nilai resmi', 'sync');
+      document.getElementById('gtkaLatihanHeading').textContent = 'Pilih Paket Simulasi TKA';
+      document.getElementById('gtkaPracticeMeta').textContent = 'Memuat paket simulasi terbit untuk kelas Anda…';
+      document.getElementById('gtkaProgressBar').style.width = '0%';
+      document.getElementById('gtkaProgressWrap').setAttribute('aria-valuenow', '0');
+      const body = document.getElementById('gtkaPracticeBody');
+      body.replaceChildren(gtkaEl('div', 'gtka-status info', 'Menghubungi backend Game TKA…'));
+      gtkaBackendState.studentLoaded = false;
+      await gtkaLoadStudentGame(true);
+      if (document.getElementById('gtkaView').classList.contains('hidden')) return;
+      body.replaceChildren();
+      body.appendChild(gtkaEl('div', 'gtka-note',
+        'Seperti TKA asli: kerjakan dengan timer, tandai ragu-ragu, lompat lewat Daftar Soal. Jawaban tersimpan otomatis di server dan masih bisa diubah sampai Anda menyelesaikan simulasi. Kunci, pembahasan, dan skor baru tampil setelah selesai.'));
+      if (!gtkaBackendState.studentLoaded) {
+        body.appendChild(gtkaEl('div', 'gtka-status warn',
+          'Simulasi tersinkron belum tersedia: ' + (gtkaBackendState.studentError || 'backend belum siap.')));
+      }
+      const list = gtkaEl('div', 'gtka-list');
+      gtkaRenderStudentPackages(list, true, 'SIMULASI');
+      body.appendChild(list);
+      const actions = gtkaEl('div', 'gtka-actions');
+      actions.appendChild(gtkaButton('Muat Ulang Paket Simulasi', 'btn btn-outline', gtkaOpenRemoteSimulationChooser));
+      actions.appendChild(gtkaButton('Kembali ke Dashboard', 'btn btn-outline', gtkaClose));
+      body.appendChild(actions);
+      document.getElementById('gtkaPracticeMeta').textContent = gtkaBackendState.simulationPackages.length
+        ? gtkaBackendState.simulationPackages.length + ' paket simulasi terbit tersedia.'
+        : 'Belum ada paket simulasi tersinkron yang dapat dimulai.';
+    }
+    async function gtkaStartRemoteSimulation(packageId, alreadyInGameView) {
+      if (!alreadyInGameView && !gtkaOpen('simulasi', 'student', {skipChooser:true})) return;
+      gtkaShowPanel('Latihan');
+      gtkaPracticeSource = 'remote';
+      gtkaSetModeBadge('SIMULASI TKA TERSINKRON — kunci setelah selesai, bukan nilai resmi', 'sync');
+      document.getElementById('gtkaTitle').textContent = 'Simulasi TKA';
+      document.getElementById('gtkaLatihanHeading').textContent = 'Simulasi TKA Tersinkron';
+      gtkaStopPracticeTimer();
+      const body = document.getElementById('gtkaPracticeBody');
+      body.replaceChildren(gtkaEl('div', 'gtka-status info', 'Memulai atau melanjutkan sesi simulasi di server…'));
+      try {
+        const state = await callGameBackend('startSimulationSession', {
+          PackageID:packageId,
+          clientRequestId:gtkaRequestId('simulasi-start')
+        });
+        gtkaAdoptRemotePracticeState(state);
+      } catch (err) {
+        gtkaStopPracticeTimer();
+        body.replaceChildren(gtkaEl('div', 'gtka-status error', 'Simulasi gagal dimulai: ' + err.message));
+        const actions = gtkaEl('div', 'gtka-actions');
+        actions.appendChild(gtkaButton('Coba Lagi', 'btn btn-primary', function(){ gtkaStartRemoteSimulation(packageId, true); }));
+        actions.appendChild(gtkaButton('Kembali ke Daftar Simulasi', 'btn btn-outline', gtkaOpenRemoteSimulationChooser));
+        body.appendChild(actions);
+      }
     }
     function gtkaStartLocalPractice() {
       gtkaPracticeSource = 'local';
@@ -9820,6 +10278,7 @@
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('LATIHAN TERSINKRON — skor dari server, bukan nilai resmi', 'sync');
       document.getElementById('gtkaLatihanHeading').textContent = 'Latihan TKA Tersinkron';
+      gtkaStopPracticeTimer();
       const body = document.getElementById('gtkaPracticeBody');
       body.replaceChildren(gtkaEl('div', 'gtka-status info', 'Memulai atau melanjutkan sesi latihan di server…'));
       try {
@@ -9837,6 +10296,7 @@
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('MISI REMEDIAL TERSINKRON — bukan nilai resmi', 'sync');
       document.getElementById('gtkaLatihanHeading').textContent = 'Misi Perbaikan Tersinkron';
+      gtkaStopPracticeTimer();
       const body = document.getElementById('gtkaPracticeBody');
       body.replaceChildren(gtkaEl('div', 'gtka-status info', 'Memulai atau melanjutkan misi remedial di server…'));
       try {
@@ -9850,6 +10310,7 @@
       }
     }
     function gtkaRenderRemotePracticeError(message, packageId) {
+      gtkaStopPracticeTimer();
       const body = document.getElementById('gtkaPracticeBody');
       body.replaceChildren(gtkaEl('div', 'gtka-status error', 'Sesi tersinkron gagal dimulai: ' + message));
       const actions = gtkaEl('div', 'gtka-actions');
@@ -9870,9 +10331,16 @@
         selectedMap:{},
         feedback:null,
         busy:false,
+        locked:false,
+        saving:false,
+        saveChain:null,
+        saveState:'',
+        finishing:false,
+        timeoutFinishFailed:false,
         initializedFor:'',
         questionStartedAt:Date.now()
       };
+      if (gtkaRemotePractice.session.Status === 'SUBMITTED') gtkaStopPracticeTimer();
       if (gtkaRemotePractice.session.Status === 'SUBMITTED' && state.summary) {
         if (state.ranking) state.summary.ranking = state.ranking;
         gtkaRenderRemotePracticeSummary(state.summary, state.profile);
@@ -9891,7 +10359,7 @@
         // pilihan yang sedang dibuat siswa. Selama Kuis Harian berjalan,
         // feedback server memang disembunyikan (null) dan tidak boleh
         // ditafsirkan sebagai jawaban salah.
-        state.feedback = state.session.Mode === 'KUIS_HARIAN' &&
+        state.feedback = ['KUIS_HARIAN','SIMULASI_TKA'].includes(state.session.Mode) &&
           state.session.Status !== 'SUBMITTED' ? null :
           (q && q.Feedback ? q.Feedback : null);
         return;
@@ -9899,7 +10367,7 @@
       state.initializedFor = questionId;
       state.selectedSet = new Set();
       state.selectedMap = {};
-      state.feedback = state.session.Mode === 'KUIS_HARIAN' &&
+      state.feedback = ['KUIS_HARIAN','SIMULASI_TKA'].includes(state.session.Mode) &&
         state.session.Status !== 'SUBMITTED' ? null :
         (q && q.Feedback ? q.Feedback : null);
       const answer = q && q.StudentAnswer;
@@ -9910,30 +10378,215 @@
       }
       state.questionStartedAt = Date.now();
     }
+    function gtkaIsSimulation(state) {
+      return Boolean(state && state.session && state.session.Mode === 'SIMULASI_TKA');
+    }
+    function gtkaRemoteInputLocked(state, q) {
+      if (!state || state.locked || state.session.Status === 'SUBMITTED') return true;
+      if (gtkaIsSimulation(state)) return false; // jawaban boleh diubah sampai selesai
+      return Boolean((q && q.Answered) || state.busy);
+    }
+    function gtkaSimFontSize() {
+      try {
+        const v = localStorage.getItem('gtkaSimFontSize');
+        return ['small','normal','large'].includes(v) ? v : 'normal';
+      } catch (e) { return 'normal'; }
+    }
+    function gtkaSetSimFontSize(size) {
+      try { localStorage.setItem('gtkaSimFontSize', size); } catch (e) {}
+      gtkaRenderRemotePractice();
+    }
+    function gtkaInstructionFor(q) {
+      if (q.QuestionType === 'PG') return ['pg', 'Pilih satu jawaban yang paling tepat.'];
+      if (q.QuestionType === 'PGK') return ['pgk', 'Pilih semua jawaban yang benar. Boleh lebih dari satu.'];
+      if (q.QuestionType === 'BENAR_SALAH') return ['bs', 'Tentukan setiap pernyataan: Benar atau Salah.'];
+      if (q.QuestionType === 'MENJODOHKAN') return ['match', 'Pasangkan setiap pernyataan dengan pilihan yang tepat.'];
+      return ['pg', 'Jawablah soal berikut.'];
+    }
+    function gtkaQuestionCounts(state) {
+      const questions = state ? state.questions : [];
+      const answered = questions.filter(function(q){ return q.Answered; }).length;
+      const doubt = questions.filter(function(q){ return q.IsDoubt; }).length;
+      const incomplete = questions.filter(function(q){
+        if (!q.Answered || !['BENAR_SALAH','MENJODOHKAN'].includes(q.QuestionType)) return false;
+        const answer = q.StudentAnswer && typeof q.StudentAnswer === 'object' ? q.StudentAnswer : {};
+        return gtkaArray(q.Options).some(function(o){ return !answer[String(o.OptionLabel || '')]; });
+      }).length;
+      return { total:questions.length, answered:answered,
+               unanswered:questions.length - answered, doubt:doubt, incomplete:incomplete };
+    }
+    function gtkaSimCurrentAnswer(q) {
+      const state = gtkaRemotePractice;
+      if (q.QuestionType === 'PG') {
+        const values = Array.from(state.selectedSet);
+        return values.length ? values[0] : null;
+      }
+      if (q.QuestionType === 'PGK') {
+        const values = Array.from(state.selectedSet);
+        return values.length ? values : null;
+      }
+      if (['BENAR_SALAH','MENJODOHKAN'].includes(q.QuestionType)) {
+        const answer = {};
+        gtkaArray(q.Options).forEach(function(o){
+          const label = String(o.OptionLabel || '');
+          if (state.selectedMap[label]) answer[label] = state.selectedMap[label];
+        });
+        return Object.keys(answer).length ? answer : null;
+      }
+      return null;
+    }
+    function gtkaSimQueueSave(q) {
+      const state = gtkaRemotePractice;
+      if (!gtkaIsSimulation(state) || state.locked || state.session.Status === 'SUBMITTED') return;
+      const answer = gtkaSimCurrentAnswer(q);
+      const isDoubt = Boolean(q.IsDoubt);
+      // Optimistis lokal; server tetap sumber kebenaran saat resume/finish.
+      q.StudentAnswer = answer;
+      q.Answered = answer !== null;
+      state.saveState = 'saving';
+      gtkaUpdateSimSaveIndicator();
+      const run = function() {
+        state.saving = true;
+        return callGameBackend('saveGameAnswer', {
+          SessionID:state.session.SessionID,
+          SessionQuestionID:q.SessionQuestionID,
+          answer:answer,
+          isDoubt:isDoubt,
+          responseMs:Math.max(0, Date.now() - state.questionStartedAt),
+          clientRequestId:gtkaRequestId('sim-answer')
+        }).then(function(res) {
+          q.Answered = Boolean(res.answered);
+          q.IsDoubt = Boolean(res.isDoubt);
+          if (state.saveState === 'saving') state.saveState = 'saved';
+        }).catch(function(err) {
+          state.saveState = 'error';
+          state.saveError = err.message;
+          showToast('Jawaban belum tersimpan di server: ' + err.message, 'error');
+        }).finally(function() {
+          state.saving = false;
+          gtkaUpdateSimSaveIndicator();
+          gtkaUpdateSimProgressText();
+        });
+      };
+      state.saveChain = (state.saveChain || Promise.resolve()).then(run, run);
+    }
+    function gtkaUpdateSimSaveIndicator() {
+      const state = gtkaRemotePractice;
+      const el = document.getElementById('gtkaSimSaveState');
+      if (!el || !state) return;
+      el.className = 'gtka-save-state' + (state.saveState === 'saving' ? ' saving'
+        : state.saveState === 'error' ? ' error' : '');
+      el.textContent = state.saveState === 'saving' ? 'Menyimpan…'
+        : state.saveState === 'error' ? 'Belum tersimpan — periksa jaringan, lalu ubah jawaban/tanda ragu untuk mencoba lagi.'
+        : state.saveState === 'saved' ? 'Tersimpan di server ✓' : '';
+    }
+    function gtkaUpdateSimProgressText() {
+      const state = gtkaRemotePractice;
+      if (!state || !gtkaIsSimulation(state)) return;
+      const counts = gtkaQuestionCounts(state);
+      const pct = counts.total ? Math.round(counts.answered / counts.total * 100) : 0;
+      document.getElementById('gtkaProgressBar').style.width = pct + '%';
+      document.getElementById('gtkaProgressWrap').setAttribute('aria-valuenow', String(pct));
+      gtkaSyncRemotePracticeTimer('Soal ' + (state.index + 1) + ' dari ' + counts.total +
+        ' • Terjawab ' + counts.answered + ' • Ragu ' + counts.doubt);
+    }
+    function gtkaOpenQuestionGrid() {
+      const state = gtkaRemotePractice;
+      const modal = document.getElementById('gtkaQuestionGridModal');
+      const grid = document.getElementById('gtkaQuestionGrid');
+      if (!state || !modal || !grid) return;
+      grid.replaceChildren();
+      state.questions.forEach(function(q, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = String(idx + 1);
+        btn.className = idx === state.index ? 'active' : (q.IsDoubt ? 'doubt' : (q.Answered ? 'answered' : ''));
+        btn.setAttribute('aria-label', 'Soal ' + (idx + 1) + ': ' +
+          (idx === state.index ? 'sedang dibuka' : q.IsDoubt ? 'ragu-ragu' : q.Answered ? 'terjawab' : 'belum dijawab'));
+        btn.addEventListener('click', function() {
+          gtkaCloseQuestionGrid();
+          if (!state.locked) { state.index = idx; gtkaRenderRemotePractice(); window.scrollTo(0, 0); }
+        });
+        grid.appendChild(btn);
+      });
+      modal.classList.remove('hidden');
+      const active = grid.querySelector('button.active');
+      if (active) setTimeout(function(){ active.focus({preventScroll:true}); }, 30);
+    }
+    function gtkaCloseQuestionGrid() {
+      const modal = document.getElementById('gtkaQuestionGridModal');
+      if (modal) modal.classList.add('hidden');
+    }
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') gtkaCloseQuestionGrid();
+    });
     function gtkaRenderRemotePractice() {
       const state = gtkaRemotePractice;
       const q = gtkaRemoteCurrentQuestion();
       const body = document.getElementById('gtkaPracticeBody');
       if (!state || !q) {
+        gtkaStopPracticeTimer();
         body.replaceChildren(gtkaEl('div', 'gtka-status warn', 'Sesi tersinkron tidak mempunyai soal yang dapat ditampilkan.'));
         return;
       }
+      const isSim = gtkaIsSimulation(state);
+      const inputLocked = gtkaRemoteInputLocked(state, q);
       gtkaInitRemoteSelection(q);
-      const answeredCount = state.questions.filter(function(item){ return item.Answered; }).length;
+      const counts = gtkaQuestionCounts(state);
+      const answeredCount = counts.answered;
       const pct = state.questions.length ? Math.round(answeredCount / state.questions.length * 100) : 0;
-      document.getElementById('gtkaPracticeMeta').textContent =
-        'Soal ' + (state.index + 1) + ' dari ' + state.questions.length +
-        ' • Terjawab ' + answeredCount +
-        ' • ' + gtkaText(q.TopicName || q.TopicID, 'Tanpa topik') +
-        ' • Level ' + gtkaText(q.CognitiveLevel, 'UNSPECIFIED') +
-        ' • ' + gtkaText(q.QuestionType).replace('_', '/');
+      document.getElementById('gtkaPracticeMeta').textContent = isSim
+        ? 'Soal nomor ' + (state.index + 1) + ' dari ' + state.questions.length +
+          ' • Terjawab ' + answeredCount + ' • Ragu-ragu ' + counts.doubt +
+          ' • Belum ' + counts.unanswered
+        : 'Soal ' + (state.index + 1) + ' dari ' + state.questions.length +
+          ' • Terjawab ' + answeredCount +
+          ' • ' + gtkaText(q.TopicName || q.TopicID, 'Tanpa topik') +
+          ' • Level ' + gtkaText(q.CognitiveLevel, 'UNSPECIFIED') +
+          ' • ' + gtkaText(q.QuestionType).replace('_', '/');
       document.getElementById('gtkaProgressBar').style.width = pct + '%';
       document.getElementById('gtkaProgressWrap').setAttribute('aria-valuenow', String(pct));
       body.replaceChildren();
-      if (q.StimulusText) body.appendChild(gtkaEl('div', 'gtka-stimulus', q.StimulusText));
-      body.appendChild(gtkaEl('p', 'gtka-question', gtkaText(q.QuestionText, 'Perhatikan gambar/pernyataan berikut.')));
-      const qImage = gtkaSafeImage(q.QuestionImageURL, 'Gambar soal latihan');
-      if (qImage) body.appendChild(qImage);
+      const fontSize = gtkaSimFontSize();
+      if (isSim) {
+        const toolbar = gtkaEl('div', 'gtka-sim-toolbar');
+        const gridBtn = gtkaButton('Daftar Soal', 'btn btn-outline', gtkaOpenQuestionGrid);
+        gridBtn.disabled = Boolean(state.locked);
+        toolbar.appendChild(gridBtn);
+        const saveEl = gtkaEl('span', 'gtka-save-state', '');
+        saveEl.id = 'gtkaSimSaveState';
+        saveEl.setAttribute('aria-live', 'polite');
+        toolbar.appendChild(saveEl);
+        const fontBox = gtkaEl('span', 'gtka-font-controls');
+        fontBox.setAttribute('aria-label', 'Ukuran huruf soal');
+        [['small','A−'],['normal','A'],['large','A+']].forEach(function(pair) {
+          const fb = gtkaButton(pair[1], '', function(){ gtkaSetSimFontSize(pair[0]); });
+          fb.setAttribute('aria-pressed', fontSize === pair[0] ? 'true' : 'false');
+          fb.setAttribute('aria-label', 'Ukuran huruf ' + pair[0]);
+          fontBox.appendChild(fb);
+        });
+        toolbar.appendChild(fontBox);
+        body.appendChild(toolbar);
+      }
+      const layout = gtkaEl('div', 'gtka-sim-layout gtka-sim-font-' + fontSize +
+        (q.StimulusText ? ' has-stimulus' : ''));
+      if (q.StimulusText) {
+        const stim = gtkaEl('div', 'gtka-stimulus', '');
+        if (q.StimulusGroupID) {
+          stim.appendChild(gtkaEl('strong', '', 'Stimulus: ' + q.StimulusGroupID));
+          stim.appendChild(document.createElement('br'));
+        }
+        stim.appendChild(document.createTextNode(q.StimulusText));
+        layout.appendChild(stim);
+      }
+      const mainCol = gtkaEl('div', '');
+      if (isSim) {
+        const instruction = gtkaInstructionFor(q);
+        mainCol.appendChild(gtkaEl('div', 'gtka-instruction ' + instruction[0], instruction[1]));
+      }
+      mainCol.appendChild(gtkaEl('p', 'gtka-question', gtkaText(q.QuestionText, 'Perhatikan gambar/pernyataan berikut.')));
+      const qImage = gtkaSafeImage(q.QuestionImageURL, 'Gambar soal ' + (state.index + 1));
+      if (qImage) mainCol.appendChild(qImage);
       const optionsBox = gtkaEl('div', 'gtka-options');
       const options = gtkaArray(q.Options);
       if (q.QuestionType === 'PG' || q.QuestionType === 'PGK') {
@@ -9941,11 +10594,12 @@
           const label = String(option.OptionLabel || '');
           const shownLabel = displayOptionLabel(optionIndex);
           const btn = gtkaButton('', 'gtka-option', function(){
-            if (q.Answered || state.busy) return;
+            if (gtkaRemoteInputLocked(state, q)) return;
             if (q.QuestionType === 'PG') state.selectedSet = new Set([label]);
             else if (state.selectedSet.has(label)) state.selectedSet.delete(label);
             else state.selectedSet.add(label);
             gtkaRenderRemoteSelection();
+            if (isSim) gtkaSimQueueSave(q);
           });
           const content = gtkaEl('span', 'gtka-option-content');
           content.appendChild(gtkaEl('span', 'gtka-option-label', shownLabel));
@@ -9961,7 +10615,7 @@
           btn.dataset.gtkaRemoteChoice = label;
           btn.setAttribute('aria-label', 'Opsi ' + shownLabel + (option.OptionText ? ': ' + option.OptionText : ' bergambar'));
           btn.setAttribute('aria-pressed', state.selectedSet.has(label) ? 'true' : 'false');
-          btn.disabled = Boolean(q.Answered);
+          btn.disabled = inputLocked;
           optionsBox.appendChild(btn);
         });
       } else if (q.QuestionType === 'BENAR_SALAH') {
@@ -9980,14 +10634,15 @@
           const row = gtkaEl('div', 'gtka-actions');
           ['BENAR','SALAH'].forEach(function(value) {
             const btn = gtkaButton(value === 'BENAR' ? 'Benar' : 'Salah', 'gtka-option', function(){
-              if (q.Answered || state.busy) return;
+              if (gtkaRemoteInputLocked(state, q)) return;
               state.selectedMap[label] = value;
               gtkaRenderRemoteSelection();
+              if (isSim) gtkaSimQueueSave(q);
             });
             btn.dataset.gtkaRemoteMapLabel = label;
             btn.dataset.gtkaRemoteMapValue = value;
             btn.setAttribute('aria-pressed', state.selectedMap[label] === value ? 'true' : 'false');
-            btn.disabled = Boolean(q.Answered);
+            btn.disabled = inputLocked;
             row.appendChild(btn);
           });
           group.appendChild(row);
@@ -10035,7 +10690,7 @@
           }
           const select = document.createElement('select');
           select.className = 'gtka-select-answer';
-          select.disabled = Boolean(q.Answered);
+          select.disabled = inputLocked;
           select.setAttribute('aria-label', 'Pilih pasangan untuk pernyataan ' + (optionIndex + 1));
           const blank = document.createElement('option');
           blank.value = ''; blank.textContent = '— Pilih pasangan —';
@@ -10059,8 +10714,11 @@
           };
           renderSelectedPairImage();
           select.addEventListener('change', function(){
-            state.selectedMap[label] = select.value;
+            if (gtkaRemoteInputLocked(state, q)) { select.value = state.selectedMap[label] || ''; return; }
+            if (select.value) state.selectedMap[label] = select.value;
+            else delete state.selectedMap[label];
             renderSelectedPairImage();
+            if (isSim) gtkaSimQueueSave(q);
           });
           group.appendChild(select);
           group.appendChild(selectedPairBox);
@@ -10069,22 +10727,41 @@
       } else {
         optionsBox.appendChild(gtkaEl('div', 'gtka-status warn', 'Jenis soal ' + gtkaText(q.QuestionType) + ' belum dapat dijawab pada latihan otomatis.'));
       }
-      body.appendChild(optionsBox);
+      mainCol.appendChild(optionsBox);
+      layout.appendChild(mainCol);
+      body.appendChild(layout);
       const feedback = gtkaEl('div', 'gtka-feedback hidden');
       feedback.id = 'gtkaRemotePracticeFeedback';
       feedback.setAttribute('aria-live', 'polite');
       body.appendChild(feedback);
-      if (q.Answered && state.session.Mode === 'KUIS_HARIAN' &&
+      if (q.Answered && ['KUIS_HARIAN','SIMULASI_TKA'].includes(state.session.Mode) &&
           state.session.Status !== 'SUBMITTED') {
-        // Server sengaja mengirim feedback null selama Kuis Harian berjalan
+        // Server sengaja mengirim feedback null selama Kuis/Simulasi berjalan
         // agar kunci/skor tidak bocor. Tampilkan status netral untuk semua
         // jenis soal (PG, PGK, Benar/Salah, Menjodohkan), bukan benar/salah.
         feedback.className = 'gtka-feedback partial';
-        feedback.textContent = 'Jawaban tersimpan. Kunci, pembahasan, dan skor ditampilkan setelah kuis selesai.';
+        feedback.textContent = isSim
+          ? 'Jawaban tersimpan dan masih bisa diubah. Kunci, pembahasan, dan skor ditampilkan setelah simulasi selesai.'
+          : 'Jawaban tersimpan. Kunci, pembahasan, dan skor ditampilkan setelah kuis selesai.';
       } else if (state.feedback) gtkaShowRemoteFeedback(state.feedback, q, feedback);
       const actions = gtkaEl('div', 'gtka-actions');
-      if (state.index > 0) actions.appendChild(gtkaButton('Soal Sebelumnya', 'btn btn-outline', function(){ state.index--; gtkaRenderRemotePractice(); }));
-      if (!q.Answered) {
+      if (state.index > 0) {
+        const prevBtn = gtkaButton('Soal Sebelumnya', 'btn btn-outline', function(){ if (!state.locked) { state.index--; gtkaRenderRemotePractice(); } });
+        prevBtn.disabled = Boolean((!isSim && state.busy) || state.locked);
+        actions.appendChild(prevBtn);
+      }
+      if (isSim && !state.locked) {
+        const doubtBtn = gtkaButton(q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu', 'btn btn-outline gtka-doubt-btn', function(){
+          q.IsDoubt = !q.IsDoubt;
+          doubtBtn.textContent = q.IsDoubt ? 'Ragu-ragu ✓' : 'Ragu-ragu';
+          doubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+          gtkaSimQueueSave(q);
+          gtkaUpdateSimProgressText();
+        });
+        doubtBtn.setAttribute('aria-pressed', q.IsDoubt ? 'true' : 'false');
+        actions.appendChild(doubtBtn);
+      }
+      if (!isSim && !q.Answered && !state.locked) {
         const checkBtn = gtkaButton(state.busy ? 'Mengirim…' :
           (state.session.Mode === 'KUIS_HARIAN' ? 'Kirim Jawaban Final' : 'Periksa Jawaban ke Server'),
           'btn btn-primary', gtkaSubmitRemotePracticeAnswer);
@@ -10092,15 +10769,24 @@
         actions.appendChild(checkBtn);
       }
       if (state.index < state.questions.length - 1) {
-        actions.appendChild(gtkaButton('Soal Berikutnya', 'btn btn-outline', function(){ state.index++; gtkaRenderRemotePractice(); }));
+        const nextBtn = gtkaButton('Soal Berikutnya', 'btn btn-outline', function(){ if (!state.locked) { state.index++; gtkaRenderRemotePractice(); } });
+        nextBtn.disabled = Boolean((!isSim && state.busy) || state.locked);
+        actions.appendChild(nextBtn);
       }
       const finishBtn = gtkaButton(state.session.Mode === 'KUIS_HARIAN'
-          ? 'Selesaikan Kuis & Lihat Hasil' : 'Selesaikan Sesi & Lihat Ringkasan',
+          ? 'Selesaikan Kuis & Lihat Hasil'
+          : isSim ? 'Selesai Simulasi & Lihat Hasil' : 'Selesaikan Sesi & Lihat Ringkasan',
           'btn btn-primary', gtkaFinishRemotePractice);
-      finishBtn.disabled = state.busy;
+      finishBtn.disabled = Boolean((!isSim && state.busy) || state.locked);
       actions.appendChild(finishBtn);
-      actions.appendChild(gtkaButton('Kembali (Sesi Tersimpan)', 'btn btn-outline', gtkaClose));
+      const backBtn = gtkaButton('Kembali (Sesi Tersimpan)', 'btn btn-outline', gtkaClose);
+      backBtn.disabled = Boolean(state.locked);
+      actions.appendChild(backBtn);
       body.appendChild(actions);
+      gtkaSyncRemotePracticeTimer('Soal ' + (state.index + 1) + ' dari ' + state.questions.length +
+        ' • Terjawab ' + answeredCount + ' dari ' + state.questions.length +
+        (isSim ? ' • Ragu ' + counts.doubt : ''));
+      if (isSim) gtkaUpdateSimSaveIndicator();
     }
     function gtkaRenderRemoteSelection() {
       const state = gtkaRemotePractice;
@@ -10187,7 +10873,7 @@
     async function gtkaSubmitRemotePracticeAnswer() {
       const state = gtkaRemotePractice;
       const q = gtkaRemoteCurrentQuestion();
-      if (!state || !q || state.busy || q.Answered) return;
+      if (!state || !q || state.busy || state.locked || q.Answered) return;
       let answer;
       try { answer = gtkaRemoteAnswerPayload(q); }
       catch (err) { showToast(err.message, 'warning'); return; }
@@ -10217,30 +10903,17 @@
         }
       }
     }
-    async function gtkaFinishRemotePractice() {
+    async function gtkaFinishRemotePracticeInternal() {
       const state = gtkaRemotePractice;
-      if (!state || state.busy) return;
-      const unanswered = state.questions.filter(function(q){ return !q.Answered; }).length;
-      const isDaily = state.session.Mode === 'KUIS_HARIAN';
-      const confirmed = await showAppConfirm({
-        tone: unanswered > 0 ? 'warning' : 'success',
-        icon: unanswered > 0 ? 'fa-triangle-exclamation' : 'fa-circle-check',
-        title: unanswered > 0 ? 'Masih Ada Soal Kosong' : (isDaily ? 'Siap Menyelesaikan Kuis?' : 'Siap Menyelesaikan Latihan?'),
-        message: unanswered > 0
-          ? 'Kamu masih bisa kembali menjawab. Jika tetap selesai sekarang, soal yang kosong mendapat skor 0.'
-          : 'Semua soal sudah dijawab. Hasil dan pembahasan akan ditampilkan setelah sesi selesai.',
-        countText: unanswered > 0
-          ? unanswered + ' soal belum dijawab'
-          : state.questions.length + ' soal sudah dijawab',
-        cancelText: 'Kembali Menjawab',
-        confirmText: 'Tetap Selesaikan'
-      });
-      if (!confirmed) return;
+      if (!state || state.finishing) return false;
+      state.finishing = true;
       state.busy = true;
-      gtkaRenderRemotePractice();
+      if (!state.locked) gtkaRenderRemotePractice();
       try {
         const summary = await callGameBackend(
-          state.session.Mode === 'KUIS_HARIAN' ? 'finishDailyQuiz' : 'finishPracticeSession',
+          state.session.Mode === 'KUIS_HARIAN' ? 'finishDailyQuiz'
+            : state.session.Mode === 'SIMULASI_TKA' ? 'finishSimulationSession'
+            : 'finishPracticeSession',
           {SessionID:state.session.SessionID});
         if (Array.isArray(summary.questions) && summary.questions.length) {
           state.questions = summary.questions;
@@ -10258,14 +10931,93 @@
         }
         state.session.Status = 'SUBMITTED';
         state.busy = false;
+        state.finishing = false;
+        state.locked = false;
+        state.timeoutFinishFailed = false;
+        gtkaStopPracticeTimer();
+        gtkaHideTimeoutModal();
         gtkaRenderRemotePracticeSummary(summary, summary.profile);
         gtkaBackendState.studentLoaded = false;
         gtkaLoadStudentGame(true);
+        return true;
       } catch (err) {
         state.busy = false;
-        gtkaRenderRemotePractice();
-        showToast('Sesi belum dapat diselesaikan: ' + err.message, 'error');
+        state.finishing = false;
+        if (state.locked) {
+          state.timeoutFinishFailed = true;
+          gtkaShowTimeoutModal('Sesi belum berhasil diselesaikan ke server: ' + err.message +
+            ' Jawaban tetap terkunci dan belum diklaim selesai. Periksa jaringan lalu coba lagi.', true);
+        } else {
+          gtkaRenderRemotePractice();
+          showToast('Sesi belum dapat diselesaikan: ' + err.message, 'error');
+        }
+        return false;
       }
+    }
+    async function gtkaHandleRemotePracticeTimeout(sessionId, generation) {
+      const state = gtkaRemotePractice;
+      if (!state || String(state.session.SessionID || '') !== String(sessionId || '')) return;
+      if (state.session.Status === 'SUBMITTED') return;
+      state.locked = true;
+      state.timeoutFinishFailed = false;
+      // Render ulang agar semua input/navigasi benar-benar nonaktif, lalu
+      // modal aplikasi tampil selama penyelesaian otomatis dikirim.
+      gtkaRenderRemotePractice();
+      gtkaShowTimeoutModal('Mengirim penyelesaian sesi ke server… Soal yang kosong mendapat skor 0.', false);
+      // Bila kirim jawaban manual masih berjalan, tunggu sebentar agar tidak
+      // ada dua proses bersamaan; finish server sendiri idempotent.
+      let guard = 0;
+      while ((state.busy || state.saving) && !state.finishing && guard < 40) {
+        await new Promise(function(resolve){ setTimeout(resolve, 250); });
+        guard++;
+        if (gtkaRemotePractice !== state || state.session.Status === 'SUBMITTED') return;
+      }
+      if (state.finishing) return; // finish manual yang sedang berjalan diteruskan
+      await gtkaFinishRemotePracticeInternal();
+    }
+    async function gtkaRetryTimeoutFinish() {
+      const state = gtkaRemotePractice;
+      if (!state || !state.locked || state.finishing) return;
+      gtkaShowTimeoutModal('Mencoba lagi menyelesaikan sesi ke server…', false);
+      await gtkaFinishRemotePracticeInternal();
+    }
+    async function gtkaFinishRemotePractice() {
+      const state = gtkaRemotePractice;
+      if (!state || state.busy || state.locked) return;
+      if (gtkaIsSimulation(state) && state.saveChain) {
+        // Pastikan simpanan terakhir sampai ke server sebelum konfirmasi.
+        try { await state.saveChain; } catch (e) {}
+        if (state.locked || state.finishing) return;
+      }
+      const counts = gtkaQuestionCounts(state);
+      const unanswered = counts.unanswered;
+      const isDaily = state.session.Mode === 'KUIS_HARIAN';
+      const isSim = gtkaIsSimulation(state);
+      const confirmed = await showAppConfirm({
+        tone: unanswered > 0 || counts.doubt > 0 || counts.incomplete > 0 ? 'warning' : 'success',
+        icon: unanswered > 0 ? 'fa-triangle-exclamation' : 'fa-circle-check',
+        title: unanswered > 0 ? 'Masih Ada Soal Kosong'
+          : isSim ? 'Selesaikan Simulasi TKA?'
+          : isDaily ? 'Siap Menyelesaikan Kuis?' : 'Siap Menyelesaikan Latihan?',
+        message: (isSim
+            ? 'Terjawab ' + counts.answered + ' • Belum dijawab ' + counts.unanswered +
+              ' • Ragu-ragu ' + counts.doubt +
+              (counts.incomplete ? ' • Belum lengkap ' + counts.incomplete : '') + '. '
+            : '') +
+          (unanswered > 0
+            ? 'Kamu masih bisa kembali menjawab. Jika tetap selesai sekarang, soal yang kosong mendapat skor 0.'
+            : 'Semua soal sudah dijawab. Hasil, kunci, dan pembahasan akan ditampilkan setelah sesi selesai.'),
+        countText: unanswered > 0
+          ? unanswered + ' soal belum dijawab'
+          : state.questions.length + ' soal sudah dijawab',
+        cancelText: 'Kembali Menjawab',
+        confirmText: 'Tetap Selesaikan'
+      });
+      if (!confirmed) return;
+      // Timer bisa habis selagi modal konfirmasi terbuka; jalur timeout
+      // yang mengambil alih, jangan finish dua kali.
+      if (state.locked || state.finishing) return;
+      await gtkaFinishRemotePracticeInternal();
     }
     function gtkaRenderSummaryRows(body, title, rows, labelField) {
       body.appendChild(gtkaEl('h3', '', title));
@@ -10281,6 +11033,8 @@
       });
     }
     function gtkaRenderRemotePracticeSummary(summary, profile) {
+      gtkaStopPracticeTimer();
+      gtkaHideTimeoutModal();
       summary = summary || {};
       document.getElementById('gtkaPracticeMeta').textContent = 'Sesi tersinkron selesai.';
       document.getElementById('gtkaProgressBar').style.width = '100%';
@@ -10294,8 +11048,10 @@
         (gtkaRemotePractice && gtkaRemotePractice.session.Mode === 'KUIS_HARIAN');
       const isRemedial = summary.Mode === 'REMEDIAL' ||
         (gtkaRemotePractice && gtkaRemotePractice.session.Mode === 'REMEDIAL');
+      const isSimulasi = summary.Mode === 'SIMULASI_TKA' ||
+        (gtkaRemotePractice && gtkaRemotePractice.session.Mode === 'SIMULASI_TKA');
       gtkaStatCards(stats, [
-        [isDaily ? 'Nilai Kuis Harian' : (isRemedial ? 'Nilai Misi Perbaikan' : 'Nilai latihan'), gtkaFmt(summary.FinalPercent) + '%'],
+        [isDaily ? 'Nilai Kuis Harian' : isSimulasi ? 'Nilai Simulasi TKA' : (isRemedial ? 'Nilai Misi Perbaikan' : 'Nilai latihan'), gtkaFmt(summary.FinalPercent) + '%'],
         ['Skor', gtkaFmt(summary.ScoreObtained) + ' / ' + gtkaFmt(summary.MaxScore)],
         ['Benar penuh', gtkaFmt(summary.CorrectCount) + ' / ' + gtkaFmt(summary.QuestionCount)],
         ['Poin diperoleh', gtkaFmt(summary.PointsEarned)],
@@ -10326,7 +11082,15 @@
           const card = gtkaEl('div', 'gtka-card');
           card.appendChild(gtkaEl('strong', '', 'Soal ' + (idx + 1) + ' • ' +
             gtkaText(q.QuestionType).replace('_', '/')));
-          if (q.StimulusText) card.appendChild(gtkaEl('div', 'gtka-stimulus', q.StimulusText));
+          if (q.StimulusText) {
+            const stim = gtkaEl('div', 'gtka-stimulus', '');
+            if (q.StimulusGroupID) {
+              stim.appendChild(gtkaEl('strong', '', 'Stimulus: ' + q.StimulusGroupID));
+              stim.appendChild(document.createElement('br'));
+            }
+            stim.appendChild(document.createTextNode(q.StimulusText));
+            card.appendChild(stim);
+          }
           card.appendChild(gtkaEl('p', '', gtkaText(q.QuestionText, 'Perhatikan gambar/pernyataan berikut.')));
           const reviewQuestionImage = gtkaSafeImage(q.QuestionImageURL, 'Gambar soal ' + (idx + 1));
           if (reviewQuestionImage) card.appendChild(reviewQuestionImage);
@@ -10379,6 +11143,9 @@
         actions.appendChild(gtkaButton('Kembali ke Daftar Kuis', 'btn btn-primary', function(){
           gtkaShowPanel('Info'); gtkaOpenRemoteDailyChooser();
         }));
+      } else if (isSimulasi) {
+        actions.appendChild(gtkaButton('Pilih Paket Simulasi Lain', 'btn btn-primary', gtkaOpenRemoteSimulationChooser));
+        actions.appendChild(gtkaButton('Lihat Misi Perbaikan', 'btn btn-outline', function(){ gtkaOpen('misi', 'student'); }));
       } else {
         actions.appendChild(gtkaButton('Pilih Paket Lain', 'btn btn-primary', gtkaOpenRemotePracticeChooser));
         actions.appendChild(gtkaButton('Lihat Misi Perbaikan', 'btn btn-outline', function(){ gtkaOpen('misi', 'student'); }));
@@ -10500,6 +11267,7 @@
       gtkaSetModeBadge('KUIS HARIAN TERSINKRON — satu attempt, bukan nilai resmi', 'sync');
       document.getElementById('gtkaTitle').textContent = 'Kuis Harian';
       document.getElementById('gtkaLatihanHeading').textContent = 'Kuis Harian Tersinkron';
+      gtkaStopPracticeTimer();
       const body = document.getElementById('gtkaPracticeBody');
       body.replaceChildren(gtkaEl('div', 'gtka-status info', 'Memulai atau melanjutkan Kuis Harian di server…'));
       try {
@@ -10509,6 +11277,7 @@
         });
         if (state.dailyQuiz && state.dailyQuiz.Title) {
           document.getElementById('gtkaLatihanHeading').textContent = state.dailyQuiz.Title;
+          if (state.session && !state.session.DailyTitle) state.session.DailyTitle = state.dailyQuiz.Title;
         }
         gtkaAdoptRemotePracticeState(state);
       } catch (err) {
@@ -11162,6 +11931,8 @@
       gtkaStatCards(statsEl, [
         ['Siswa aktif game', gtkaFmt(sum.activeStudents) + ' / ' + gtkaFmt(sum.totalStudents)],
         ['Rata-rata Latihan', gtkaPctText(sum.avgLatihanPercent)],
+        ['Rata-rata Simulasi TKA', gtkaPctText(sum.avgSimulasiPercent)],
+        ['Simulasi terbaik', gtkaPctText(sum.bestSimulasiPercent)],
         ['Rata-rata Kuis Harian', gtkaPctText(sum.avgKuisPercent)],
         ['Rocket terbaik', sum.rocketBestScore == null ? '-' : gtkaFmt(sum.rocketBestScore)],
         ['Rocket rata-rata', sum.rocketAvgScore == null ? '-' : gtkaFmt(sum.rocketAvgScore)],
@@ -11171,7 +11942,7 @@
       ]);
       groupsEl.replaceChildren();
       if (!gtkaArray(analysis.groups).length) {
-        groupsEl.appendChild(gtkaEmptyRow('Belum ada aktivitas Latihan/Kuis Harian pada filter ini.'));
+        groupsEl.appendChild(gtkaEmptyRow('Belum ada aktivitas Latihan/Simulasi/Kuis Harian pada filter ini.'));
       }
       gtkaArray(analysis.groups).forEach(function(g) {
         const row = gtkaEl('article', 'gtka-row');
@@ -11179,6 +11950,7 @@
         row.appendChild(gtkaEl('div', 'gtka-muted',
           'Siswa aktif: ' + gtkaFmt(g.ActiveStudents) +
           ' • Latihan: ' + gtkaFmt(g.LatihanSessions) + ' sesi, rata-rata ' + gtkaPctText(g.AvgLatihanPercent) +
+          ' • Simulasi: ' + gtkaFmt(g.SimulasiSessions) + ' sesi, rata-rata ' + gtkaPctText(g.AvgSimulasiPercent) +
           ' • Kuis Harian: ' + gtkaFmt(g.KuisSessions) + ' sesi, rata-rata ' + gtkaPctText(g.AvgKuisPercent) +
           ' • Remedial selesai dikerjakan: ' + gtkaFmt(g.RemedialSessions) + ' sesi'));
         row.appendChild(gtkaEl('div', 'gtka-muted',
@@ -11215,6 +11987,7 @@
         row.appendChild(gtkaEl('h4', '', gtkaText(a.StudentName, 'Siswa') + ' • ' + gtkaText(a.ClassName) + ' • ' + gtkaText(a.SubjectName)));
         row.appendChild(gtkaEl('div', 'gtka-muted', gtkaText(a.Reason, 'Perlu perhatian') +
           ' • Rata-rata Latihan ' + gtkaPctText(a.AvgLatihanPercent) +
+          ' • Rata-rata Simulasi ' + gtkaPctText(a.AvgSimulasiPercent) +
           ' • Rata-rata Kuis ' + gtkaPctText(a.AvgKuisPercent) +
           (a.HasActiveRemedial ? ' • Sudah ada misi remedial aktif' : ' • Belum ada misi remedial aktif')));
         const actions = gtkaEl('div', 'gtka-inline-actions');
@@ -11237,6 +12010,10 @@
           'Latihan Terakhir (%)': r.LatihanLastPercent == null ? '' : gtkaNum(r.LatihanLastPercent, 0),
           'Latihan Rata-rata (%)': r.LatihanAvgPercent == null ? '' : gtkaNum(r.LatihanAvgPercent, 0),
           'Latihan (sesi)': gtkaNum(r.LatihanSessions, 0),
+          'Simulasi Terakhir (%)': r.SimulasiLastPercent == null ? '' : gtkaNum(r.SimulasiLastPercent, 0),
+          'Simulasi Rata-rata (%)': r.SimulasiAvgPercent == null ? '' : gtkaNum(r.SimulasiAvgPercent, 0),
+          'Simulasi Terbaik (%)': r.SimulasiBestPercent == null ? '' : gtkaNum(r.SimulasiBestPercent, 0),
+          'Simulasi (sesi)': gtkaNum(r.SimulasiSessions, 0),
           'Kuis Harian Terakhir (%)': r.KuisLastPercent == null ? '' : gtkaNum(r.KuisLastPercent, 0),
           'Kuis Harian Rata-rata (%)': r.KuisAvgPercent == null ? '' : gtkaNum(r.KuisAvgPercent, 0),
           'Kuis Harian (sesi)': gtkaNum(r.KuisSessions, 0),
@@ -11260,7 +12037,8 @@
     function gtkaBuildRecapCsv(rows) {
       const headers = rows.length ? Object.keys(rows[0]) : [
         'Nama Siswa','Kelas','Poin','Level','Streak (hari)','Latihan Terakhir (%)',
-        'Latihan Rata-rata (%)','Latihan (sesi)','Kuis Harian Terakhir (%)',
+        'Latihan Rata-rata (%)','Latihan (sesi)','Simulasi Terakhir (%)',
+        'Simulasi Rata-rata (%)','Simulasi Terbaik (%)','Simulasi (sesi)','Kuis Harian Terakhir (%)',
         'Kuis Harian Rata-rata (%)','Kuis Harian (sesi)','Rocket Terbaik',
         'Rocket (sesi)','Topik Terlemah','Penguasaan Topik Terlemah (%)',
         'Status Remedial','Remedial Aktif','Remedial Selesai','Remedial Perlu Guru'
@@ -11299,6 +12077,7 @@
           const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{'Nama Siswa':'','Kelas':''}]);
           ws['!cols'] = [
             {wch:28},{wch:12},{wch:10},{wch:8},{wch:13},{wch:18},{wch:20},{wch:13},
+            {wch:20},{wch:22},{wch:20},{wch:15},
             {wch:22},{wch:24},{wch:15},{wch:15},{wch:13},{wch:24},{wch:28},
             {wch:18},{wch:15},{wch:16},{wch:19}
           ];
@@ -11327,6 +12106,9 @@
         row.appendChild(gtkaEl('h3', '', gtkaText(pkg.Title, 'Paket TKA')));
         const badge = gtkaEl('span', 'gtka-badge ' + (pkg.Status === 'PUBLISHED' ? 'ok' : 'local'), gtkaText(pkg.Status));
         row.appendChild(badge);
+        row.appendChild(gtkaEl('span', 'gtka-badge ' +
+          (pkg.Mode === 'SIMULASI' || pkg.Mode === 'CAMPURAN' ? 'simulasi' : 'sync'),
+          gtkaPackageModeLabel(pkg.Mode)));
         row.appendChild(gtkaEl('div', 'gtka-muted', gtkaPackageMeta(pkg) + ' • Kode ' + gtkaText(pkg.PackageCode) + ' • Versi ' + gtkaFmt(pkg.Version)));
         const actions = gtkaEl('div', 'gtka-inline-actions');
         if (pkg.Status === 'DRAFT') {
@@ -11489,6 +12271,29 @@
       gtkaBackendState.createSelectedIds = Array.from(ids);
       gtkaRenderCreateMetadataSummary();
     }
+    function gtkaCreateModeValue() {
+      const el = document.getElementById('gtkaCreateMode');
+      return el && ['LATIHAN','SIMULASI','CAMPURAN'].includes(el.value) ? el.value : 'LATIHAN';
+    }
+    function gtkaCreateModeChanged() {
+      const mode = gtkaCreateModeValue();
+      const duration = document.getElementById('gtkaCreateDuration');
+      const count = document.getElementById('gtkaCreateCount');
+      const title = document.getElementById('gtkaCreateTitle');
+      if (mode === 'SIMULASI' || mode === 'CAMPURAN') {
+        if (duration) duration.value = '75';
+        if (count) count.value = '30';
+        if (title && (!title.value.trim() || /^Latihan TKA /.test(title.value))) {
+          const bank = gtkaSelectedCreateBank();
+          title.value = 'Simulasi TKA ' + gtkaText(bank && bank.SubjectName, '') +
+            ' Kelas ' + gtkaText(bank && bank.ClassLevel, '');
+          title.value = title.value.trim();
+        }
+        showToast('Preset Simulasi TKA: 30 soal dan 75 menit. Jumlah/durasi masih dapat diubah bila bank belum cukup.', 'success');
+      }
+      gtkaCreateRequestId = '';
+      gtkaRenderCreateMetadataSummary();
+    }
     function gtkaRenderCreateMetadataSummary() {
       const box = document.getElementById('gtkaCreateMetadataSummary');
       if (!box) return;
@@ -11512,13 +12317,20 @@
       const incomplete = selected.filter(function(q){
         return effectiveTopic(q) === 'Tanpa topik' || !['C4','C5','C6'].includes(effectiveLevel(q));
       }).length;
+      const mode = gtkaCreateModeValue();
+      const duration = gtkaNum((document.getElementById('gtkaCreateDuration') || {}).value, 0);
+      const simWarning = (mode === 'SIMULASI' || mode === 'CAMPURAN') &&
+          (selected.length !== 30 || duration !== 75)
+        ? ' Peringatan Simulasi: TKA asli memakai 30 soal dan 75 menit; paket ini ' +
+          selected.length + ' soal dan ' + duration + ' menit. Tetap dapat diterbitkan untuk uji coba.'
+        : '';
       box.textContent = selected.length + ' soal terpilih. Topik: ' +
         countBy(selected.map(effectiveTopic)) + '. Level: ' +
         countBy(selected.map(effectiveLevel)) + '. Kesulitan: ' +
         countBy(selected.map(gtkaQuestionDifficulty)) + '.' +
         (incomplete
           ? ' ' + incomplete + ' soal belum siap terbit (topik kosong atau level bukan C4–C6); lengkapi metadata soal atau isian cadangan.'
-          : ' Semua soal terpilih siap diterbitkan dari sisi metadata.');
+          : ' Semua soal terpilih siap diterbitkan dari sisi metadata.') + simWarning;
     }
     function gtkaRenderCreateQuestions() {
       const container = document.getElementById('gtkaCreateQuestions');
@@ -11631,7 +12443,7 @@
           BankID:bank.BankID,
           ClassLevel:classLevel,
           AllowedClassIDs:allowedClassIds,
-          Mode:'LATIHAN',
+          Mode:gtkaCreateModeValue(),
           DurationMinutes:Math.max(1, Math.min(600, gtkaNum(document.getElementById('gtkaCreateDuration').value, 60))),
           KKM:Math.max(0, Math.min(100, gtkaNum(document.getElementById('gtkaCreateKkm').value, 75))),
           publish:publish,
@@ -11651,7 +12463,8 @@
         };
         const res = await callGameBackend('saveTkaPackage', payload, {timeoutMs:30000});
         gtkaCreateRequestId = '';
-        showToast('Paket TKA tersimpan dengan status ' + gtkaText(res.status, 'DRAFT') + '.', 'success');
+        showToast('Paket ' + gtkaPackageModeLabel(gtkaCreateModeValue()) +
+          ' tersimpan dengan status ' + gtkaText(res.status, 'DRAFT') + '.', 'success');
         await gtkaLoadTeacherGame(true);
         gtkaTeacherShowSection('paket');
       } catch (err) {
@@ -11678,7 +12491,9 @@
               gtkaText(bank.SubjectName) + ' • Kelas ' + gtkaText(bank.ClassLevel) +
               ' • ' + gtkaFmt(bank.QuestionCount) + ' soal'};
           })
-        : gtkaBackendState.teacherPackages.filter(function(pkg){ return pkg.Status === 'PUBLISHED'; })
+        : gtkaBackendState.teacherPackages.filter(function(pkg){
+            return pkg.Status === 'PUBLISHED' && pkg.Mode !== 'SIMULASI';
+          })
             .map(function(pkg){
               return {id:pkg.PackageID, label:gtkaText(pkg.Title, 'Paket TKA') + ' • ' +
                 gtkaText(pkg.SubjectName) + ' • Kelas ' + gtkaText(pkg.ClassLevel) +
@@ -11867,11 +12682,13 @@
       container.replaceChildren();
       if (!gtkaBackendState.proposals.length) {
         container.appendChild(gtkaEmptyRow(gtkaBackendState.teacherLoaded
-          ? 'Belum ada usulan remedial. Usulan muncul dari Latihan/Kuis Harian bila penguasaan topik di bawah 65% dengan minimal 3 soal.'
+          ? 'Belum ada usulan remedial. Usulan muncul dari Latihan/Simulasi/Kuis Harian bila penguasaan topik di bawah 65% dengan minimal 3 soal.'
           : 'Usulan remedial tersinkron belum dapat dimuat.'));
         return;
       }
-      const published = gtkaBackendState.teacherPackages.filter(function(p){ return p.Status === 'PUBLISHED'; });
+      const published = gtkaBackendState.teacherPackages.filter(function(p){
+        return p.Status === 'PUBLISHED' && p.Mode !== 'SIMULASI';
+      });
       gtkaBackendState.proposals.forEach(function(proposal, index) {
         const row = gtkaEl('article', 'gtka-row');
         row.appendChild(gtkaEl('h3', '', gtkaText(proposal.StudentName, 'Siswa') + ' • ' + gtkaText(proposal.ClassName, '-')));
@@ -12014,6 +12831,7 @@
     }
 
     function gtkaStartPractice() {
+      gtkaStopPracticeTimer();
       gtkaPractice = {index:0, selected:new Set(), checked:false, results:[]};
       gtkaRenderPractice();
     }
@@ -12071,6 +12889,8 @@
         actions.appendChild(gtkaButton('Periksa Jawaban', 'btn btn-primary', gtkaCheckPractice));
       }
       body.appendChild(actions);
+      gtkaSyncLocalPracticeTimer('Soal ' + (gtkaPractice.index + 1) + ' dari ' + GTKA_QUESTIONS.length +
+        ' • Terjawab ' + gtkaPractice.results.length + ' dari ' + GTKA_QUESTIONS.length);
     }
     function gtkaRenderPracticeSelection() {
       document.querySelectorAll('#gtkaPracticeBody [data-gtka-choice]').forEach(function(btn) {
@@ -12125,6 +12945,9 @@
       return map;
     }
     function gtkaFinishPractice() {
+      const elapsedSeconds = gtkaPracticeTimer && gtkaPracticeTimer.kind === 'local'
+        ? gtkaPracticeTimerRemainingSeconds(gtkaPracticeTimer) : 0;
+      gtkaStopPracticeTimer();
       const results = gtkaPractice.results;
       const score = results.reduce(function(a,r){return a+r.score;},0);
       const max = results.reduce(function(a,r){return a+r.max;},0);
@@ -12144,7 +12967,7 @@
       body.replaceChildren();
       body.appendChild(gtkaEl('div', 'gtka-note', 'Hasil ini hanya contoh lokal di perangkat ini, belum tersinkron ke Supabase, dan tidak masuk nilai resmi.'));
       const stats = gtkaEl('div', 'gtka-stats');
-      [['Skor latihan', percent], ['Poin', score + ' / ' + max], ['Topik perlu dilatih', weakest || '-']].forEach(function(pair) {
+      [['Skor latihan', percent], ['Poin', score + ' / ' + max], ['Waktu berjalan', gtkaFormatCountdown(elapsedSeconds)], ['Topik perlu dilatih', weakest || '-']].forEach(function(pair) {
         const card = gtkaEl('div', 'gtka-stat');
         card.appendChild(gtkaEl('strong', '', String(pair[1])));
         card.appendChild(gtkaEl('span', '', pair[0]));
