@@ -660,6 +660,53 @@
       .page-header .btn{width:100%;min-height:48px;justify-content:center}
     }
 
+
+    /* Daftar soal guru: tabel desktop, kartu vertikal di HP/tablet sempit. */
+    .questions-mobile-cards{display:none}
+    .question-mobile-card{border:1px solid var(--border);border-radius:16px;padding:16px;background:#fff;box-shadow:var(--shadow-sm);min-width:0;overflow:hidden}
+    .question-mobile-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .question-mobile-number{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font-size:17px;font-weight:800}
+    .question-mobile-bank{min-width:0;flex:1}
+    .question-mobile-bank strong{display:block;color:var(--primary-dark);overflow-wrap:anywhere;line-height:1.35}
+    .question-mobile-bank span{display:block;color:var(--text-muted);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
+    .question-mobile-text{font-size:16px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-line}
+    .question-mobile-thumb{max-width:100%;max-height:240px;display:block;margin:12px auto 4px;border:1px solid var(--border);border-radius:12px;object-fit:contain;background:#fff}
+    .question-mobile-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+    .question-mobile-meta div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;min-width:0}
+    .question-mobile-meta span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-bottom:2px}
+    .question-mobile-meta strong{display:block;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+    .question-mobile-key{margin-top:10px;padding:11px 12px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;line-height:1.55;overflow-wrap:anywhere}
+    .question-mobile-key span{display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#15803d;margin-bottom:2px}
+    .question-mobile-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+    .question-mobile-actions .btn{min-height:48px;justify-content:center;padding:9px 6px;white-space:normal;line-height:1.2}
+    .question-preview-options{display:grid;gap:10px;margin-top:14px}
+    .question-preview-option{border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere;line-height:1.55}
+    .question-preview-option img{max-width:min(100%,260px);max-height:180px;display:block;margin-top:8px;border:1px solid var(--border);border-radius:10px;object-fit:contain;background:#fff}
+    .sidebar-backdrop{display:none}
+    @media (max-width:1100px){
+      .sidebar{width:min(86vw,320px);transform:translateX(-105%);box-shadow:18px 0 42px rgba(15,23,42,.28)}
+      .sidebar.open{transform:translateX(0)}
+      .main-area{margin-left:0;width:100%}
+      .menu-toggle{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border:1px solid var(--border);border-radius:12px;background:#fff}
+      .sidebar-backdrop{display:block;position:fixed;inset:0;background:rgba(15,23,42,.52);z-index:999;opacity:0;pointer-events:none;transition:opacity .25s ease}
+      .sidebar-backdrop.open{opacity:1;pointer-events:auto}
+      .content-container{padding:18px 14px calc(96px + env(safe-area-inset-bottom,0px))}
+      #tabQuestions .page-header{align-items:stretch}
+      #tabQuestions .questions-header-actions{display:grid!important;grid-template-columns:1fr;gap:8px;width:100%}
+      #tabQuestions .questions-header-actions .btn{width:100%;min-height:48px;justify-content:center;white-space:normal}
+      #tabQuestions .card{padding:14px}
+      #tabQuestions .questions-filter{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+      #tabQuestions .questions-filter .form-control{width:100%;min-width:0;min-height:48px;font-size:16px}
+      #tabQuestions .questions-desktop-table{display:none}
+      #tabQuestions .questions-mobile-cards{display:grid;gap:14px}
+    }
+    @media (max-width:420px){
+      .question-mobile-card{padding:14px}
+      .question-mobile-meta{grid-template-columns:minmax(0,1fr)}
+      .question-mobile-actions{grid-template-columns:minmax(0,1fr)}
+      .question-mobile-actions .btn{min-height:48px}
+    }
+
     /* ================= HALAMAN UJIAN SISWA (FOCUS MODE TANPA SIDEBAR) ================= */
     .exam-runner-wrapper {
       height: var(--visual-vh, 100dvh);
@@ -813,10 +860,6 @@
 
     /* ================= RESPONSIVE & PRINT ================= */
     @media (max-width: 960px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main-area { margin-left: 0; }
-      .menu-toggle { display: block; }
       .exam-body { grid-template-columns: 1fr; }
       .question-nav-panel { position: static; }
     }
@@ -1216,7 +1259,8 @@
        ===================================================================== -->
   <div id="teacherAppView" class="app-layout hidden">
     <!-- SIDEBAR GURU -->
-    <aside id="teacherSidebar" class="sidebar">
+    <div id="teacherSidebarBackdrop" class="sidebar-backdrop" onclick="closeMobileSidebar()" aria-hidden="true"></div>
+    <aside id="teacherSidebar" class="sidebar" aria-label="Menu guru">
       <div class="sidebar-brand">
         <img id="sidebarLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo">
         <div class="sidebar-brand-text">
@@ -1296,7 +1340,7 @@
     <div class="main-area">
       <header class="topbar">
         <div class="topbar-left">
-          <button class="menu-toggle" onclick="toggleMobileSidebar()">
+          <button type="button" class="menu-toggle" id="teacherMenuToggle" onclick="toggleMobileSidebar()" aria-label="Buka menu" aria-controls="teacherSidebar" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
           </button>
           <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div>
@@ -1779,7 +1823,7 @@
               <h1>Editor & Pengelolaan Butir Soal</h1>
               <p>Mendukung Pilihan Ganda (PG), PG Kompleks (PGK), Menjodohkan, Benar/Salah, dan Essay (Koreksi Manual) beserta gambar &amp; Math Equation.</p>
             </div>
-            <div style="display:flex; gap:10px;">
+            <div class="questions-header-actions" style="display:flex; gap:10px;">
               <button class="btn btn-success" onclick="exportQuestionsToWord()">
                 <i class="fa-solid fa-file-export"></i> Ekspor Soal ke Word (.docx)
               </button>
@@ -1793,7 +1837,7 @@
           </div>
 
           <div class="card">
-            <div class="toolbar-filter">
+            <div class="toolbar-filter questions-filter">
               <select id="filterQBank" class="form-control" onchange="loadFilteredQuestions()">
                 <option value="">-- Semua Bank Soal --</option>
               </select>
@@ -1836,7 +1880,7 @@
               </select>
             </div>
 
-            <div class="table-responsive">
+            <div class="table-responsive questions-desktop-table">
               <table class="data-table">
                 <thead>
                   <tr>
@@ -1854,6 +1898,7 @@
                 </tbody>
               </table>
             </div>
+            <div id="questionsMobileCards" class="questions-mobile-cards" aria-live="polite"></div>
           </div>
         </section>
 
@@ -3589,6 +3634,7 @@
       // Pembersihan lokal selalu jalan lebih dulu, walau backend/jaringan gagal.
       try {
         _cheatListenerActive = false;
+        if (typeof closeMobileSidebar === 'function') closeMobileSidebar();
         if (STATE.examRunner.timerInterval) clearInterval(STATE.examRunner.timerInterval);
         STATE.examRunner = {participantId:'', exam:null, questions:[], answers:{}, currentIndex:0, remainingSeconds:0, timerInterval:null, isPreview:false};
         document.body.classList.remove('exam-focus-mode', 'privacy-blur');
@@ -3667,7 +3713,7 @@
         btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
       });
 
-      document.getElementById('teacherSidebar').classList.remove('open');
+      closeMobileSidebar();
 
       if (tabId === 'tabQuestions') {
         loadFilteredQuestions();
@@ -3678,9 +3724,29 @@
       }
     }
 
-    function toggleMobileSidebar() {
-      document.getElementById('teacherSidebar').classList.toggle('open');
+    function setMobileSidebarOpen(open) {
+      const sidebar = document.getElementById('teacherSidebar');
+      const backdrop = document.getElementById('teacherSidebarBackdrop');
+      const toggle = document.getElementById('teacherMenuToggle');
+      if (sidebar) sidebar.classList.toggle('open', Boolean(open));
+      if (backdrop) backdrop.classList.toggle('open', Boolean(open));
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+      }
+      document.body.style.overflow = open && window.innerWidth <= 1100 ? 'hidden' : '';
     }
+    function closeMobileSidebar() { setMobileSidebarOpen(false); }
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('teacherSidebar');
+      setMobileSidebarOpen(!(sidebar && sidebar.classList.contains('open')));
+    }
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') closeMobileSidebar();
+    });
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 1100) closeMobileSidebar();
+    });
 
     /* ================= MUAT DATA DASHBOARD & MASTER GURU ================= */
     async function refreshTeacherData() {
@@ -4507,15 +4573,96 @@
       renderQuestionsTable();
     }
 
+    function questionTypeLabel(type) {
+      return ({ PG: 'Pilihan Ganda', PGK: 'PG Kompleks', BENAR_SALAH: 'Benar / Salah', MENJODOHKAN: 'Menjodohkan', ESSAY: 'Essay' })[type] || String(type || '-');
+    }
+
+    function parseQuestionAnswerKey(q) {
+      let key = q ? q.AnswerKey : '';
+      if (typeof key === 'string') {
+        const text = key.trim();
+        if (/^[\[{"]/.test(text)) {
+          try { key = JSON.parse(text); } catch (e) { key = text; }
+        } else key = text;
+      }
+      return key;
+    }
+
+    function humanQuestionAnswerKey(q) {
+      if (!q || q.QuestionType === 'ESSAY') return 'Koreksi manual';
+      const key = parseQuestionAnswerKey(q);
+      const options = Array.isArray(q.Options) ? q.Options : [];
+      const optionText = label => {
+        const found = options.find(o => String(o.OptionLabel) === String(label));
+        return found && String(found.OptionText || '').trim() ? ' — ' + String(found.OptionText).trim() : '';
+      };
+      if (Array.isArray(key)) {
+        return key.length ? key.map(label => String(label) + optionText(label)).join('; ') : 'Belum ada kunci';
+      }
+      if (key && typeof key === 'object') {
+        const entries = Object.entries(key).sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true }));
+        if (!entries.length) return 'Belum ada kunci';
+        return entries.map(([label, value]) => {
+          const left = optionText(label).replace(/^ — /, '');
+          return (left ? left : 'Pernyataan ' + label) + ' → ' + String(value);
+        }).join('; ');
+      }
+      const text = String(key || '').trim();
+      if (!text || text === 'KOREKSI_MANUAL') return q.QuestionType === 'ESSAY' ? 'Koreksi manual' : 'Belum ada kunci';
+      return text + optionText(text);
+    }
+
+    function questionMetadataLabel(q) {
+      const topic = q.TopicName || q.Topic || 'Tanpa topik';
+      const level = !q.CognitiveLevel || q.CognitiveLevel === 'UNSPECIFIED' ? 'Level belum diisi' : 'Level ' + q.CognitiveLevel;
+      return { topic, level, difficulty: q.Difficulty || 'Sedang' };
+    }
+
+    function openQuestionPreview(questionId) {
+      const q = (STATE.questionsList || []).find(x => String(x.QuestionID) === String(questionId));
+      if (!q) { showToast('Soal tidak ditemukan. Muat ulang daftar soal.', 'warning'); return; }
+      const meta = questionMetadataLabel(q);
+      const img = safeImageSrc(q.QuestionImageURL)
+        ? `<img class="question-mobile-thumb" src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar soal">` : '';
+      const options = (Array.isArray(q.Options) ? q.Options : []).map(o => {
+        const oImg = safeImageSrc(o.OptionImageURL)
+          ? `<img src="${escapeHtml(safeImageSrc(o.OptionImageURL))}" alt="Gambar opsi ${escapeHtml(o.OptionLabel || '')}">` : '';
+        const pair = o.PairText ? `<div style="margin-top:6px;color:var(--text-muted)">Pasangan: <strong>${escapeHtml(o.PairText)}</strong></div>` : '';
+        return `<div class="question-preview-option"><strong>${escapeHtml(o.OptionLabel || '')}.</strong> <span dir="auto">${formatRichText(o.OptionText || '')}</span>${pair}${oImg}</div>`;
+      }).join('');
+      const body = `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <span class="badge badge-blue">${escapeHtml(questionTypeLabel(q.QuestionType))}</span>
+          <span class="badge badge-gray">${escapeHtml(meta.topic)}</span>
+          <span class="badge badge-gray">${escapeHtml(meta.level)}</span>
+          <span class="badge badge-gray">${escapeHtml(meta.difficulty)}</span>
+        </div>
+        <div class="question-mobile-text" dir="auto">${formatRichText(q.QuestionText || '')}</div>
+        ${img}
+        ${options ? `<div class="question-preview-options">${options}</div>` : ''}
+        <div class="question-mobile-key"><span>Kunci jawaban</span>${escapeHtml(humanQuestionAnswerKey(q))}</div>
+        ${q.Discussion ? `<div style="margin-top:14px;line-height:1.65"><strong>Pembahasan</strong><div dir="auto">${formatRichText(q.Discussion)}</div></div>` : ''}
+      `;
+      const footer = `
+        <button class="btn btn-outline" onclick="closeUniversalModal()">Tutup</button>
+        <button class="btn btn-primary" onclick="closeUniversalModal();openQuestionModal('${escapeHtml(q.QuestionID)}')"><i class="fa-solid fa-pen"></i> Edit Soal</button>`;
+      openUniversalModal('Preview Soal', body, footer, true);
+      const modal = document.getElementById('universalModalBody');
+      if (modal) renderMathJax(modal);
+    }
+
     function renderQuestionsTable() {
       const tbody = document.getElementById('questionsTableBody');
-      if (STATE.questionsList.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px;">Belum ada butir soal pada kriteria filter ini.</td></tr>';
+      const cards = document.getElementById('questionsMobileCards');
+      if (!STATE.questionsList || STATE.questionsList.length === 0) {
+        if (tbody) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:24px;">Belum ada butir soal pada kriteria filter ini.</td></tr>';
+        if (cards) cards.innerHTML = '<div class="question-mobile-card" style="text-align:center;padding:24px">Belum ada butir soal pada kriteria filter ini.</div>';
         return;
       }
 
-      tbody.innerHTML = STATE.questionsList.map((q, idx) => {
-        const keyDisplay = typeof q.AnswerKey === 'object' ? JSON.stringify(q.AnswerKey) : String(q.AnswerKey);
+      const rows = STATE.questionsList.map((q, idx) => {
+        const meta = questionMetadataLabel(q);
+        const keyDisplay = humanQuestionAnswerKey(q);
         const imgThumb = safeImageSrc(q.QuestionImageURL)
           ? `<img src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar Soal" style="max-height:70px; border-radius:6px; margin-top:6px; display:block; border:1px solid var(--border);">`
           : '';
@@ -4523,29 +4670,64 @@
           <tr>
             <td><strong>${idx + 1}</strong></td>
             <td>
-              <div style="font-weight:700;">${escapeHtml(q.BankTitle)}</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(q.SubjectName)} • Kls ${escapeHtml(q.ClassLevel)}</div>
+              <div style="font-weight:700;">${escapeHtml(q.BankTitle || '-')}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(q.SubjectName || '-')} • Kls ${escapeHtml(q.ClassLevel || '-')}</div>
             </td>
-            <td><span class="badge badge-blue">${escapeHtml(q.QuestionType)}</span></td>
+            <td><span class="badge badge-blue">${escapeHtml(questionTypeLabel(q.QuestionType))}</span></td>
             <td style="max-width:360px;">
-              <div dir="auto" class="${hasArabicText(q.QuestionText) ? 'arabic-text' : ''}">${formatRichText(q.QuestionText)}</div>
+              <div dir="auto" class="${hasArabicText(q.QuestionText) ? 'arabic-text' : ''}">${formatRichText(q.QuestionText || '')}</div>
               ${imgThumb}
             </td>
-            <td><span class="badge badge-green">${escapeHtml(keyDisplay)}</span></td>
+            <td><span class="badge badge-green" style="white-space:normal;line-height:1.45">${escapeHtml(keyDisplay)}</span></td>
             <td>
-              <div style="font-weight:700;">${escapeHtml(q.TopicName || q.Topic || 'Tanpa topik')}</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">Level ${escapeHtml(q.CognitiveLevel || 'UNSPECIFIED')} • ${escapeHtml(q.Difficulty || 'Sedang')}</div>
-              <div style="font-size:11.5px; color:var(--text-muted);">Skor Maksimal: <strong>${q.QuestionType === 'ESSAY' ? 'Manual' : q.Weight}</strong></div>
+              <div style="font-weight:700;">${escapeHtml(meta.topic)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(meta.level)} • ${escapeHtml(meta.difficulty)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">Skor Maksimal: <strong>${q.QuestionType === 'ESSAY' ? 'Manual' : escapeHtml(q.Weight)}</strong></div>
             </td>
             <td>
-              <button class="btn btn-outline btn-sm" onclick="openQuestionModal('${q.QuestionID}')" title="Edit Soal"><i class="fa-solid fa-pen"></i></button>
-              <button class="btn btn-outline btn-sm" onclick="openMoveQuestionModal('${q.QuestionID}')" title="Pindahkan Bank Soal"><i class="fa-solid fa-right-left"></i></button>
-              <button class="btn btn-danger btn-sm" onclick="confirmDeleteQuestion('${q.QuestionID}')" title="Hapus Soal"><i class="fa-solid fa-trash"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openQuestionPreview('${escapeHtml(q.QuestionID)}')" title="Preview Soal"><i class="fa-solid fa-eye"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openQuestionModal('${escapeHtml(q.QuestionID)}')" title="Edit Soal"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn btn-outline btn-sm" onclick="openMoveQuestionModal('${escapeHtml(q.QuestionID)}')" title="Pindahkan Bank Soal"><i class="fa-solid fa-right-left"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="confirmDeleteQuestion('${escapeHtml(q.QuestionID)}')" title="Hapus Soal"><i class="fa-solid fa-trash"></i></button>
             </td>
-          </tr>
-        `;
+          </tr>`;
       }).join('');
-      renderMathJax(tbody);
+      if (tbody) tbody.innerHTML = rows;
+
+      if (cards) {
+        cards.innerHTML = STATE.questionsList.map((q, idx) => {
+          const meta = questionMetadataLabel(q);
+          const imgThumb = safeImageSrc(q.QuestionImageURL)
+            ? `<img class="question-mobile-thumb" src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar soal ${idx + 1}">` : '';
+          return `
+          <article class="question-mobile-card">
+            <div class="question-mobile-head">
+              <div class="question-mobile-number" aria-label="Soal nomor ${idx + 1}">${idx + 1}</div>
+              <div class="question-mobile-bank">
+                <strong>${escapeHtml(q.BankTitle || '-')}</strong>
+                <span>${escapeHtml(q.SubjectName || '-')} • Kelas ${escapeHtml(q.ClassLevel || '-')}</span>
+              </div>
+              <span class="badge badge-blue">${escapeHtml(questionTypeLabel(q.QuestionType))}</span>
+            </div>
+            <div class="question-mobile-text" dir="auto">${formatRichText(q.QuestionText || '')}</div>
+            ${imgThumb}
+            <div class="question-mobile-key"><span>Kunci jawaban</span>${escapeHtml(humanQuestionAnswerKey(q))}</div>
+            <div class="question-mobile-meta">
+              <div><span>Topik</span><strong>${escapeHtml(meta.topic)}</strong></div>
+              <div><span>Level</span><strong>${escapeHtml(meta.level.replace(/^Level /, ''))}</strong></div>
+              <div><span>Kesulitan</span><strong>${escapeHtml(meta.difficulty)}</strong></div>
+              <div><span>Skor maksimal</span><strong>${q.QuestionType === 'ESSAY' ? 'Manual' : escapeHtml(q.Weight)}</strong></div>
+            </div>
+            <div class="question-mobile-actions">
+              <button type="button" class="btn btn-outline" onclick="openQuestionPreview('${escapeHtml(q.QuestionID)}')"><i class="fa-solid fa-eye"></i> Preview</button>
+              <button type="button" class="btn btn-primary" onclick="openQuestionModal('${escapeHtml(q.QuestionID)}')"><i class="fa-solid fa-pen"></i> Edit</button>
+              <button type="button" class="btn btn-danger" onclick="confirmDeleteQuestion('${escapeHtml(q.QuestionID)}')"><i class="fa-solid fa-trash"></i> Hapus</button>
+            </div>
+          </article>`;
+        }).join('');
+        renderMathJax(cards);
+      }
+      if (tbody) renderMathJax(tbody);
     }
 
     function insertFormatTag(targetId, openTag, closeTag) {
