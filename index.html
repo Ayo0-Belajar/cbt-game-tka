@@ -181,6 +181,18 @@
       padding: 6px;
       background: var(--primary-light);
     }
+    .login-owner-photo {
+      width: 104px;
+      height: 130px;
+      object-fit: cover;
+      object-position: center top;
+      margin: 0 auto 12px;
+      display: block;
+      border-radius: 16px;
+      border: 3px solid var(--primary-light);
+      box-shadow: var(--shadow-sm);
+      background: #1d4ed8;
+    }
     .login-title {
       font-size: 20px;
       font-weight: 800;
@@ -1487,6 +1499,7 @@
   <div id="loginView" class="login-wrapper">
     <div class="login-card">
       <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
+      <img id="loginOwnerPhoto" src="data:image/webp;base64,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" alt="Foto Bang Imam" class="login-owner-photo" width="104" height="130">
       <div id="loginSchoolName" class="login-title">CBT PRO ASYARICHIE</div>
       <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
@@ -14690,11 +14703,16 @@
         aiLanguagePrompt(form.language) +
         'Aturan wajib: bahasa jelas sesuai kelas; hitungan dan kunci harus benar; PG tepat 4 opsi dan 1 kunci; ' +
         'PGK 4 opsi dan minimal 2 kunci; BENAR_SALAH tepat 3 pernyataan dengan PairText BENAR/SALAH; MENJODOHKAN 3-5 pasangan unik; ' +
-        'ESSAY tanpa opsi dan pembahasan berisi pedoman jawaban. Jangan menyebut "soal sebelumnya". Opsi tidak boleh duplikat atau sama-sama benar. ' +
-        'Stimulus berkelompok memakai StimulusGroupID sama dan StimulusText sama. imageSpec hanya data, bukan URL: ' +
-        '{"type":"bar","title":"...","labels":["Senin"],"values":[12]} atau table rows array, numberline min/max/step, ' +
-        'fraction numerator/denominator, rectangle length/width/unit, square side/unit, triangle base/height/unit, circle radius/unit, ' +
-        'coordinate points [{"x":2,"y":3,"label":"A"}]. Angka diagram harus konsisten dengan soal dan kunci. ' +
+        'ESSAY tanpa opsi dan pembahasan berisi pedoman jawaban. Jangan menyebut \"soal sebelumnya\". ' +
+        'WAJIB periksa sebelum menjawab: semua OptionText harus unik setelah normalisasi teks dan nilai (contoh \"1,00 kg\", \"1.00 kg\", dan \"1 kg\" dianggap duplikat; \"1/2\" dan \"0,5\" juga duplikat), tidak boleh ada dua opsi yang sama-sama benar, ' +
+        'AnswerKeyRaw harus persis label opsi yang IsCorrect=true (PG tepat satu, PGK semua label kunci), dan Discussion harus menyebut kunci yang sama. ' +
+        'Stimulus berkelompok memakai StimulusGroupID sama dan StimulusText sama. imageSpec hanya data, bukan URL. ' +
+        'SKEMA imageSpec WAJIB: {\"type\":\"bar\",\"title\":\"...\",\"labels\":[\"Senin\",\"Selasa\"],\"values\":[12,18]}. ' +
+        'labels WAJIB array string dan values WAJIB array number JSON murni (tanpa tanda kutip, tanpa %, tanpa pecahan string, tanpa satuan), jumlah labels dan values harus sama. ' +
+        'Untuk diagram lingkaran pakai type \"pie\" dengan labels/values yang sama; untuk pecahan pakai fraction_circle/fraction_rect dengan numerator dan denominator number JSON. ' +
+        'Bentuk lain: table rows array, numberline min/max/step number, rectangle length/width/unit, square side/unit, triangle base/height/unit, circle radius/unit, ' +
+        'coordinate points [{\"x\":2,\"y\":3,\"label\":\"A\"}] dengan x/y number JSON. Semua angka diagram harus konsisten dengan stimulus, soal, opsi, dan kunci; ' +
+        'soal yang diminta bergambar tidak boleh imageSpec null dan stimulus tidak boleh menyebut diagram yang tidak disertakan. ' +
         'Balas HANYA JSON valid berbentuk {"questions":[...]}. Setiap soal: QuestionType, Topic, CognitiveLevel, Difficulty, Weight, ' +
         'StimulusGroupID, StimulusText, QuestionText, Options[{OptionLabel,OptionText,PairText,IsCorrect}], AnswerKeyRaw, Discussion, imageSpec (objek atau null).';
     }
@@ -14768,12 +14786,44 @@
         Discussion: String(raw.Discussion || '').trim(),
         ScoringMode: 'PARTIAL', errors: [], isValid: false,
         OutputLanguage: AI_LANGUAGES[languageCode] ? languageCode : aiSelectedLanguage(),
-        imageSpec: (raw.imageSpec && typeof raw.imageSpec === 'object') ? raw.imageSpec : null,
+        imageSpec: null,
+        diagramRequested: false,
+        diagramRawSpec: null,
+        diagramDraft: null,
+        diagramError: '',
         aiWarnings: []
       };
-      if (item.imageSpec) {
-        try { item.QuestionImageURL = aiRenderDiagram(item.imageSpec); }
-        catch (e) { item.aiWarnings.push('Diagram AI tidak valid: ' + e.message); item.imageSpec = null; }
+      let rawSpec = raw.imageSpec ?? raw.image_spec ?? raw.diagram ?? raw.chart ?? raw.imageSpecification ?? null;
+      if (typeof rawSpec === 'string') {
+        try { rawSpec = JSON.parse(rawSpec); } catch (e) { rawSpec = { type: '', title: '', _rawText: rawSpec }; }
+      }
+      const mentionsDiagram = /\b(diagram|grafik|chart|pie chart)\b/i.test(item.StimulusText + ' ' + item.QuestionText);
+      item.diagramRequested = Boolean(rawSpec) || mentionsDiagram;
+      if (rawSpec && typeof rawSpec === 'object') {
+        item.diagramRawSpec = rawSpec;
+        try {
+          const canonicalSpec = aiDiagramValidateSpec(rawSpec);
+          item.QuestionImageURL = aiRenderDiagram(canonicalSpec);
+          item.imageSpec = canonicalSpec;
+          item.diagramDraft = aiDiagramNormalizeSpec(canonicalSpec);
+          if (JSON.stringify(rawSpec) !== JSON.stringify(canonicalSpec)) {
+            item.aiWarnings.push('Data diagram AI diperbaiki otomatis oleh CBT (misalnya nilai string/pecahan/persen diubah menjadi angka) dan gambar berhasil dibuat. Tetap periksa label, angka, dan kunci.');
+          }
+        } catch (e) {
+          item.imageSpec = null;
+          item.QuestionImageURL = '';
+          try { item.diagramDraft = aiDiagramNormalizeSpec(rawSpec); }
+          catch (draftError) {
+            const fallbackType = /lingkaran|pie/i.test(item.StimulusText + ' ' + item.QuestionText) ? 'pie' : 'bar';
+            item.diagramDraft = aiDiagramNormalizeSpec(Object.assign({}, rawSpec, { type: fallbackType }));
+          }
+          item.diagramError = 'Diagram yang diminta belum bisa digambar: ' + e.message +
+            ' Perbaiki label/nilai pada form Diagram CBT lalu tekan Gambar Ulang Diagram, upload gambar sendiri, atau tekan Perbaiki dengan AI. Soal ini belum bisa disimpan sebagai soal bergambar tanpa gambar.';
+        }
+      } else if (item.diagramRequested) {
+        item.diagramError = 'Stimulus/soal menyebut diagram, tetapi AI tidak menyertakan data diagram. Buat diagram dari form Diagram CBT, upload gambar sendiri, atau tekan Perbaiki dengan AI. Soal ini belum bisa disimpan tanpa gambar.';
+        const fallbackType = /lingkaran|pie/i.test(item.StimulusText + ' ' + item.QuestionText) ? 'pie' : 'bar';
+        item.diagramDraft = aiDiagramDefaultSpec(fallbackType, { title: item.Topic || 'Diagram', labels: ['A', 'B'], values: ['', ''] });
       }
       return item;
     }
@@ -14782,7 +14832,9 @@
       AIQ.items.forEach((item, idx) => {
         item.Number = idx + 1;
         item.errors = [];
+        const keyMismatch = aiAnswerKeyMismatch(item);
         validateImportedQuestion(item);
+        if (keyMismatch) item.errors.push(keyMismatch);
         const add = m => { if (!item.errors.includes(m)) item.errors.push(m); };
         if (!item.Topic) add('Topik wajib diisi.');
         if (!/^C[1-6]$/.test(item.CognitiveLevel)) add('Level kognitif harus C1 sampai C6.');
@@ -14797,8 +14849,17 @@
           } catch (e) { add('Data diagram belum valid: ' + e.message); }
         }
         if (item.QuestionType === 'PGK' && item.Options.filter(o => o.IsCorrect).length < 2) add('PGK minimal 2 kunci benar.');
-        const optTexts = item.Options.map(o => o.OptionText.toLowerCase().replace(/\s+/g, ' ')).filter(Boolean);
-        if (new Set(optTexts).size !== optTexts.length) add('Ada opsi/pernyataan yang isinya duplikat.');
+        const optTexts = item.Options.map(o => aiOptionCanonical(o.OptionText)).filter(Boolean);
+        if (new Set(optTexts).size !== optTexts.length) add('Ada opsi/pernyataan yang isinya duplikat (termasuk nilai yang sama setelah normalisasi, misalnya 1,00 kg = 1 kg). Ubah salah satu opsi atau tekan Perbaiki dengan AI.');
+        if (item.QuestionType === 'MENJODOHKAN') {
+          const pairTexts = item.Options.map(o => aiOptionCanonical(o.PairText)).filter(Boolean);
+          if (new Set(pairTexts).size !== pairTexts.length) add('Ada pasangan menjodohkan yang isinya duplikat. Ubah salah satu pasangan atau tekan Perbaiki dengan AI.');
+        }
+        if (item.diagramRequested && !item.QuestionImageURL) {
+          add(item.diagramError || 'Diagram yang diminta belum berhasil digambar. Perbaiki form Diagram CBT, upload gambar sendiri, atau tekan Perbaiki dengan AI sebelum menyimpan.');
+        } else if (item.diagramError && item.QuestionImageURL) {
+          item.diagramError = '';
+        }
         if (/soal sebelumnya/i.test(item.QuestionText + ' ' + item.StimulusText)) add('Soal tidak boleh menyebut "soal sebelumnya".');
         const langCode = aiItemLanguage(item);
         const mainText = [item.StimulusText, item.QuestionText].concat(item.Options.map(o => o.OptionText + ' ' + o.PairText)).join(' ');
@@ -14847,6 +14908,17 @@
         const rawList = await aiCallGemini(aiPromptSpec(counts, null, languageCode));
         AIQ.items = rawList.map((raw, i) => aiNormalizeItem(raw, i, languageCode));
         inheritStimulusGroupText(AIQ.items);
+        const requestedImages = Math.max(0, parseInt(aiEl('aiImageCount').value, 10) || 0);
+        let markedImages = AIQ.items.filter(q => q.diagramRequested).length;
+        for (const q of AIQ.items) {
+          if (markedImages >= requestedImages) break;
+          if (!q.diagramRequested) {
+            q.diagramRequested = true;
+            q.diagramError = 'Soal ini termasuk jumlah soal bergambar yang diminta, tetapi AI tidak menyertakan diagram. Buat diagram dari form Diagram CBT, upload gambar sendiri, atau tekan Perbaiki dengan AI. Soal ini belum bisa disimpan tanpa gambar.';
+            q.diagramDraft = aiDiagramDefaultSpec('bar', { title: q.Topic || 'Diagram', labels: ['A', 'B'], values: ['', ''] });
+            markedImages++;
+          }
+        }
         aiValidateAll();
         const got = {};
         AIQ.items.forEach(q => { got[q.QuestionType] = (got[q.QuestionType] || 0) + 1; });
@@ -15004,13 +15076,20 @@
       if (!file) return;
       try {
         const result = await compressImageUpload(file, oi < 0 ? IMAGE_UPLOAD_LIMITS.question : IMAGE_UPLOAD_LIMITS.option);
-        if (oi < 0) { AIQ.items[idx].QuestionImageURL = result.dataUrl; AIQ.items[idx].imageSpec = null; AIQ.items[idx].diagramDraft = null; AIQ.items[idx].diagramJsonText = null; AIQ.items[idx].diagramError = ''; }
+        if (oi < 0) { AIQ.items[idx].QuestionImageURL = result.dataUrl; AIQ.items[idx].imageSpec = null; AIQ.items[idx].diagramDraft = null; AIQ.items[idx].diagramJsonText = null; AIQ.items[idx].diagramError = ''; AIQ.items[idx].aiWarnings = []; }
         else AIQ.items[idx].Options[oi].OptionImageURL = result.dataUrl;
         aiValidateAll(); aiRenderResults();
         showToast('Gambar siap disimpan (' + Math.round(result.bytes / 1024) + ' KB).', 'success');
       } catch (e) { showToast(e.message, 'error'); }
     }
-    function aiRemoveQuestionImage(idx) { AIQ.items[idx].QuestionImageURL = ''; AIQ.items[idx].imageSpec = null; AIQ.items[idx].diagramDraft = null; AIQ.items[idx].diagramJsonText = null; AIQ.items[idx].diagramError = ''; aiValidateAll(); aiRenderResults(); }
+    function aiRemoveQuestionImage(idx) {
+      const q = AIQ.items[idx];
+      q.QuestionImageURL = ''; q.imageSpec = null; q.diagramDraft = null; q.diagramJsonText = null;
+      q.diagramError = q.diagramRequested
+        ? 'Gambar soal dihapus, padahal soal ini diminta bergambar. Buat/upload gambar lagi, tekan Perbaiki dengan AI, atau nyatakan soal ini tanpa diagram pada form Diagram CBT.'
+        : '';
+      aiValidateAll(); aiRenderResults();
+    }
     function aiRemoveOptionImage(idx, oi) { AIQ.items[idx].Options[oi].OptionImageURL = ''; aiValidateAll(); aiRenderResults(); }
     /* --- Editor diagram ramah guru (JSON hanya di Lanjutan) --- */
     const AI_DIAGRAM_TYPE_LABELS = {
@@ -15065,52 +15144,233 @@
       });
       return base;
     }
-    function aiDiagramParseNumber(value) {
-      if (typeof value === 'number') return value;
-      const text = String(value ?? '').trim().replace(/\s+/g, '').replace(',', '.');
-      return text === '' ? NaN : Number(text);
+    function aiNormalizeDigits(text) {
+      const arabicIndic = '٠١٢٣٤٥٦٧٨٩', easternArabic = '۰۱۲۳۴۵۶۷۸۹';
+      return String(text ?? '')
+        .replace(/[٠-٩]/g, ch => String(arabicIndic.indexOf(ch)))
+        .replace(/[۰-۹]/g, ch => String(easternArabic.indexOf(ch)))
+        .replace(/[−–—]/g, '-')
+        .replace(/½/g, '1/2').replace(/¼/g, '1/4').replace(/¾/g, '3/4')
+        .replace(/⅓/g, '1/3').replace(/⅔/g, '2/3').replace(/⅛/g, '1/8');
     }
-    function aiDiagramDefaultSpec(type, previous) {
+    function aiDiagramParseNumber(value) {
+      if (typeof value === 'number') return Number.isFinite(value) ? value : NaN;
+      if (value && typeof value === 'object') {
+        if (Array.isArray(value)) return value.length === 1 ? aiDiagramParseNumber(value[0]) : NaN;
+        if (value.numerator !== undefined || value.pembilang !== undefined) {
+          const num = aiDiagramParseNumber(value.numerator ?? value.pembilang);
+          const den = aiDiagramParseNumber(value.denominator ?? value.penyebut);
+          return Number.isFinite(num) && Number.isFinite(den) && den !== 0 ? num / den : NaN;
+        }
+        for (const key of ['value','amount','count','total','quantity','percentage','percent','fraction','nilai','jumlah','persentase','pecahan','y','x']) {
+          if (value[key] !== undefined) return aiDiagramParseNumber(value[key]);
+        }
+        return NaN;
+      }
+      let text = aiNormalizeDigits(value).trim().toLowerCase()
+        .replace(/^(rp\.?|idr)\s*/i, '')
+        .replace(/\s+/g, ' ');
+      if (!text) return NaN;
+      let percent = false;
+      if (/%$/.test(text) || /\bpersen$/.test(text)) {
+        percent = true;
+        text = text.replace(/\s*(%|persen)$/, '').trim();
+      }
+      // Satuan sederhana di belakang angka tidak ambigu: "12 kg", "14 cm", "30 siswa".
+      text = text.replace(/^([+-]?[\d.,\/ ]+?)\s*(kg|g|gram|mg|km|m|cm|mm|liter|l|ml|siswa|orang|buah|buku|butir|lembar|poin|titik|derajat|°)$/i, '$1').trim();
+      const mixed = text.match(/^([+-]?\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+      if (mixed) {
+        const whole = Number(mixed[1]), num = Number(mixed[2]), den = Number(mixed[3]);
+        if (!den) return NaN;
+        const result = Math.abs(whole) + num / den;
+        return whole < 0 ? -result : result;
+      }
+      const fraction = text.match(/^([+-]?\d+(?:[.,]\d+)?)\s*\/\s*([+-]?\d+(?:[.,]\d+)?)$/);
+      if (fraction) {
+        const num = aiDiagramParseNumber(fraction[1]), den = aiDiagramParseNumber(fraction[2]);
+        return Number.isFinite(num) && Number.isFinite(den) && den !== 0 ? num / den : NaN;
+      }
+      text = text.replace(/\s/g, '');
+      // Format Indonesia: 1.250,5 = ribuan + desimal koma; 1,25 = desimal koma; 1.25 = desimal titik.
+      if (/^[+-]?\d{1,3}(\.\d{3})+(,\d+)?$/.test(text)) text = text.replace(/\./g, '').replace(',', '.');
+      else if (/^[+-]?\d+,\d+$/.test(text)) text = text.replace(',', '.');
+      if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(text)) return NaN;
+      const result = Number(text);
+      // Untuk diagram, "25%" dipertahankan sebagai 25 poin persen agar label/skala terbaca guru.
+      return Number.isFinite(result) ? result : NaN;
+    }
+    function aiOptionCanonical(value) {
+      let text = aiNormalizeDigits(value).toLowerCase()
+        .replace(/\bkilogram\b/g, 'kg').replace(/\bgram\b/g, 'g')
+        .replace(/\bsentimeter\b/g, 'cm').replace(/\bmeter\b/g, 'm')
+        .replace(/\bliter\b/g, 'l');
+      text = text.replace(/[+-]?\d+\s+\d+\s*\/\s*\d+|[+-]?\d+\s*\/\s*\d+|[+-]?\d+(?:[.,]\d+)?\s*%|[+-]?\d{1,3}(?:\.\d{3})+(?:,\d+)?|[+-]?\d+(?:[.,]\d+)?/g, token => {
+        const isPercent = /%$/.test(token.trim());
+        let n = aiDiagramParseNumber(token);
+        if (!Number.isFinite(n)) return token;
+        if (isPercent) n = n / 100;
+        return '#' + String(Math.round(n * 1000000000) / 1000000000) + '#';
+      });
+      return text
+        .replace(/[^a-z0-9#\u0600-\u06ff\uA980-\uA9DF]+/g, ' ')
+        .replace(/(#\s+)([a-z])/g, '#$2')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function aiAnswerKeyMismatch(item) {
+      if (!['PG','PGK'].includes(item.QuestionType)) return '';
+      const answerLabels = Array.from(new Set(String(item.AnswerKeyRaw || '').toUpperCase().match(/[A-E]/g) || [])).sort();
+      const correctLabels = item.Options.filter(o => o.IsCorrect).map(o => String(o.OptionLabel || '').toUpperCase()).sort();
+      if (!answerLabels.length) return 'AnswerKeyRaw kosong. Isi label kunci yang sama dengan opsi bertanda Kunci benar.';
+      if (answerLabels.join(',') !== correctLabels.join(',')) {
+        return 'Kunci tidak cocok: AnswerKeyRaw=' + answerLabels.join(', ') +
+          ', tetapi opsi bertanda Kunci benar=' + (correctLabels.join(', ') || '(tidak ada)') +
+          '. Samakan kunci atau tekan Perbaiki dengan AI.';
+      }
+      if (item.QuestionType === 'PG' && answerLabels.length !== 1) return 'PG harus tepat satu kunci pada AnswerKeyRaw dan tanda Kunci benar.';
+      if (item.QuestionType === 'PGK' && answerLabels.length < 2) return 'PGK minimal dua kunci pada AnswerKeyRaw dan tanda Kunci benar.';
+      return '';
+    }
+    function aiDiagramTypeAlias(value) {
+      const raw = String(value || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+      const aliases = {
+        bar_chart:'bar', column:'bar', column_chart:'bar', diagram_batang:'bar', batang:'bar',
+        line_chart:'line', diagram_garis:'line', garis:'line',
+        pie_chart:'pie', circle_chart:'pie', diagram_lingkaran:'pie', lingkaran_data:'pie',
+        tabel:'table', number_line:'numberline', garis_bilangan:'numberline',
+        fraction:'fraction_circle', pecahan:'fraction_circle', pecahan_lingkaran:'fraction_circle',
+        pecahan_persegi_panjang:'fraction_rect', persegi_panjang:'rectangle', segitiga:'triangle',
+        lingkaran:'circle', koordinat:'coordinate', denah_koordinat:'coordinate'
+      };
+      return aliases[raw] || raw;
+    }
+    function aiDiagramLabelText(value) {
+      if (value && typeof value === 'object' && !Array.isArray(value)) {
+        return String(value.label ?? value.name ?? value.category ?? value.title ?? value.keterangan ?? value.nama ?? '').trim();
+      }
+      return String(value ?? '').trim();
+    }
+    function aiDiagramExtractSeries(spec) {
+      const source = spec && typeof spec === 'object' ? spec : {};
+      let labels = source.labels ?? source.categories ?? source.names ?? source.xLabels ?? source.kategori ?? source.nama;
+      let values = source.values ?? source.dataValues ?? source.amounts ?? source.counts ?? source.percentages ?? source.percents ?? source.fractions ?? source.yValues ?? source.nilai ?? source.jumlah ?? source.persentase;
+      const data = source.data ?? source.series ?? source.items ?? source.dataset ?? source.chartData;
+      if ((labels === undefined || values === undefined) && data !== undefined) {
+        if (Array.isArray(data)) {
+          if (data.length && data.every(row => Array.isArray(row))) {
+            if (labels === undefined) labels = data.map(row => row[0]);
+            if (values === undefined) values = data.map(row => row[1]);
+          } else if (data.length && data.every(row => row && typeof row === 'object')) {
+            if (labels === undefined) labels = data.map(row => aiDiagramLabelText(row));
+            if (values === undefined) values = data.map(row => row.value ?? row.amount ?? row.count ?? row.total ?? row.percentage ?? row.percent ?? row.fraction ?? row.nilai ?? row.jumlah ?? row.persentase ?? row.y);
+          } else if (values === undefined) {
+            values = data;
+          }
+        } else if (data && typeof data === 'object') {
+          if (labels === undefined) labels = Object.keys(data);
+          if (values === undefined) values = Object.values(data);
+        }
+      }
+      if (labels && typeof labels === 'object' && !Array.isArray(labels)) {
+        if (values === undefined) values = Object.values(labels);
+        labels = Object.keys(labels);
+      }
+      if (values && typeof values === 'object' && !Array.isArray(values)) {
+        if (labels === undefined) labels = Object.keys(values);
+        values = Object.values(values);
+      }
+      labels = Array.isArray(labels) ? labels.slice(0, 12).map(aiDiagramLabelText) : [];
+      values = Array.isArray(values) ? values.slice(0, 12).map(v => {
+        const n = aiDiagramParseNumber(v);
+        return Number.isFinite(n) ? n : v;
+      }) : [];
+      return { labels, values };
+    }
+    function aiDiagramDefaultSpec(type, previous, fillDefaults) {
       const prev = previous && typeof previous === 'object' ? previous : {};
-      const spec = { type: AI_DIAGRAM_TYPES.includes(type) ? type : 'bar', title: String(prev.title || '') };
+      const canonicalType = aiDiagramTypeAlias(type);
+      const spec = {
+        type: AI_DIAGRAM_TYPES.includes(canonicalType) ? canonicalType : 'bar',
+        title: String(prev.title ?? prev.judul ?? prev.name ?? '')
+      };
+      const fill = Boolean(fillDefaults);
       if (['bar','line','pie'].includes(spec.type)) {
-        spec.labels = Array.isArray(prev.labels) && prev.labels.length ? prev.labels.slice(0, 12).map(String) : ['A','B'];
-        spec.values = spec.labels.map((_, i) => Array.isArray(prev.values) && prev.values[i] !== undefined ? prev.values[i] : (i === 0 ? 3 : 5));
+        const series = aiDiagramExtractSeries(prev);
+        spec.labels = series.labels;
+        spec.values = series.values;
+        if (fill && !spec.labels.length && !spec.values.length) {
+          spec.labels = ['A','B']; spec.values = [3,5];
+        }
+        const length = Math.max(spec.labels.length, spec.values.length);
+        spec.labels = Array.from({ length }, (_, i) => spec.labels[i] ?? '');
+        spec.values = Array.from({ length }, (_, i) => spec.values[i] ?? '');
       } else if (spec.type === 'table') {
-        spec.rows = Array.isArray(prev.rows) && prev.rows.length
-          ? prev.rows.slice(0, 10).map(r => (Array.isArray(r) ? r : [r]).slice(0, 6).map(String))
-          : [['Keterangan','Nilai'],['A','3'],['B','5']];
-        const cols = Math.max(...spec.rows.map(r => r.length));
-        spec.rows = spec.rows.map(r => Array.from({ length: cols }, (_, i) => r[i] || ''));
+        const rawRows = prev.rows ?? prev.data ?? prev.tabel;
+        spec.rows = Array.isArray(rawRows) && rawRows.length
+          ? rawRows.slice(0, 10).map(r => {
+              const cells = Array.isArray(r) ? r : (r && typeof r === 'object' ? Object.values(r) : [r]);
+              return cells.slice(0, 6).map(cell => String(cell ?? ''));
+            })
+          : (fill ? [['Keterangan','Nilai'],['A','3'],['B','5']] : []);
+        if (spec.rows.length) {
+          const cols = Math.max(...spec.rows.map(r => r.length));
+          spec.rows = spec.rows.map(r => Array.from({ length: cols }, (_, i) => r[i] || ''));
+        }
       } else if (spec.type === 'numberline') {
-        spec.min = prev.min ?? 0; spec.max = prev.max ?? 10; spec.step = prev.step ?? 1;
-        spec.points = Array.isArray(prev.points) && prev.points.length
-          ? prev.points.slice(0, 8).map(p => ({ x: p.x ?? p.value ?? 0, label: String(p.label || '') }))
-          : [{ x: 2, label: 'A' }];
+        spec.min = prev.min ?? prev.minimum ?? prev.nilaiTerkecil ?? (fill ? 0 : '');
+        spec.max = prev.max ?? prev.maximum ?? prev.nilaiTerbesar ?? (fill ? 10 : '');
+        spec.step = prev.step ?? prev.interval ?? prev.jarak ?? (fill ? 1 : '');
+        const rawPoints = prev.points ?? prev.marks ?? prev.tanda ?? prev.data;
+        spec.points = Array.isArray(rawPoints) && rawPoints.length
+          ? rawPoints.slice(0, 8).map(p => Array.isArray(p)
+              ? { x: p[0] ?? '', label: String(p[1] ?? '') }
+              : { x: p.x ?? p.value ?? p.nilai ?? '', label: aiDiagramLabelText(p) })
+          : (fill ? [{ x: 2, label: 'A' }] : []);
       } else if (spec.type === 'fraction_circle' || spec.type === 'fraction_rect') {
-        spec.numerator = prev.numerator ?? 3; spec.denominator = prev.denominator ?? 4;
+        let numerator = prev.numerator ?? prev.pembilang;
+        let denominator = prev.denominator ?? prev.penyebut;
+        const fractionValue = prev.fraction ?? prev.pecahan ?? prev.value;
+        if ((numerator === undefined || denominator === undefined) && typeof fractionValue === 'string') {
+          const match = aiNormalizeDigits(fractionValue).trim().match(/^(\d+)\s*\/\s*(\d+)$/);
+          if (match) { numerator = Number(match[1]); denominator = Number(match[2]); }
+        } else if ((numerator === undefined || denominator === undefined) && fractionValue && typeof fractionValue === 'object') {
+          numerator = fractionValue.numerator ?? fractionValue.pembilang;
+          denominator = fractionValue.denominator ?? fractionValue.penyebut;
+        }
+        spec.numerator = numerator ?? (fill ? 3 : '');
+        spec.denominator = denominator ?? (fill ? 4 : '');
       } else if (spec.type === 'rectangle') {
-        spec.length = prev.length ?? 14; spec.width = prev.width ?? 9; spec.unit = String(prev.unit || 'cm');
+        spec.length = prev.length ?? prev.panjang ?? (fill ? 14 : '');
+        spec.width = prev.width ?? prev.lebar ?? (fill ? 9 : '');
+        spec.unit = String(prev.unit ?? prev.satuan ?? 'cm');
       } else if (spec.type === 'square') {
-        spec.side = prev.side ?? prev.length ?? 8; spec.unit = String(prev.unit || 'cm');
+        spec.side = prev.side ?? prev.length ?? prev.sisi ?? prev.panjang ?? (fill ? 8 : '');
+        spec.unit = String(prev.unit ?? prev.satuan ?? 'cm');
       } else if (spec.type === 'triangle') {
-        spec.base = prev.base ?? prev.length ?? 10; spec.height = prev.height ?? prev.width ?? 6; spec.unit = String(prev.unit || 'cm');
+        spec.base = prev.base ?? prev.length ?? prev.alas ?? (fill ? 10 : '');
+        spec.height = prev.height ?? prev.width ?? prev.tinggi ?? (fill ? 6 : '');
+        spec.unit = String(prev.unit ?? prev.satuan ?? 'cm');
       } else if (spec.type === 'circle') {
-        spec.radius = prev.radius ?? 7; spec.unit = String(prev.unit || 'cm');
+        spec.radius = prev.radius ?? prev.jariJari ?? prev['jari-jari'] ?? (fill ? 7 : '');
+        spec.unit = String(prev.unit ?? prev.satuan ?? 'cm');
       } else if (spec.type === 'coordinate') {
-        spec.points = Array.isArray(prev.points) && prev.points.length
-          ? prev.points.slice(0, 12).map(p => ({ x: p.x ?? p.value ?? 0, y: p.y ?? 0, label: String(p.label || '') }))
-          : [{ x: 2, y: 3, label: 'A' }];
+        const rawPoints = prev.points ?? prev.titik ?? prev.data;
+        spec.points = Array.isArray(rawPoints) && rawPoints.length
+          ? rawPoints.slice(0, 12).map(p => Array.isArray(p)
+              ? { x: p[0] ?? '', y: p[1] ?? '', label: String(p[2] ?? '') }
+              : { x: p.x ?? '', y: p.y ?? '', label: aiDiagramLabelText(p) })
+          : (fill ? [{ x: 2, y: 3, label: 'A' }] : []);
       }
       return spec;
     }
     function aiDiagramNormalizeSpec(spec) {
       if (!spec || typeof spec !== 'object' || Array.isArray(spec)) throw new Error('data diagram harus berupa objek.');
-      const type = String(spec.type || '').toLowerCase();
+      const type = aiDiagramTypeAlias(spec.type ?? spec.jenis ?? spec.kind);
       if (!AI_DIAGRAM_TYPES.includes(type)) throw new Error('jenis diagram "' + (type || '(kosong)') + '" tidak didukung.');
-      const normalized = aiDiagramDefaultSpec(type, spec);
+      const normalized = aiDiagramDefaultSpec(type, spec, false);
+      const aliasKeys = new Set(['jenis','kind','judul','name','categories','names','xLabels','kategori','nama','dataValues','amounts','counts','percentages','percents','fractions','yValues','nilai','jumlah','persentase','data','series','items','dataset','chartData','tabel','minimum','maximum','nilaiTerkecil','nilaiTerbesar','interval','jarak','marks','tanda','pembilang','penyebut','fraction','pecahan','value','panjang','lebar','sisi','alas','tinggi','jariJari','jari-jari','satuan','titik']);
       const known = new Set(['type','title','labels','values','rows','points','min','max','step','numerator','denominator','length','width','side','base','height','radius','unit']);
-      Object.keys(spec).forEach(k => { if (!known.has(k)) normalized[k] = spec[k]; });
+      Object.keys(spec).forEach(k => { if (!known.has(k) && !aliasKeys.has(k)) normalized[k] = spec[k]; });
       return normalized;
     }
     function aiDiagramValidateSpec(spec) {
@@ -15121,7 +15381,7 @@
         return n;
       };
       if (['bar','line','pie'].includes(s.type)) {
-        if (!s.labels.length) throw new Error('minimal ada satu baris label dan nilai.');
+        if (!s.labels.length || s.labels.length !== s.values.length) throw new Error('label dan nilai diagram harus sama banyak dan tidak boleh kosong.');
         s.labels.forEach((label, i) => { if (!String(label).trim()) throw new Error('label baris ' + (i + 1) + ' belum diisi.'); });
         const values = s.values.map((v, i) => needNumber(v, 'nilai baris ' + (i + 1)));
         if (values.some(v => v < 0)) throw new Error('nilai diagram tidak boleh negatif.');
@@ -15177,7 +15437,10 @@
       if (!draft) {
         return '<div class="ai-diagram-editor"><h4><i class="fa-solid fa-chart-column"></i> ' + escapeHtml(t.heading) + '</h4>' +
           '<p class="ai-diagram-help">' + escapeHtml(t.createHelp) + '</p>' +
-          '<button type="button" class="btn btn-outline" onclick="aiDiagramStart(' + idx + ')"><i class="fa-solid fa-plus"></i> ' + escapeHtml(t.create) + '</button></div>';
+          (q.diagramError ? '<div class="ai-diagram-error" role="alert">' + escapeHtml(q.diagramError) + '</div>' : '') +
+          '<div class="ai-actions"><button type="button" class="btn btn-outline" onclick="aiDiagramStart(' + idx + ')"><i class="fa-solid fa-plus"></i> ' + escapeHtml(t.create) + '</button>' +
+          (q.diagramRequested && !q.QuestionImageURL ? '<button type="button" class="btn btn-outline" onclick="aiDiagramRemove(' + idx + ')">Soal Ini Tanpa Diagram</button>' : '') +
+          '</div></div>';
       }
       const typeOptions = AI_DIAGRAM_TYPES.map(type =>
         '<option value="' + type + '"' + (draft.type === type ? ' selected' : '') + '>' + escapeHtml(aiDiagramTypeLabel(q, type)) + '</option>').join('');
@@ -15264,7 +15527,7 @@
       if (!root) return aiDiagramNormalizeSpec(previous);
       const typeEl = root.querySelector('[data-dg-type]');
       const type = typeEl ? typeEl.value : previous.type;
-      const spec = aiDiagramDefaultSpec(type, previous.type === type ? previous : { title: previous.title });
+      const spec = aiDiagramDefaultSpec(type, previous.type === type ? previous : { title: previous.title }, true);
       const titleEl = root.querySelector('[data-dg-title]');
       spec.title = titleEl ? titleEl.value : '';
       const all = selector => Array.from(root.querySelectorAll(selector));
@@ -15315,15 +15578,17 @@
     }
     function aiDiagramStart(idx) {
       const q = AIQ.items[idx];
-      q.diagramDraft = aiDiagramDefaultSpec('bar', { title:'Data', labels:['A','B'], values:[3,5] });
-      q.diagramError = ''; q.diagramAdvancedOpen = false;
+      q.diagramDraft = aiDiagramDefaultSpec('bar', { title:'Data', labels:['A','B'], values:[3,5] }, true);
+      q.diagramRequested = true;
+      q.diagramError = q.QuestionImageURL ? '' : 'Diagram baru dibuat sebagai draf. Tekan Gambar Ulang Diagram agar gambar soal terbentuk sebelum menyimpan.';
+      q.diagramAdvancedOpen = false;
       aiDiagramSyncJson(idx);
       aiValidateAll(); aiRenderResults();
     }
     function aiDiagramTypeChanged(idx, type) {
       const q = AIQ.items[idx];
       const current = aiDiagramCollectForm(idx);
-      q.diagramDraft = aiDiagramDefaultSpec(type, current);
+      q.diagramDraft = aiDiagramDefaultSpec(type, current, true);
       q.diagramError = '';
       aiDiagramSyncJson(idx);
       aiValidateAll(); aiRenderResults();
@@ -15386,6 +15651,7 @@
       const q = AIQ.items[idx];
       if (q.imageSpec) q.QuestionImageURL = '';
       q.imageSpec = null; q.diagramDraft = null; q.diagramJsonText = null;
+      q.diagramRequested = false; q.diagramRawSpec = null; q.aiWarnings = [];
       q.diagramJsonDirty = false; q.diagramAdvancedOpen = false; q.diagramError = '';
       aiValidateAll(); aiRenderResults();
     }
@@ -15435,10 +15701,24 @@
       AIQ.busy = true; showLoading('Gemini memperbaiki soal ' + (idx + 1) + '...');
       try {
         const languageCode = aiItemLanguage(old);
-        const prompt = aiPromptSpec(null, old.QuestionType, languageCode) + '\nPerbaiki soal berikut, pertahankan jenis dan topik, buat kunci tidak ambigu:\n' +
-          JSON.stringify({ QuestionText: old.QuestionText, Options: old.Options, AnswerKeyRaw: old.AnswerKeyRaw, Discussion: old.Discussion, imageSpec: old.imageSpec });
+        const problems = (old.errors || []).concat(old.aiWarnings || [], old.diagramError ? [old.diagramError] : []);
+        const prompt = aiPromptSpec(null, old.QuestionType, languageCode) +
+          '\nPerbaiki soal berikut, pertahankan jenis dan topik, buat kunci tidak ambigu. ' +
+          'WAJIB selesaikan masalah ini: ' + (problems.join(' | ') || 'periksa duplikat opsi, kunci, dan diagram') + '. ' +
+          'Semua OptionText harus unik setelah normalisasi nilai/teks, AnswerKeyRaw harus sama persis dengan label IsCorrect=true, dan ' +
+          (old.diagramRequested
+            ? 'soal ini WAJIB bergambar: sertakan imageSpec valid dengan labels array string dan values array number JSON murni (bukan string/persen/pecahan string), konsisten dengan stimulus dan kunci. '
+            : 'sertakan imageSpec hanya bila stimulus menyebut diagram. ') +
+          '\nSoal lama:\n' +
+          JSON.stringify({ StimulusGroupID: old.StimulusGroupID, StimulusText: old.StimulusText, QuestionText: old.QuestionText, Options: old.Options, AnswerKeyRaw: old.AnswerKeyRaw, Discussion: old.Discussion, imageSpec: old.imageSpec || old.diagramRawSpec || old.diagramDraft || null });
         const list = await aiCallGemini(prompt);
-        AIQ.items[idx] = aiNormalizeItem(list[0], idx, languageCode);
+        const repaired = aiNormalizeItem(list[0], idx, languageCode);
+        if (old.diagramRequested && !repaired.diagramRequested) {
+          repaired.diagramRequested = true;
+          repaired.diagramError = 'Perbaikan AI belum menyertakan diagram yang diminta. Buat diagram dari form Diagram CBT, upload gambar sendiri, atau tekan Perbaiki dengan AI lagi. Soal ini belum bisa disimpan tanpa gambar.';
+          repaired.diagramDraft = aiDiagramDefaultSpec('bar', { title: repaired.Topic || 'Diagram', labels: ['A', 'B'], values: ['', ''] });
+        }
+        AIQ.items[idx] = repaired;
         aiValidateAll(); aiRenderResults();
         showToast('Soal ' + (idx + 1) + ' sudah diperbaiki AI. Periksa kembali.', 'success');
       } catch (e) { showToast(e.message, 'error'); }
@@ -15466,7 +15746,7 @@
       }
       const payload = valid.map(q => {
         const copy = JSON.parse(JSON.stringify(q));
-        delete copy.imageSpec; delete copy.diagramDraft; delete copy.diagramJsonText; delete copy.diagramJsonDirty; delete copy.diagramAdvancedOpen; delete copy.diagramError; delete copy.aiWarnings; delete copy.OutputLanguage;
+        delete copy.imageSpec; delete copy.diagramDraft; delete copy.diagramJsonText; delete copy.diagramJsonDirty; delete copy.diagramAdvancedOpen; delete copy.diagramError; delete copy.diagramRequested; delete copy.diagramRawSpec; delete copy.aiWarnings; delete copy.OutputLanguage;
         return copy;
       });
       const res = await callBackend('commitWordImportQuestions', [STATE.token, bankId, payload], 'Menyimpan ' + payload.length + ' soal AI ke Bank Soal...');
@@ -15490,13 +15770,13 @@
 
     /* --- Diagram offline: data terstruktur -> Canvas -> PNG data URL --- */
     function aiNum(v, name) {
-      const n = Number(v);
+      const n = aiDiagramParseNumber(v);
       if (!Number.isFinite(n)) throw new Error(name + ' harus angka.');
       return n;
     }
-    function aiRenderDiagram(spec) {
-      if (!spec || typeof spec !== 'object') throw new Error('spesifikasi kosong.');
-      const type = String(spec.type || '').toLowerCase();
+    function aiRenderDiagram(rawSpec) {
+      const spec = aiDiagramValidateSpec(rawSpec);
+      const type = spec.type;
       if (!AI_DIAGRAM_TYPES.includes(type)) throw new Error('jenis diagram "' + type + '" tidak didukung.');
       const W = 900, H = 560;
       const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
