@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CBT Pro — Sistem Ujian Berbasis Komputer</title>
+  <title>CBT Pro AsyariChie — Sistem Ujian Berbasis Komputer</title>
   <meta name="theme-color" content="#1d4ed8">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Game TKA">
+  <meta name="apple-mobile-web-app-title" content="CBT Pro AsyariChie">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -1010,7 +1010,7 @@
       line-height: 2.0 !important;
     }
 
-    /* Proteksi Anti-Curang CBT Pro v5.0 (Khusus Mode Ujian Siswa) */
+    /* Proteksi Anti-Curang CBT Pro AsyariChie (Khusus Mode Ujian Siswa) */
     body.exam-focus-mode {
       -webkit-user-select: none;
       user-select: none;
@@ -1487,7 +1487,7 @@
   <div id="loginView" class="login-wrapper">
     <div class="login-card">
       <img id="loginSchoolLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo Sekolah" class="login-logo">
-      <div id="loginSchoolName" class="login-title">CBT PRO NUSANTARA</div>
+      <div id="loginSchoolName" class="login-title">CBT PRO ASYARICHIE</div>
       <div id="loginSubtitle" class="login-subtitle">Sistem Ujian Berbasis Komputer Terintegrasi</div>
 
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
@@ -1537,7 +1537,7 @@
       <div class="sidebar-brand">
         <img id="sidebarLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo">
         <div class="sidebar-brand-text">
-          <h2 id="sidebarSchoolName">CBT PRO</h2>
+          <h2 id="sidebarSchoolName">CBT Pro AsyariChie</h2>
           <span id="sidebarAcademicYear">TP 2026/2027 - Ganjil</span>
         </div>
       </div>
@@ -2949,7 +2949,7 @@
               <button type="button" class="btn btn-primary" onclick="gtkaLoadTeacherGame(true)">Muat Ulang Data Game TKA</button>
               <button type="button" class="btn btn-outline" onclick="gtkaTeacherShowSection('buat')">Buat Paket dari Bank Soal</button>
             </div>
-            <div class="gtka-note">Syarat backend: SUPABASE_CONFIG terisi, SQL CBT Pro dan game_tka_extension.sql sudah dijalankan, lalu guru login. Bila backend belum siap, status di atas menampilkan penyebabnya dan Contoh Lokal tetap tersedia tanpa mengakses data.</div>
+            <div class="gtka-note">Syarat backend: SUPABASE_CONFIG terisi, SQL CBT Pro AsyariChie dan game_tka_extension.sql sudah dijalankan, lalu guru login. Bila backend belum siap, status di atas menampilkan penyebabnya dan Contoh Lokal tetap tersedia tanpa mengakses data.</div>
           </div>
 
           <div data-gtka-teacher-section="paket" class="hidden">
@@ -3091,7 +3091,7 @@
       <div class="student-top-school-wrap">
         <img id="studentTopLogo" src="https://cdn-icons-png.flaticon.com/512/3135/3135755.png" alt="Logo" style="width:38px; height:38px; flex:0 0 38px; border-radius:8px; background:#fff; padding:3px;">
         <div class="student-top-school-text">
-          <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT PRO SEKOLAH</div>
+          <div id="studentTopSchool" style="font-weight:800; font-size:15px;">CBT Pro AsyariChie</div>
           <div id="studentTopSub" style="font-size:11.5px; color:#93c5fd;">Portal Peserta Ujian</div>
         </div>
       </div>
@@ -3896,7 +3896,7 @@
     /* --- GENERATOR TEMPLATE WORD (.DOCX) CLIENT-SIDE (JSZIP) --- */
     async function generateOfficialWordTemplateClient() {
       const lines = [
-        'TEMPLATE RESMI IMPOR SOAL CBT PRO (MENDUKUNG GAMBAR & MATH EQUATION)',
+        'TEMPLATE RESMI IMPOR SOAL CBT PRO ASYARICHIE (MENDUKUNG GAMBAR & MATH EQUATION)',
         'Petunjuk Penggunaan:',
         '1. Pisahkan setiap nomor soal dengan penanda [SOAL].',
         '2. Sisipkan gambar PNG/JPG/WebP tepat di bawah baris SOAL atau opsi/pernyataan yang dimaksud.',
@@ -4295,7 +4295,7 @@
 
     function applySchoolBranding() {
       const s = STATE.settings || {};
-      const name = s.SCHOOL_NAME || 'SMP NEGERI UNGGULAN NUSANTARA';
+      const name = s.SCHOOL_NAME || 'CBT PRO ASYARICHIE';
       const logo = safeImageSrc(s.SCHOOL_LOGO) || 'https://cdn-icons-png.flaticon.com/512/3135/3135755.png';
       const tp = 'TP ' + (s.ACADEMIC_YEAR || '2026/2027') + ' - ' + (s.SEMESTER || 'Ganjil');
 
@@ -9475,7 +9475,7 @@
         const rPr = '<w:rPr>' + font + (bold ? '<w:b/><w:bCs/>' : '') + (ar ? '<w:rtl/><w:lang w:bidi="ar-SA"/>' : (jv ? '<w:lang w:val="jv-ID"/>' : '')) + '</w:rPr>';
         return '<w:p>' + pPr + '<w:r>' + rPr + '<w:t xml:space="preserve">' + escXml(t) + '</w:t></w:r></w:p>'; };
       const s = STATE.settings || {};
-      let body = mkP('EKSPOR BANK SOAL — ' + (s.SCHOOL_NAME || 'CBT PRO'), true);
+      let body = mkP('EKSPOR BANK SOAL — ' + (s.SCHOOL_NAME || 'CBT Pro AsyariChie'), true);
       body += mkP('Total Soal Diekspor: ' + list.length + ' Butir', false);
       body += mkP('================================================================================', false);
       list.forEach((q, idx) => {
@@ -10441,7 +10441,7 @@
         const font = ar ? '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Noto Sans Arabic"/>' : (jv ? '<w:rFonts w:ascii="Noto Sans Javanese" w:hAnsi="Noto Sans Javanese" w:cs="Noto Sans Javanese"/>' : '');
         const rPr = '<w:rPr>' + font + (bold ? '<w:b/><w:bCs/>' : '') + (ar ? '<w:rtl/><w:lang w:bidi="ar-SA"/>' : (jv ? '<w:lang w:val="jv-ID"/>' : '')) + '</w:rPr>';
         return '<w:p>' + pPr + '<w:r>' + rPr + '<w:t xml:space="preserve">' + escXml(t) + '</w:t></w:r></w:p>'; };
-      let body = mkP('REKAP JAWABAN ESSAY SISWA — ' + (s.SCHOOL_NAME || 'CBT PRO'), true);
+      let body = mkP('REKAP JAWABAN ESSAY SISWA — ' + (s.SCHOOL_NAME || 'CBT Pro AsyariChie'), true);
       body += mkP('Ujian: ' + data.exam.ExamTitle + ' | Mata Pelajaran: ' + (data.exam.SubjectName || '-'), false);
       body += mkP('--------------------------------------------------------------------------------', false);
       data.rows.forEach((r, i) => {
@@ -15721,7 +15721,7 @@
             if (!pendingWorker || pwaBusy()) return;
             var worker = pendingWorker;
             pwaBanner('pwaUpdateBanner',
-              'Versi baru CBT Pro Game TKA tersedia. Muat ulang saat tidak sedang ujian/sesi Game TKA.',
+              'Versi baru CBT Pro AsyariChie tersedia. Muat ulang saat tidak sedang ujian/sesi Game TKA.',
               'Muat Ulang Sekarang', function () {
                 if (pwaBusy()) { pendingReload = true; return; }
                 worker.postMessage({ type: 'SKIP_WAITING' });
