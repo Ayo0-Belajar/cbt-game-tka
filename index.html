@@ -379,6 +379,19 @@
     #studentTopSchool, #studentTopSub { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .student-top-actions { display:flex; align-items:center; gap:10px; min-width:0; }
     #studentProfileBadge { display:inline-flex; }
+    .profile-avatar{border-radius:50%;object-fit:cover;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:#fff;font-weight:900}
+    .topbar-identity{cursor:pointer}
+    .profile-form{display:grid;gap:14px}
+    .profile-photo-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .profile-photo-actions{display:grid;gap:8px;justify-items:start}
+    .profile-hint{font-size:12px;color:var(--text-muted)}
+    .profile-identity{border:1px solid var(--border);border-radius:12px;padding:12px 14px;background:#f8fafc;display:grid;gap:6px}
+    .profile-identity-title{font-weight:900}
+    .profile-identity-row{display:flex;justify-content:space-between;gap:14px}
+    .profile-identity-row span{color:var(--text-muted)}
+    .profile-cell{display:flex;align-items:center;gap:10px;min-width:0}
+    .gtka-cheat-status{display:inline-flex!important;width:fit-content;max-width:100%;margin-top:6px!important;padding:3px 10px;border:1px solid #f59e0b;border-radius:999px;background:#fef3c7;color:#92400e!important;font-size:11.5px!important;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .gtka-cheat-status.hidden{display:none!important}
     .content-container {
       padding: 24px;
       max-width: 1400px;
@@ -1331,7 +1344,7 @@
     .gtka-session-header.warn{border-color:#fcd34d;background:#fffbeb}.gtka-session-header.warn .gtka-session-timer{background:#d97706}
     .gtka-session-header.danger{border-color:#fca5a5;background:#fef2f2}.gtka-session-header.danger .gtka-session-timer{background:#dc2626}
     .gtka-session-header.local{border-color:var(--border);background:#f8fafc}.gtka-session-header.local .gtka-session-timer{background:#475569}
-    @media(max-width:640px){.gtka-session-header{top:6px;padding:10px 11px}.gtka-session-heading strong{font-size:15px}.gtka-session-timer{padding:7px 10px}.gtka-session-timer strong{font-size:24px}}
+    @media(max-width:640px){.gtka-session-header{top:6px;padding:9px 11px;gap:10px;border-radius:14px}.gtka-session-heading{flex:1 1 auto}.gtka-session-heading strong{font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.gtka-session-heading span{font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gtka-session-timer{padding:6px 10px;border-radius:12px}.gtka-session-timer small{font-size:9px}.gtka-session-timer strong{font-size:21px}}
     .gtka-note{border-left:5px solid #f59e0b;background:#fffbeb;padding:14px;border-radius:10px;margin:14px 0;overflow-wrap:anywhere}
     .gtka-view button:focus-visible,.gtka-card button:focus-visible{outline:4px solid #93c5fd;outline-offset:2px}
 
@@ -1653,7 +1666,7 @@
           <div style="font-weight:700; color:var(--primary-dark);" id="topbarSchoolTitle">Sistem CBT Sekolah</div>
         </div>
         <div class="topbar-user">
-          <span class="user-badge topbar-identity" id="topbarTeacherName" title="Administrator"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
+          <span class="user-badge topbar-identity" id="topbarTeacherName" title="Profil Saya" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Administrator</span><span class="topbar-identity-meta">Guru</span></span></span>
           <button type="button" class="btn btn-outline btn-sm fullscreen-toggle" onclick="toggleAppFullscreen()" aria-label="Layar Penuh" title="Layar Penuh">
             <i class="fa-solid fa-expand" aria-hidden="true"></i> <span class="fullscreen-toggle-label">Layar Penuh</span>
           </button>
@@ -3137,7 +3150,7 @@
         </div>
       </div>
       <div class="student-top-actions">
-        <span id="studentProfileBadge" class="topbar-identity" style="background:rgba(255,255,255,0.15); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:600;" title="Siswa"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Siswa</span><span class="topbar-identity-meta">Peserta ujian</span></span></span>
+        <span id="studentProfileBadge" class="topbar-identity" role="button" tabindex="0" onclick="openMyProfile()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openMyProfile();}" style="background:rgba(255,255,255,0.15); padding:6px 14px; border-radius:999px; font-size:12.5px; font-weight:600;" title="Siswa"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i><span class="topbar-identity-text"><span class="topbar-identity-name">Siswa</span><span class="topbar-identity-meta">Peserta ujian</span></span></span>
         <button type="button" class="btn btn-outline btn-sm fullscreen-toggle" style="background:transparent; color:#fff; border-color:rgba(255,255,255,0.45);" onclick="toggleAppFullscreen()" aria-label="Layar Penuh" title="Layar Penuh">
           <i class="fa-solid fa-expand" aria-hidden="true"></i> <span class="fullscreen-toggle-label">Layar Penuh</span>
         </button>
@@ -3424,6 +3437,7 @@
         exams: []
       },
       proctorSummary: null,
+      profile: null,
       questionsList: [],
       wordPreviewList: [],
       currentReportData: null,
@@ -3687,14 +3701,16 @@
     /**
      * Format teks soal dengan dukungan tag aman (<b>, <i>, <u>, <br>, <ul>, <ol>, <li>)
      */
-    function renderTopbarIdentity(elementId, iconClass, name, meta) {
+    function renderTopbarIdentity(elementId, iconClass, name, meta, photoUrl) {
       const el = document.getElementById(elementId);
       if (!el) return;
       const cleanName = String(name || '').trim() || 'Pengguna';
       const cleanMeta = String(meta || '').trim();
-      el.title = cleanMeta ? cleanName + ' • ' + cleanMeta : cleanName;
+      el.title = 'Profil Saya — ' + (cleanMeta ? cleanName + ' • ' + cleanMeta : cleanName);
       el.setAttribute('aria-label', el.title);
-      el.innerHTML = '<i class="fa-solid ' + iconClass + '" aria-hidden="true"></i>' +
+      el.innerHTML = (typeof profileAvatarHtml === 'function'
+          ? profileAvatarHtml(cleanName, photoUrl || '', 30)
+          : '<i class="fa-solid ' + iconClass + '" aria-hidden="true"></i>') +
         '<span class="topbar-identity-text">' +
           '<span class="topbar-identity-name">' + escapeHtml(cleanName) + '</span>' +
           (cleanMeta ? '<span class="topbar-identity-meta">' + escapeHtml(cleanMeta) + '</span>' : '') +
@@ -4443,6 +4459,7 @@
         localStorage.removeItem('CBT_PRO_SESSION_TOKEN');
         STATE.token = '';
         STATE.session = null;
+        STATE.profile = null;
         document.getElementById('teacherAppView').classList.add('hidden');
         document.getElementById('studentDashboardView').classList.add('hidden');
         document.getElementById('examRunnerView').classList.add('hidden');
@@ -4485,6 +4502,7 @@
         );
         loadStudentDashboard();
       }
+      loadMyProfile(true);
     }
 
     /* ================= NAVIGASI SIDEBAR GURU ================= */
@@ -4825,6 +4843,197 @@
       }
     }
 
+    /* ================= PROFIL PENGGUNA ================= */
+    function profileInitials(name) {
+      const parts = String(name || 'Pengguna').trim().split(/\s+/).filter(Boolean);
+      return ((parts[0] || 'P')[0] + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+    }
+    function profileAvatarHtml(name, photoUrl, size) {
+      const px = Number(size) || 34;
+      const src = safeImageSrc(photoUrl || '');
+      if (src) {
+        return '<img class="profile-avatar" src="' + escapeHtml(src) + '" alt="Foto profil ' +
+          escapeHtml(name || 'pengguna') + '" style="width:' + px + 'px;height:' + px + 'px;">';
+      }
+      return '<span class="profile-avatar profile-avatar-initial" aria-hidden="true" style="width:' + px +
+        'px;height:' + px + 'px;font-size:' + Math.max(11, Math.round(px * 0.38)) + 'px;">' +
+        escapeHtml(profileInitials(name)) + '</span>';
+    }
+    async function callProfileBackend(action, payload, loadingMsg) {
+      if (loadingMsg) showLoading(loadingMsg);
+      try {
+        const cfg = getSupabaseConfig();
+        const resp = await fetch(cfg.url + '/rest/v1/rpc/cbt_profile_api', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key },
+          body: JSON.stringify({ p_action: action, p_args: [STATE.token, payload || {}] })
+        });
+        if (!resp.ok) throw new Error('HTTP ' + resp.status + ': ' + (await resp.text()).substring(0, 200));
+        const res = await resp.json();
+        if (loadingMsg) hideLoading();
+        return res;
+      } catch (err) {
+        if (loadingMsg) hideLoading();
+        showToast('Profil belum bisa dimuat. Pastikan SQL upgrade profil pengguna sudah dijalankan di Supabase.', 'error');
+        throw err;
+      }
+    }
+    function applyMyProfileToHeader() {
+      const p = STATE.profile;
+      if (!p || !STATE.session) return;
+      const display = p.DisplayName || STATE.session.FullName || STATE.session.Username;
+      if (STATE.session.Role === 'GURU') {
+        const role = getCurrentRoleInfo();
+        renderTopbarIdentity('topbarTeacherName',
+          role.isProctorOnly ? 'fa-user-shield' : 'fa-user-tie', display,
+          [role.roleLabel, STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • '),
+          p.PhotoURL);
+      } else {
+        renderTopbarIdentity('studentProfileBadge', 'fa-user-graduate', display,
+          [STATE.session.ClassName ? 'Kelas ' + STATE.session.ClassName : 'Siswa',
+           STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • '),
+          p.PhotoURL);
+      }
+    }
+    async function loadMyProfile(silent) {
+      if (!STATE.token || !STATE.session) return null;
+      try {
+        const res = await callProfileBackend('getMyProfile', {}, silent ? null : 'Memuat profil...');
+        if (res && res.success && res.profile) {
+          STATE.profile = res.profile;
+          applyMyProfileToHeader();
+          return res.profile;
+        }
+        if (!silent && res && res.message) showToast(res.message, 'warning');
+      } catch (e) { /* header tetap memakai nama sesi */ }
+      return null;
+    }
+    let _profilePendingPhoto = null; // undefined=tetap, ''=hapus, dataUrl=baru
+    function profileIdentityRows(p) {
+      const rows = [['Username', '@' + (p.Username || '-')],
+        ['Peran', p.Role === 'SISWA' ? 'Siswa' : 'Guru']];
+      if (p.Role === 'SISWA') {
+        rows.push(['NIS', p.NIS || '-'], ['NISN', p.NISN || '-'], ['Kelas', p.ClassName || '-']);
+      } else {
+        rows.push(['NIP', p.NIP || '-']);
+      }
+      return rows.map(r => '<div class="profile-identity-row"><span>' + escapeHtml(r[0]) +
+        '</span><strong>' + escapeHtml(r[1]) + '</strong></div>').join('');
+    }
+    function openProfileModal(p, isSelf) {
+      _profilePendingPhoto = undefined;
+      const name = p.DisplayName || p.FullName || '';
+      const body = `
+        <div class="profile-form">
+          <div class="profile-photo-row">
+            <span id="profilePhotoPreview">${profileAvatarHtml(name, p.PhotoURL, 84)}</span>
+            <div class="profile-photo-actions">
+              <label class="btn btn-primary btn-sm" for="profilePhotoFile"><i class="fa-solid fa-camera"></i> Pilih Foto</label>
+              <input type="file" id="profilePhotoFile" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleProfilePhotoSelected(this)">
+              <button type="button" class="btn btn-outline btn-sm" onclick="removeProfilePhoto()"><i class="fa-solid fa-trash"></i> Hapus Foto</button>
+              <div class="profile-hint">PNG/JPG/WebP dari HP, diperkecil otomatis.</div>
+              <div class="profile-hint" id="profilePhotoNote"></div>
+            </div>
+          </div>
+          <div class="form-group"><label for="profileDisplayName">Nama Tampilan *</label>
+            <input type="text" id="profileDisplayName" class="form-control" maxlength="100" value="${escapeHtml(name)}"></div>
+          <div class="form-grid">
+            <div class="form-group"><label for="profileBirthPlace">Tempat Lahir</label>
+              <input type="text" id="profileBirthPlace" class="form-control" maxlength="100" value="${escapeHtml(p.BirthPlace || '')}"></div>
+            <div class="form-group"><label for="profileBirthDate">Tanggal Lahir</label>
+              <input type="date" id="profileBirthDate" class="form-control" value="${escapeHtml(p.BirthDate || '')}"></div>
+            <div class="form-group"><label for="profileGender">Jenis Kelamin</label>
+              <select id="profileGender" class="form-control">
+                <option value="" ${!p.Gender ? 'selected' : ''}>Belum diisi</option>
+                <option value="Laki-laki" ${p.Gender === 'Laki-laki' ? 'selected' : ''}>Laki-laki</option>
+                <option value="Perempuan" ${p.Gender === 'Perempuan' ? 'selected' : ''}>Perempuan</option>
+              </select></div>
+            <div class="form-group"><label for="profilePhone">Nomor HP / WA</label>
+              <input type="tel" id="profilePhone" class="form-control" maxlength="25" inputmode="tel" placeholder="08xxxxxxxxxx" value="${escapeHtml(p.Phone || '')}"></div>
+          </div>
+          <div class="form-group"><label for="profileEmail">Email</label>
+            <input type="email" id="profileEmail" class="form-control" maxlength="160" inputmode="email" placeholder="nama@email.com" value="${escapeHtml(p.Email || '')}"></div>
+          <div class="form-group"><label for="profileAddress">Alamat</label>
+            <textarea id="profileAddress" class="form-control" rows="3" maxlength="300" placeholder="Alamat rumah">${escapeHtml(p.Address || '')}</textarea></div>
+          <div class="profile-identity">
+            <div class="profile-identity-title"><i class="fa-solid fa-lock"></i> Identitas (tidak dapat diubah dari profil)</div>
+            ${profileIdentityRows(p)}
+            <div class="profile-hint">${p.Role === 'SISWA'
+              ? 'NIS, NISN, kelas, dan username hanya dapat diubah admin lewat Data Siswa.'
+              : 'NIP, mata pelajaran, dan username hanya dapat diubah admin lewat Data Guru.'}</div>
+          </div>
+          <div class="profile-hint">Alamat, tanggal lahir, nomor HP, dan email hanya terlihat oleh ${isSelf ? 'Anda' : 'pemilik profil'} dan admin.</div>
+        </div>`;
+      const footer = `<button type="button" class="btn btn-outline" onclick="closeUniversalModal()">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="saveProfileModal(${isSelf ? 'true' : 'false'}, ${jsStringArg(p.Role)}, ${jsStringArg(p.RefID)})"><i class="fa-solid fa-floppy-disk"></i> Simpan Profil</button>`;
+      openUniversalModal(isSelf ? 'Profil Saya' : 'Profil ' + escapeHtml(p.FullName || name), body, footer);
+    }
+    async function openMyProfile() {
+      if (!STATE.session) return;
+      const p = await loadMyProfile(false);
+      if (p) openProfileModal(p, true);
+    }
+    async function openUserProfileAdmin(role, refId) {
+      if (!isCurrentAdmin()) { showToast('Hanya admin yang dapat membuka profil pengguna lain.', 'warning'); return; }
+      try {
+        const res = await callProfileBackend('getUserProfile', { Role: role, RefID: refId }, 'Memuat profil...');
+        if (res && res.success && res.profile) openProfileModal(res.profile, false);
+        else showToast((res && res.message) || 'Profil tidak ditemukan.', 'error');
+      } catch (e) {}
+    }
+    async function handleProfilePhotoSelected(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      try {
+        const result = await compressImageUpload(file,
+          { maxWidth: 512, maxHeight: 512, maxBytes: 180 * 1024, label: 'Foto profil' });
+        _profilePendingPhoto = result.dataUrl;
+        const prev = document.getElementById('profilePhotoPreview');
+        if (prev) prev.innerHTML = profileAvatarHtml(
+          (document.getElementById('profileDisplayName') || {}).value || '', result.dataUrl, 84);
+        const note = document.getElementById('profilePhotoNote');
+        if (note) note.textContent = 'Siap disimpan: ' + result.width + '×' + result.height +
+          ' px, ' + Math.max(1, Math.round(result.bytes / 1024)) + ' KB.';
+      } catch (err) {
+        showToast(err.message || 'Foto tidak dapat dibaca.', 'error');
+      } finally { input.value = ''; }
+    }
+    function removeProfilePhoto() {
+      _profilePendingPhoto = '';
+      const prev = document.getElementById('profilePhotoPreview');
+      if (prev) prev.innerHTML = profileAvatarHtml(
+        (document.getElementById('profileDisplayName') || {}).value || '', '', 84);
+      const note = document.getElementById('profilePhotoNote');
+      if (note) note.textContent = 'Foto akan dihapus saat profil disimpan.';
+    }
+    async function saveProfileModal(isSelf, role, refId) {
+      const val = id => String((document.getElementById(id) || {}).value || '').trim();
+      const payload = {
+        DisplayName: val('profileDisplayName'),
+        BirthPlace: val('profileBirthPlace'),
+        BirthDate: val('profileBirthDate'),
+        Gender: val('profileGender'),
+        Phone: val('profilePhone'),
+        Email: val('profileEmail'),
+        Address: val('profileAddress')
+      };
+      if (_profilePendingPhoto !== undefined) payload.PhotoURL = _profilePendingPhoto;
+      if (payload.DisplayName.length < 2) { showToast('Nama tampilan wajib diisi.', 'warning'); return; }
+      try {
+        const res = isSelf
+          ? await callProfileBackend('saveMyProfile', payload, 'Menyimpan profil...')
+          : await callProfileBackend('saveUserProfile', Object.assign({ Role: role, RefID: refId }, payload), 'Menyimpan profil...');
+        if (res && res.success) {
+          showToast(res.message || 'Profil berhasil disimpan.', 'success');
+          closeUniversalModal();
+          if (isSelf) { STATE.profile = res.profile; applyMyProfileToHeader(); }
+          else refreshTeacherData();
+        } else {
+          showToast((res && res.message) || 'Profil gagal disimpan.', 'error');
+        }
+      } catch (e) {}
+    }
+
     /* ================= MODAL ENGINE UMUM ================= */
     let _universalModalPreviousFocus = null;
     function universalModalFocusable() {
@@ -5086,11 +5295,12 @@
         return `
           <tr>
             <td>${escapeHtml(t.NIP || '-')}</td>
-            <td><strong>${escapeHtml(t.FullName)}</strong>${isCombined ? ' <span class="badge badge-green" style="font-size:10px;">Guru Mapel + Pengawas</span>' : ''}</td>
+            <td><span class="profile-cell">${profileAvatarHtml(t.DisplayName || t.FullName, t.PhotoURL, 34)}<span><strong>${escapeHtml(t.DisplayName || t.FullName)}</strong>${isCombined ? ' <span class="badge badge-green" style="font-size:10px;">Guru Mapel + Pengawas</span>' : ''}</span></span></td>
             <td><span class="badge badge-blue">${escapeHtml(t.Username)}</span></td>
             <td>${escapeHtml(sNames)}</td>
             <td>${escapeHtml(t.Phone || '-')}</td>
             <td>
+              <button class="btn btn-outline btn-sm" onclick="openUserProfileAdmin('GURU', ${jsStringArg(t.TeacherID)})" title="Profil Guru" aria-label="Profil Guru"><i class="fa-solid fa-id-card"></i></button>
               <button class="btn btn-outline btn-sm" onclick="openTeacherModal(${jsStringArg(t.TeacherID)})"><i class="fa-solid fa-pen"></i></button>
               <button class="btn btn-danger btn-sm" onclick="confirmDeleteTeacher(${jsStringArg(t.TeacherID)}, ${jsStringArg(t.FullName)})"><i class="fa-solid fa-trash"></i></button>
             </td>
@@ -5514,12 +5724,13 @@
         <tr>
           <td><strong>${escapeHtml(s.NIS)}</strong></td>
           <td>${escapeHtml(s.NISN || '-')}</td>
-          <td>${escapeHtml(s.FullName)}</td>
+          <td><span class="profile-cell">${profileAvatarHtml(s.DisplayName || s.FullName, s.PhotoURL, 34)}<span>${escapeHtml(s.DisplayName || s.FullName)}</span></span></td>
           <td><span class="badge badge-blue">${escapeHtml(s.ClassName)}</span></td>
           <td>${escapeHtml(s.Username)}</td>
           <td>${s.IsLoggedIn ? '<span class="badge badge-green">Aktif / Terkunci</span>' : '<span class="badge badge-gray">Offline</span>'}</td>
           <td>
             <button class="btn btn-warning btn-sm" onclick="handleResetStudentLogin(${jsStringArg(s.StudentID)}, ${jsStringArg(s.FullName)})" title="Reset Login Siswa" aria-label="Reset Login Siswa"><i class="fa-solid fa-unlock-keyhole"></i></button>
+            <button class="btn btn-outline btn-sm" onclick="openUserProfileAdmin('SISWA', ${jsStringArg(s.StudentID)})" title="Profil Siswa" aria-label="Profil Siswa"><i class="fa-solid fa-id-card"></i></button>
             <button class="btn btn-outline btn-sm" onclick="openStudentModal(${jsStringArg(s.StudentID)})" title="Edit Siswa" aria-label="Edit Siswa"><i class="fa-solid fa-pen"></i></button>
             <button class="btn btn-danger btn-sm" onclick="confirmDeleteStudent(${jsStringArg(s.StudentID)}, ${jsStringArg(s.FullName)})" title="Hapus Siswa" aria-label="Hapus Siswa"><i class="fa-solid fa-trash"></i></button>
           </td>
@@ -9173,8 +9384,8 @@
         return `
         <tr>
           <td>
-            <strong>${escapeHtml(m.StudentName)}</strong>
-            <div style="font-size:11.5px; color:var(--text-muted);">NIS: ${escapeHtml(m.NIS)}</div>
+            <span class="profile-cell">${profileAvatarHtml(m.DisplayName || m.StudentName, m.PhotoURL, 36)}<span><strong>${escapeHtml(m.DisplayName || m.StudentName)}</strong>
+            <div style="font-size:11.5px; color:var(--text-muted);">NIS: ${escapeHtml(m.NIS)}</div></span></span>
           </td>
           <td><span class="badge badge-blue">${escapeHtml(m.ClassName)}</span></td>
           <td style="font-size:12.5px;">${escapeHtml(m.ExamTitle)}</td>
