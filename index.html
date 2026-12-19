@@ -9643,10 +9643,30 @@
       if (res && res.success) { loadMonitoringData(); refreshTeacherData(); }
     }
 
+    function backupUpgradeHint(message) {
+      const msg = String(message || '');
+      if (/Permintaan tidak dapat diproses|Action tidak dikenali|exportDatabaseBackup|cbt_backup_|function .* does not exist|undefined_function/i.test(msg)) {
+        return 'Backup penuh belum bisa dibuat: SQL upgrade backup penuh tampaknya belum terpasang di Supabase. Jalankan file upgrade_backup_penuh_restore_atomik.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.';
+      }
+      return msg || 'Gagal membuat backup. Coba lagi; bila tetap gagal, periksa koneksi internet.';
+    }
+
     async function handleExportDatabaseBackup() {
-      const res = await callBackend('exportDatabaseBackup', [STATE.token], 'Membuat file Backup CBT_PRO_ASYARICHIE...');
+      let res;
+      try {
+        res = await callBackend('exportDatabaseBackup', [STATE.token], 'Membuat file Backup CBT_PRO_ASYARICHIE...');
+      } catch (err) {
+        showToast(backupUpgradeHint(err && err.message), 'error');
+        return;
+      }
       if (!res || !res.success) {
-        showToast((res && res.message) ? res.message : 'Gagal membuat backup.', 'error');
+        showToast(backupUpgradeHint(res && res.message), 'error');
+        return;
+      }
+      const fullTables = ['tka_topics', 'tka_packages', 'game_sessions', 'points_ledger', 'remedial_assignments', 'rooms', 'supervisors'];
+      if (!res.tables || res.backupScope !== 'FULL_CBT_GAME_TKA_ROOMS'
+          || fullTables.some(function (t) { return !Array.isArray(res.tables[t]); })) {
+        showToast('Server masih memakai SQL lama, jadi backup yang dihasilkan belum backup penuh. Jalankan file upgrade_backup_penuh_restore_atomik.sql di Supabase SQL Editor (New query, tempel seluruh isi file, Run), lalu coba unduh backup lagi.', 'error');
         return;
       }
       const backup = Object.assign({}, res, {
