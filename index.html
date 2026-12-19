@@ -105,29 +105,49 @@
 
     #toastContainer {
       position: fixed;
-      top: 20px;
-      right: 20px;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      left: auto;
       z-index: 99998;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 380px;
+      width: min(380px, calc(100vw - 28px));
+      pointer-events: none;
     }
     .toast {
-      background: #fff;
-      color: var(--text-main);
-      padding: 14px 18px;
-      border-radius: 10px;
-      box-shadow: var(--shadow-lg);
+      background: linear-gradient(135deg, #fff7cc 0%, #ffedb0 100%);
+      color: #422006;
+      padding: 14px 16px;
+      border: 1px solid #facc15;
+      border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(113, 63, 18, 0.28);
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      border-left: 5px solid var(--primary);
+      border-left: 6px solid var(--primary);
       animation: slideIn 0.25s ease-out;
+      pointer-events: auto;
     }
-    .toast.success { border-left-color: var(--success); }
-    .toast.error { border-left-color: var(--danger); }
-    .toast.warning { border-left-color: var(--warning); }
+    .toast.success { border-left-color: #16a34a; }
+    .toast.error { border-left-color: #dc2626; }
+    .toast.warning { border-left-color: #d97706; }
+    .toast.info { border-left-color: #2563eb; }
+    .toast .toast-icon { font-size: 19px; margin-top: 1px; flex: 0 0 auto; }
+    .toast.success .toast-icon { color: #15803d; }
+    .toast.error .toast-icon { color: #b91c1c; }
+    .toast.warning .toast-icon { color: #b45309; }
+    .toast.info .toast-icon { color: #1d4ed8; }
+    .toast-repeat-count {
+      flex: 0 0 auto; min-width: 26px; height: 26px; padding: 0 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; background: #713f12; color: #fff7cc;
+      font-size: 12px; font-weight: 800;
+    }
+    @media (max-width: 560px) {
+      #toastContainer { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); width: auto; }
+      .toast { padding: 13px 14px; }
+    }
     @keyframes slideIn {
       from { transform: translateX(100%); opacity: 0; }
       to { transform: translateX(0); opacity: 1; }
@@ -1009,22 +1029,29 @@
     /* Toast Peringatan Pelanggaran Khusus Ujian (Merah Mencolok di Bawah Tengah) */
     #cheatAlertToast {
       position: fixed;
-      bottom: 24px;
+      /* Di atas bilah navigasi soal bawah, bukan menutupinya. */
+      bottom: calc(96px + env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(120px);
+      transform: translateX(-50%) translateY(18px);
       background: #dc2626;
       color: #ffffff;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.45);
+      padding: 10px 14px;
+      border: 2px solid #fecaca;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(220, 38, 38, 0.42);
       z-index: 999999;
       text-align: center;
-      max-width: 92%;
+      width: fit-content;
+      max-width: min(92vw, 520px);
       pointer-events: none;
       opacity: 0;
       transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    @media (max-width: 560px) {
+      #cheatAlertToast { bottom: calc(104px + env(safe-area-inset-bottom)); font-size: 12.5px; padding: 9px 12px; }
     }
     #cheatAlertToast.show {
       transform: translateX(-50%) translateY(0);
@@ -1771,13 +1798,13 @@
               </div>
             </form>
           </div>
-          <!-- BACKUP & RESTORE UNIVERSAL (v5.2) -->
+          <!-- BACKUP & RESTORE CBT_PRO_ASYARICHIE -->
           <div class="card" style="margin-top:20px; border:1px solid #bfdbfe; background:linear-gradient(135deg,#f8fafc,#eff6ff);">
             <div class="card-header">
-              <div class="card-title"><i class="fa-solid fa-database" style="color:var(--primary);"></i> Backup &amp; Restore Database Universal (Migrasi Lintas 4 Mode)</div>
+              <div class="card-title"><i class="fa-solid fa-database" style="color:var(--primary);"></i> Backup &amp; Restore Database CBT_PRO_ASYARICHIE</div>
             </div>
             <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
-              Ekspor seluruh database ke satu file <strong>JSON Universal v5.2</strong> yang dapat langsung di-restore ke <strong>Offline XAMPP</strong>, <strong>Online Hosting</strong>, <strong>Google Apps Script</strong>, maupun <strong>Supabase</strong>.
+              Ekspor seluruh database ke satu file <strong>JSON CBT_PRO_ASYARICHIE</strong> untuk Supabase. Restore tetap menerima backup lama <strong>CBT_PRO_UNIVERSAL</strong> dan format v5.2.
             </p>
             <div class="form-grid" style="align-items:end;">
               <div>
@@ -2129,6 +2156,10 @@
               <select id="filterQDifficulty" class="form-control" onchange="loadFilteredQuestions()" aria-label="Filter kesulitan">
                 <option value="">-- Semua Kesulitan --</option>
                 <option value="Mudah">Mudah</option><option value="Sedang">Sedang</option><option value="Sukar">Sukar</option>
+              </select>
+              <select id="sortQOrder" class="form-control" onchange="setQuestionSortOrder(this.value)" aria-label="Urutan soal">
+                <option value="newest">Urutan: Paling baru dahulu</option>
+                <option value="oldest">Urutan: Paling lama dahulu</option>
               </select>
             </div>
 
@@ -3505,10 +3536,37 @@
       document.getElementById('loadingOverlay').classList.add('hidden');
     }
 
+    const _activeToasts = new Map();
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const safeType = ['success', 'error', 'warning', 'info'].includes(type) ? type : 'info';
+      const text = String(message === null || message === undefined ? '' : message).trim();
+      const key = safeType + '\u0000' + text.replace(/\s+/g, ' ');
+      const existing = _activeToasts.get(key);
+      if (existing && existing.isConnected) {
+        const count = Number(existing.dataset.repeatCount || '1') + 1;
+        existing.dataset.repeatCount = String(count);
+        let badge = existing.querySelector('.toast-repeat-count');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'toast-repeat-count';
+          badge.setAttribute('aria-label', 'Pesan yang sama muncul berulang');
+          existing.appendChild(badge);
+        }
+        badge.textContent = '×' + count;
+        existing.style.opacity = '1';
+        clearTimeout(existing._toastTimer);
+        existing._toastTimer = setTimeout(() => {
+          existing.style.opacity = '0';
+          setTimeout(() => { existing.remove(); _activeToasts.delete(key); }, 250);
+        }, 4200);
+        return existing;
+      }
       const toast = document.createElement('div');
-      toast.className = 'toast ' + type;
+      toast.className = 'toast ' + safeType;
+      toast.dataset.repeatCount = '1';
+      toast.setAttribute('role', safeType === 'error' ? 'alert' : 'status');
       const iconMap = {
         success: 'fa-circle-check',
         error: 'fa-circle-xmark',
@@ -3516,14 +3574,16 @@
         info: 'fa-circle-info'
       };
       toast.innerHTML = `
-        <i class="fa-solid ${iconMap[type] || iconMap.info}" style="font-size:18px; margin-top:2px;"></i>
-        <div style="flex:1; font-size:13px; font-weight:500;">${escapeHtml(message)}</div>
+        <i class="fa-solid ${iconMap[safeType]} toast-icon" aria-hidden="true"></i>
+        <div style="flex:1; font-size:13.5px; font-weight:650; line-height:1.45;">${escapeHtml(text)}</div>
       `;
       container.appendChild(toast);
-      setTimeout(() => {
+      _activeToasts.set(key, toast);
+      toast._toastTimer = setTimeout(() => {
         toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 250);
+        setTimeout(() => { toast.remove(); _activeToasts.delete(key); }, 250);
       }, 4200);
+      return toast;
     }
 
     function escapeHtml(str) {
@@ -5672,7 +5732,58 @@
     }
 
     /* ================= CRUD 6: EDITOR & PENGELOLAAN 4 JENIS SOAL ================= */
+    const QUESTION_SORT_STORAGE_KEY = 'CBT_PRO_ASYARICHIE_QUESTION_SORT_ORDER';
+    function getQuestionSortOrder() {
+      const select = document.getElementById('sortQOrder');
+      if (select && ['newest', 'oldest'].includes(select.value)) return select.value;
+      try {
+        const saved = localStorage.getItem(QUESTION_SORT_STORAGE_KEY);
+        if (['newest', 'oldest'].includes(saved)) return saved;
+      } catch (e) {}
+      return 'newest';
+    }
+    function initQuestionSortOrder() {
+      const select = document.getElementById('sortQOrder');
+      if (select) select.value = getQuestionSortOrder();
+    }
+    function setQuestionSortOrder(value) {
+      const order = value === 'oldest' ? 'oldest' : 'newest';
+      const select = document.getElementById('sortQOrder');
+      if (select) select.value = order;
+      try { localStorage.setItem(QUESTION_SORT_STORAGE_KEY, order); } catch (e) {}
+      renderQuestionsTable();
+    }
+    function questionOrderValue(q, fallbackIndex) {
+      const seq = Number(q && q.SortSeq);
+      if (Number.isFinite(seq) && seq > 0) return seq;
+      const created = Date.parse(q && q.CreatedAt ? q.CreatedAt : '');
+      if (Number.isFinite(created)) return created;
+      return fallbackIndex + 1;
+    }
+    function sortedQuestionsForDisplay(list) {
+      const direction = getQuestionSortOrder() === 'oldest' ? 1 : -1;
+      const items = Array.isArray(list) ? list : [];
+      const hasSortSeq = items.some(q => Number.isFinite(Number(q && q.SortSeq)) && Number(q.SortSeq) > 0);
+      return items
+        .map((q, index) => ({
+          q, index,
+          // Setelah patch server semua soal punya SortSeq. Soal tanpa
+          // SortSeq dianggap paling lama; sebelum patch, CreatedAt dipakai.
+          value: hasSortSeq
+            ? (Number.isFinite(Number(q && q.SortSeq)) && Number(q.SortSeq) > 0 ? Number(q.SortSeq) : 0)
+            : questionOrderValue(q, index)
+        }))
+        .sort((a, b) => {
+          if (a.value !== b.value) return (a.value - b.value) * direction;
+          const aId = String(a.q && a.q.QuestionID || '');
+          const bId = String(b.q && b.q.QuestionID || '');
+          if (aId !== bId) return aId.localeCompare(bId) * direction;
+          return (a.index - b.index) * direction;
+        })
+        .map(item => item.q);
+    }
     async function loadFilteredQuestions() {
+      initQuestionSortOrder();
       const filters = {
         BankID: document.getElementById('filterQBank').value,
         SubjectID: document.getElementById('filterQSubject').value,
@@ -5783,7 +5894,8 @@
         return;
       }
 
-      const rows = STATE.questionsList.map((q, idx) => {
+      const displayQuestions = sortedQuestionsForDisplay(STATE.questionsList);
+      const rows = displayQuestions.map((q, idx) => {
         const meta = questionMetadataLabel(q);
         const keyDisplay = humanQuestionAnswerKey(q);
         const imgThumb = safeImageSrc(q.QuestionImageURL)
@@ -5818,7 +5930,7 @@
       if (tbody) tbody.innerHTML = rows;
 
       if (cards) {
-        cards.innerHTML = STATE.questionsList.map((q, idx) => {
+        cards.innerHTML = displayQuestions.map((q, idx) => {
           const meta = questionMetadataLabel(q);
           const imgThumb = safeImageSrc(q.QuestionImageURL)
             ? `<img class="question-mobile-thumb" src="${escapeHtml(safeImageSrc(q.QuestionImageURL))}" alt="Gambar soal ${idx + 1}">` : '';
@@ -8452,7 +8564,6 @@
 
       const _cheatMsg = `PERINGATAN PELANGGARAN (#${_cheatCount}${maxCheat > 0 ? '/' + maxCheat : ''}): Terdeteksi ${reason.replace(/_/g, ' ')}! Aktivitas ini dicatat ke Admin.`;
       showCheatAlertToast(_cheatMsg);
-      showToast(_cheatMsg, 'error');
       if (document.hidden || !document.hasFocus()) {
         _pendingCheatToastMsg = _cheatMsg;
       }
@@ -8556,7 +8667,6 @@
         const m = _pendingCheatToastMsg;
         _pendingCheatToastMsg = '';
         showCheatAlertToast(m);
-        showToast(m, 'error');
       }
     }
 
@@ -9520,18 +9630,29 @@
     }
 
     async function handleExportDatabaseBackup() {
-      const res = await callBackend('exportDatabaseBackup', [STATE.token], 'Membuat file Backup Universal v5.2...');
+      const res = await callBackend('exportDatabaseBackup', [STATE.token], 'Membuat file Backup CBT_PRO_ASYARICHIE...');
       if (!res || !res.success) {
         showToast((res && res.message) ? res.message : 'Gagal membuat backup.', 'error');
         return;
       }
-      const blob = new Blob([JSON.stringify(res, null, 2)], { type: 'application/json' });
+      const backup = Object.assign({}, res, {
+        format: 'CBT_PRO_ASYARICHIE_BACKUP',
+        legacyFormat: res.format || 'CBT_PRO_UNIVERSAL_BACKUP'
+      });
+      if (backup.tables && Array.isArray(backup.tables.questions)) {
+        backup.tables = Object.assign({}, backup.tables, {
+          questions: backup.tables.questions.slice().sort((a, b) =>
+            questionOrderValue(a, 0) - questionOrderValue(b, 0) ||
+            String(a.QuestionID || '').localeCompare(String(b.QuestionID || '')))
+        });
+      }
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       const dt = new Date().toISOString().slice(0, 10);
-      a.download = 'CBT_Pro_Backup_v5.2_' + dt + '.json';
+      a.download = 'CBT_PRO_ASYARICHIE_Backup_' + dt + '.json';
       document.body.appendChild(a); a.click(); a.remove();
-      showToast('Backup database universal berhasil diunduh!', 'success');
+      showToast('Backup CBT_PRO_ASYARICHIE berhasil diunduh!', 'success');
     }
 
     async function handleRestoreDatabaseBackup(ev) {
@@ -9549,7 +9670,7 @@
         assertImportFileSize(file, IMPORT_LIMITS.backupFileBytes, 'backup database');
         const parsed = JSON.parse(await file.text());
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !parsed.tables || typeof parsed.tables !== 'object' || Array.isArray(parsed.tables)) {
-          throw new Error('File bukan format Backup Universal CBT Pro yang valid.');
+          throw new Error('File bukan format Backup CBT_PRO_ASYARICHIE atau backup lama CBT_PRO_UNIVERSAL/v5.2 yang valid.');
         }
         const missing = tableOrder.filter(tbl => !Array.isArray(parsed.tables[tbl]));
         if (missing.length) throw new Error('Backup tidak lengkap. Tabel hilang/bukan array: ' + missing.join(', ') + '.');
