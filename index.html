@@ -408,6 +408,12 @@
       font-weight: 500;
       margin-top: 3px;
     }
+    .stat-info .stat-detail {
+      font-size: 11.5px;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .stat-info .stat-detail:empty { display: none; }
 
     .card {
       background: var(--bg-card);
@@ -1399,6 +1405,26 @@
     .ai-errors{color:#b91c1c;font-size:13px;margin:8px 0;padding-left:18px}
     .ai-ok{color:#15803d;font-weight:700;font-size:13px}
     .ai-diagram-json{font-family:ui-monospace,monospace;font-size:12px;min-height:110px}
+    .ai-diagram-editor{border:1px solid #bfdbfe;background:#f8fbff;border-radius:14px;padding:14px;margin-top:12px}
+    .ai-diagram-editor h4{margin:0 0 6px;font-size:16px;color:#1e3a8a}
+    .ai-diagram-help{font-size:13px;line-height:1.55;color:var(--text-muted);margin:0 0 12px}
+    .ai-diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .ai-diagram-grid .form-group{margin:0}
+    .ai-diagram-editor input,.ai-diagram-editor select,.ai-diagram-editor textarea{font-size:16px;min-height:46px}
+    .ai-diagram-rows{display:grid;gap:9px;margin:12px 0}
+    .ai-diagram-row{display:grid;grid-template-columns:minmax(0,1fr) 118px 46px;gap:8px;align-items:start}
+    .ai-diagram-row.coordinate{grid-template-columns:minmax(0,1fr) 96px 96px 46px}
+    .ai-diagram-row label{font-size:12px;font-weight:800;color:var(--text-muted);display:block;margin:0 0 4px}
+    .ai-diagram-row textarea{min-height:46px;resize:vertical}
+    .ai-diagram-delete{min-height:46px;margin-top:19px;padding:0}
+    .ai-diagram-table-wrap{overflow-x:auto;margin:12px 0;padding-bottom:4px}
+    .ai-diagram-table{display:grid;gap:8px;min-width:min-content}
+    .ai-diagram-table input{min-width:138px}
+    .ai-diagram-error{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;margin:10px 0}
+    .ai-diagram-advanced{margin-top:14px;border-top:1px dashed #bfdbfe;padding-top:10px}
+    .ai-diagram-advanced summary{cursor:pointer;font-weight:800;color:#1d4ed8;min-height:44px;display:flex;align-items:center}
+    .ai-diagram-advanced .ai-diagram-help{margin-top:4px}
+    @media(max-width:560px){.ai-diagram-row{grid-template-columns:minmax(0,1fr) 92px 44px}.ai-diagram-row.coordinate{grid-template-columns:minmax(0,1fr) 76px 76px 44px}.ai-diagram-editor{padding:12px}}
     .ai-lang-note{font-size:12.5px;color:var(--text-muted);margin-top:6px;line-height:1.55}
     .ai-card [dir="rtl"]{text-align:right}
     .ai-card textarea[dir="rtl"],.ai-card input[dir="rtl"]{text-align:right}
@@ -1588,7 +1614,7 @@
               <h1>Dashboard Eksekutif CBT</h1>
               <p>Ringkasan data master, bank soal, dan aktivitas pelaksanaan ujian sekolah.</p>
             </div>
-            <div style="display:flex; gap:10px;">
+            <div id="dashboardQuickActions" style="display:flex; gap:10px;">
               <button class="btn btn-primary" onclick="switchTeacherTab('tabWordImport')">
                 <i class="fa-solid fa-file-word"></i> Impor Soal Word &amp; Excel
               </button>
@@ -1605,7 +1631,7 @@
             </div>
             <div class="stat-card">
               <div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-              <div class="stat-info"><h3 id="statTeachers">0</h3><p>Total Guru Pengelola</p></div>
+              <div class="stat-info"><h3 id="statTeachers">0</h3><p>Total Guru Pengelola</p><p class="stat-detail" id="statTeachersDetail"></p></div>
             </div>
             <div class="stat-card">
               <div class="stat-icon"><i class="fa-solid fa-folder-open"></i></div>
@@ -2690,6 +2716,11 @@
             </div>
           </div>
 
+          <div id="proctorSummaryCard" class="card hidden" style="margin-bottom:18px; background:linear-gradient(135deg,#ecfdf5,#ffffff); border-color:#a7f3d0;">
+            <div class="card-title" style="margin-bottom:10px;"><i class="fa-solid fa-user-shield" style="color:var(--success);"></i> Ringkasan Ruang Tugas</div>
+            <div id="proctorSummaryBody" style="font-size:13.5px; color:var(--text-main);">Memuat ringkasan ruang tugas...</div>
+          </div>
+
           <div class="form-grid" style="margin-bottom:18px;">
             <div class="card" style="margin-bottom:0; background:linear-gradient(135deg,#eff6ff,#ffffff); border-color:#bfdbfe;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -3319,6 +3350,7 @@
         banks: [],
         exams: []
       },
+      proctorSummary: null,
       questionsList: [],
       wordPreviewList: [],
       currentReportData: null,
@@ -4319,39 +4351,8 @@
         document.getElementById('studentDashboardView').classList.add('hidden');
         document.getElementById('examRunnerView').classList.add('hidden');
         document.getElementById('teacherAppView').classList.remove('hidden');
-        const proctorInfo = getCurrentProctorInfo();
-        const isProctor = Boolean(proctorInfo);
-        const isAdmin = !isProctor && (STATE.session.IsAdmin !== false);
-        const roleLabel = isProctor ? ('Pengawas Ruang' + (proctorInfo.RoomName ? ' - ' + proctorInfo.RoomName : '')) : (isAdmin ? 'Administrator' : 'Guru Mapel');
-        renderTopbarIdentity(
-          'topbarTeacherName',
-          'fa-user-tie',
-          STATE.session.FullName || STATE.session.Username || 'Guru',
-          [roleLabel, STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • ')
-        );
-        const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
-        document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
-          const t = btn.getAttribute('data-tab');
-          if (isProctor) {
-            btn.classList.toggle('hidden', t !== 'tabMonitoring');
-          } else {
-            btn.classList.toggle('hidden', !isAdmin && adminOnlyTabs.includes(t));
-          }
-        });
-        document.querySelectorAll('.sidebar-nav .nav-section-label').forEach(lbl => {
-          const txt = lbl.textContent.trim();
-          if (isProctor) {
-            lbl.classList.toggle('hidden', txt !== 'Pelaksanaan & Evaluasi');
-          } else if (txt === 'Data Master') {
-            lbl.classList.toggle('hidden', !isAdmin);
-          } else {
-            lbl.classList.remove('hidden');
-          }
-        });
-        document.querySelectorAll('.admin-only-action').forEach(el => {
-          el.classList.toggle('hidden', !isAdmin);
-        });
-        switchTeacherTab(isProctor ? 'tabMonitoring' : 'tabDashboard');
+        const role = applyTeacherRoleUI();
+        switchTeacherTab(role.isRestricted ? 'tabMonitoring' : 'tabDashboard');
         refreshTeacherData();
       } else {
         document.getElementById('teacherAppView').classList.add('hidden');
@@ -4370,6 +4371,15 @@
 
     /* ================= NAVIGASI SIDEBAR GURU ================= */
     function switchTeacherTab(tabId) {
+      // Penjaga UI: proktor-only/guru tanpa mapel hanya boleh Monitoring;
+      // tab data master hanya admin. Server tetap menolak action di luar
+      // kewenangan, ini hanya mencegah tampilan yang menyesatkan.
+      if (STATE.session && STATE.session.Role === 'GURU') {
+        const role = getCurrentRoleInfo();
+        const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
+        if (role.isRestricted && tabId !== 'tabMonitoring') tabId = 'tabMonitoring';
+        else if (!role.isAdmin && adminOnlyTabs.includes(tabId)) tabId = 'tabDashboard';
+      }
       document.querySelectorAll('.teacher-tab').forEach(sec => sec.classList.add('hidden'));
       const target = document.getElementById(tabId);
       if (target) target.classList.remove('hidden');
@@ -4421,6 +4431,12 @@
       if (!res || !res.success) return;
 
       STATE.settings = res.settings || STATE.settings;
+      if (res.session) {
+        const keepToken = STATE.token;
+        STATE.session = Object.assign({}, STATE.session || {}, res.session);
+        STATE.token = keepToken;
+      }
+      STATE.proctorSummary = res.proctorSummary || null;
       STATE.master.teachers = res.teachers || [];
       STATE.master.students = res.students || [];
       STATE.master.classes = res.classes || [];
@@ -4430,12 +4446,39 @@
 
       applySchoolBranding();
 
-      // Update Kartu Statistik
-      document.getElementById('statStudents').textContent = res.stats.totalStudents;
-      document.getElementById('statTeachers').textContent = res.stats.totalTeachers;
-      document.getElementById('statBanks').textContent = res.stats.totalBanks;
-      document.getElementById('statQuestions').textContent = res.stats.totalQuestions;
-      document.getElementById('statActiveExams').textContent = res.stats.activeExams;
+      // Peran dapat berubah saat sesi berjalan (mis. baru ditugaskan
+      // pengawas): terapkan ulang menu/header dan paksa tab yang sah.
+      const role = applyTeacherRoleUI();
+      if (role.isRestricted) {
+        const mon = document.getElementById('tabMonitoring');
+        if (mon && mon.classList.contains('hidden')) switchTeacherTab('tabMonitoring');
+      }
+      renderProctorSummary();
+
+      // Update Kartu Statistik (sudah ter-scope peran dari server)
+      const stats = res.stats || {};
+      document.getElementById('statStudents').textContent = stats.totalStudents || 0;
+      document.getElementById('statTeachers').textContent = stats.totalTeachers || 0;
+      const teacherDetail = document.getElementById('statTeachersDetail');
+      if (teacherDetail) {
+        if (stats.teacherCountScope === 'ALL_SUBJECT_TEACHERS') {
+          const parts = [
+            'Admin ' + (stats.totalAdmins || 0),
+            'Pengawas saja ' + (stats.totalProctorOnly || 0)
+          ];
+          if (stats.totalTeacherProctors) parts.push('Guru + Pengawas ' + stats.totalTeacherProctors);
+          if (stats.totalUnassignedTeachers) parts.push('Belum bertugas ' + stats.totalUnassignedTeachers);
+          if (stats.totalInactiveTeachers) parts.push('Nonaktif ' + stats.totalInactiveTeachers);
+          teacherDetail.textContent = parts.join(' \u2022 ');
+        } else if (stats.teacherCountScope === 'SAME_SUBJECT') {
+          teacherDetail.textContent = 'Guru semapel aktif';
+        } else {
+          teacherDetail.textContent = '';
+        }
+      }
+      document.getElementById('statBanks').textContent = stats.totalBanks || 0;
+      document.getElementById('statQuestions').textContent = stats.totalQuestions || 0;
+      document.getElementById('statActiveExams').textContent = stats.activeExams || 0;
 
       populateDropdownFilters();
       renderDashboardExamsTable();
@@ -4498,10 +4541,19 @@
         const curMr = monRm.value;
         monRm.innerHTML = '<option value="">-- Semua Ruang --</option>' +
           cfgRooms.map(r => `<option value="${escapeHtml(r.RoomID)}">${escapeHtml(r.RoomName)}</option>`).join('');
-        const pInfo = getCurrentProctorInfo();
-        if (pInfo && pInfo.RoomID) {
-          monRm.value = pInfo.RoomID;
+        const role = getCurrentRoleInfo();
+        if (role.isProctorOnly) {
+          // Proktor-only terkunci pada ruang tugasnya.
+          monRm.value = role.roomId || '';
           monRm.disabled = true;
+        } else if (role.isTeacherProctor) {
+          // Peran gabungan: default ruang tugas, boleh memilih semua
+          // peserta dalam lingkup server (ruang + mapelnya sendiri).
+          monRm.disabled = false;
+          monRm.value = curMr || role.roomId || '';
+          if (monRm.options.length && monRm.options[0].value === '') {
+            monRm.options[0].textContent = '-- Semua dalam Lingkup Saya --';
+          }
         } else {
           monRm.disabled = false;
           monRm.value = curMr;
@@ -4888,8 +4940,14 @@
       const subjMap = {};
       STATE.master.subjects.forEach(s => { subjMap[s.SubjectID] = s.SubjectName; });
 
+      const proctorsMap = parseV51Config().proctors || {};
       const list = STATE.master.teachers.filter(t => {
+        const hasSubjects = String(t.SubjectIDs || '').trim() !== '';
+        const assignedProctor = Boolean(proctorsMap[String(t.Username || '').toLowerCase()]);
+        // Pengawas saja (termasuk guru tanpa mapel yang ditugaskan
+        // pengawas) dikelola di Ruang & Pengawas, bukan Data Guru.
         if (String(t.NIP || '').indexOf('PROCTOR:') === 0) return false;
+        if (assignedProctor && !hasSubjects) return false;
         return String(t.FullName).toLowerCase().includes(q) ||
           String(t.NIP).toLowerCase().includes(q) ||
           String(t.Username).toLowerCase().includes(q);
@@ -4902,13 +4960,17 @@
       }
 
       tbody.innerHTML = list.map(t => {
-        const sNames = String(t.SubjectIDs || '').split(',').map(id => subjMap[id.trim()] || id).join(', ');
+        const rawSubjects = String(t.SubjectIDs || '').trim();
+        const sNames = rawSubjects.toUpperCase() === 'ALL'
+          ? 'Semua Mapel (Admin)'
+          : (rawSubjects ? rawSubjects.split(',').map(id => subjMap[id.trim()] || id.trim()).join(', ') : 'Belum ada mata pelajaran');
+        const isCombined = Boolean(proctorsMap[String(t.Username || '').toLowerCase()]) && rawSubjects !== '' && rawSubjects.toUpperCase() !== 'ALL';
         return `
           <tr>
             <td>${escapeHtml(t.NIP || '-')}</td>
-            <td><strong>${escapeHtml(t.FullName)}</strong></td>
+            <td><strong>${escapeHtml(t.FullName)}</strong>${isCombined ? ' <span class="badge badge-green" style="font-size:10px;">Guru Mapel + Pengawas</span>' : ''}</td>
             <td><span class="badge badge-blue">${escapeHtml(t.Username)}</span></td>
-            <td>${escapeHtml(sNames || 'Semua Mapel')}</td>
+            <td>${escapeHtml(sNames)}</td>
             <td>${escapeHtml(t.Phone || '-')}</td>
             <td>
               <button class="btn btn-outline btn-sm" onclick="openTeacherModal(${jsStringArg(t.TeacherID)})"><i class="fa-solid fa-pen"></i></button>
@@ -8611,13 +8673,108 @@
       return res;
     }
 
+    // Peran kanonis dari flag sesi server (cbt_teacher_role_flags),
+    // dengan fallback konfigurasi ruang untuk sesi lama. Akun yang
+    // ditugaskan pengawas tanpa mata pelajaran adalah proktor-only;
+    // guru mapel + pengawas adalah peran gabungan.
+    function getCurrentRoleInfo() {
+      const sess = STATE.session || {};
+      const uname = String(sess.Username || '').toLowerCase();
+      const cfgInfo = (sess.Role === 'GURU' && uname)
+        ? ((parseV51Config().proctors || {})[uname] || null) : null;
+      const subjects = String(sess.SubjectIDs || '').split(',').map(x => x.trim()).filter(Boolean);
+      const isAdmin = sess.IsAdmin === true;
+      const hasSubjects = !isAdmin && subjects.length > 0 && !subjects.includes('ALL');
+      const isProctor = sess.IsProctor === true || Boolean(cfgInfo);
+      const isProctorOnly = sess.IsProctorOnly === true || (isProctor && !isAdmin && !hasSubjects);
+      const isTeacherProctor = isProctor && hasSubjects && !isAdmin;
+      const roomId = String(sess.ProctorRoomID || (cfgInfo && cfgInfo.RoomID) || '');
+      const roomName = String(sess.ProctorRoomName || (cfgInfo && cfgInfo.RoomName) || '');
+      const isRestricted = sess.Role === 'GURU' && (isProctorOnly || (!isAdmin && !hasSubjects));
+      const roomSuffix = roomName
+        ? (/^ruang\b/i.test(roomName) ? ' ' + roomName : ' Ruang ' + roomName) : '';
+      let roleLabel = 'Guru Mapel';
+      if (isAdmin) roleLabel = isProctor ? ('Administrator • Pengawas' + roomSuffix) : 'Administrator';
+      else if (isProctorOnly) roleLabel = 'Pengawas' + (roomSuffix || ' Ruang');
+      else if (isTeacherProctor) roleLabel = 'Guru Mapel • Pengawas' + (roomSuffix || ' Ruang');
+      else if (isRestricted) roleLabel = 'Guru (belum ada mapel/tugas)';
+      return {
+        isAdmin, hasSubjects, isProctor, isProctorOnly, isTeacherProctor,
+        isRestricted, roomId, roomName, roleLabel, subjects
+      };
+    }
+
     function getCurrentProctorInfo() {
       if (!STATE.session || STATE.session.Role !== 'GURU') return null;
-      const uname = String(STATE.session.Username || '').toLowerCase();
-      if (!uname || uname === 'admin') return null;
-      const cfg = parseV51Config();
-      if (cfg.proctors && cfg.proctors[uname]) return cfg.proctors[uname];
-      return null;
+      const role = getCurrentRoleInfo();
+      if (!role.isProctor) return null;
+      return { RoomID: role.roomId, RoomName: role.roomName, isTeacher: role.isTeacherProctor };
+    }
+
+    function applyTeacherRoleUI() {
+      const role = getCurrentRoleInfo();
+      if (!STATE.session || STATE.session.Role !== 'GURU') return role;
+      renderTopbarIdentity(
+        'topbarTeacherName',
+        role.isProctorOnly ? 'fa-user-shield' : 'fa-user-tie',
+        STATE.session.FullName || STATE.session.Username || 'Guru',
+        [role.roleLabel, STATE.session.Username ? '@' + STATE.session.Username : ''].filter(Boolean).join(' • ')
+      );
+      const adminOnlyTabs = ['tabSettings', 'tabTeachers', 'tabSubjects', 'tabClasses', 'tabStudents', 'tabRooms', 'tabPrintAdmin'];
+      document.querySelectorAll('.sidebar-nav .nav-btn').forEach(btn => {
+        const t = btn.getAttribute('data-tab');
+        if (role.isRestricted) btn.classList.toggle('hidden', t !== 'tabMonitoring');
+        else btn.classList.toggle('hidden', !role.isAdmin && adminOnlyTabs.includes(t));
+      });
+      document.querySelectorAll('.sidebar-nav .nav-section-label').forEach(lbl => {
+        const txt = lbl.textContent.trim();
+        if (role.isRestricted) lbl.classList.toggle('hidden', txt !== 'Pelaksanaan & Evaluasi');
+        else if (txt === 'Data Master') lbl.classList.toggle('hidden', !role.isAdmin);
+        else lbl.classList.remove('hidden');
+      });
+      document.querySelectorAll('.admin-only-action').forEach(el => {
+        el.classList.toggle('hidden', !role.isAdmin);
+      });
+      const quick = document.getElementById('dashboardQuickActions');
+      if (quick) quick.classList.toggle('hidden', role.isRestricted);
+      const summaryCard = document.getElementById('proctorSummaryCard');
+      if (summaryCard) summaryCard.classList.toggle('hidden', !role.isProctor);
+      return role;
+    }
+
+    function renderProctorSummary() {
+      const card = document.getElementById('proctorSummaryCard');
+      const body = document.getElementById('proctorSummaryBody');
+      if (!card || !body) return;
+      const role = getCurrentRoleInfo();
+      card.classList.toggle('hidden', !role.isProctor);
+      if (!role.isProctor) return;
+      const sum = STATE.proctorSummary || {};
+      const cache = window._monitoringCache || [];
+      const classNames = Array.isArray(sum.ClassNames) && sum.ClassNames.length
+        ? sum.ClassNames.join(', ') : '-';
+      const roomLabel = sum.RoomName || role.roomName || (role.roomId ? role.roomId : 'Belum ditugaskan ruang');
+      const participantCount = (sum.participantCount !== undefined) ? sum.participantCount : cache.length;
+      const inProgressCount = (sum.inProgressCount !== undefined)
+        ? sum.inProgressCount : cache.filter(m => m.Status === 'IN_PROGRESS').length;
+      const submittedCount = (sum.submittedCount !== undefined)
+        ? sum.submittedCount : cache.filter(m => m.Status === 'SUBMITTED').length;
+      const violationCount = (sum.violationCount !== undefined)
+        ? sum.violationCount : cache.reduce((acc, m) => acc + (Number(m.CheatCount) || 0), 0);
+      const studentCount = (sum.studentCount !== undefined) ? sum.studentCount : '-';
+      body.innerHTML =
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">' +
+        '<div><div style="color:var(--text-muted);font-size:12px;">Ruang Tugas</div><strong>' + escapeHtml(roomLabel) + '</strong></div>' +
+        '<div><div style="color:var(--text-muted);font-size:12px;">Kelas di Ruang Ini</div><strong>' + escapeHtml(classNames) + '</strong></div>' +
+        '<div><div style="color:var(--text-muted);font-size:12px;">Siswa di Ruang Ini</div><strong>' + escapeHtml(studentCount) + '</strong></div>' +
+        '<div><div style="color:var(--text-muted);font-size:12px;">Peserta Terpantau</div><strong>' + escapeHtml(participantCount) + '</strong></div>' +
+        '<div><div style="color:var(--text-muted);font-size:12px;">Sedang Mengerjakan</div><strong>' + escapeHtml(inProgressCount) + '</strong></div>' +
+        '<div><div style="color:var(--text-muted);font-size:12px;">Sudah Mengumpulkan</div><strong>' + escapeHtml(submittedCount) + '</strong></div>' +
+        '<div><div style="color:var(--text-muted);font-size:12px;">Pelanggaran Tercatat</div><strong>' + escapeHtml(violationCount) + '</strong></div>' +
+        '</div>' +
+        (role.isTeacherProctor
+          ? '<p style="margin:10px 0 0;color:var(--text-muted);font-size:12.5px;">Peran gabungan: peserta yang terpantau adalah peserta ruang tugas dan peserta mata pelajaran Anda.</p>'
+          : '<p style="margin:10px 0 0;color:var(--text-muted);font-size:12.5px;">Akun pengawas hanya dapat memantau peserta ruang tugas ini dan mereset login mereka.</p>');
     }
 
     function getActiveGlobalTokenForExam() {
@@ -8683,7 +8840,7 @@
           if (rem <= 0 && !document.getElementById('tabMonitoring').classList.contains('hidden')) {
             clearInterval(_tokenCountdownTimer);
             _tokenCountdownTimer = null;
-            if (!getCurrentProctorInfo() && STATE.session && STATE.session.IsAdmin !== false) {
+            if (STATE.session && STATE.session.IsAdmin === true) {
               handleForceRotateToken(true);
             } else {
               callBackend('getPublicSettings', [STATE.token], null).then(st => {
@@ -8761,13 +8918,16 @@
       if (!res || !res.success) return;
       window._monitoringCache = res.monitoring || [];
       renderMonitoringTableFiltered();
+      renderProctorSummary();
     }
 
     function renderMonitoringTableFiltered() {
       const tbody = document.getElementById('monitoringTableBody');
       const clsFilter = document.getElementById('monitoringClassSelect') ? document.getElementById('monitoringClassSelect').value : '';
-      const pInfo = getCurrentProctorInfo();
-      const rmFilter = (pInfo && pInfo.RoomID) ? pInfo.RoomID : (document.getElementById('monitoringRoomSelect') ? document.getElementById('monitoringRoomSelect').value : '');
+      const role = getCurrentRoleInfo();
+      const rmFilter = role.isProctorOnly
+        ? role.roomId
+        : (document.getElementById('monitoringRoomSelect') ? document.getElementById('monitoringRoomSelect').value : '');
       const cfgRooms = parseV51Config().rooms || [];
       let roomAllowedClasses = null;
       let roomExcludedStudents = [];
@@ -8803,7 +8963,7 @@
         return;
       }
 
-      const isAdmin = Boolean(STATE.session && !pInfo && STATE.session.IsAdmin !== false);
+      const isAdmin = role.isAdmin;
       tbody.innerHTML = filtered.map(item => {
         const m = item.m;
         const idx = item.origIdx;
@@ -8835,7 +8995,7 @@
             ${isAdmin ? `<button class="btn btn-outline btn-sm" onclick="handleResetCheatViolations(${jsStringArg(m.ParticipantID)}, ${jsStringArg(m.StudentName)})" title="Reset Pelanggaran" aria-label="Reset Pelanggaran">
               <i class="fa-solid fa-rotate-left"></i>
             </button>` : ''}
-            ${!pInfo ? `<button class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#fecaca;" onclick="confirmDeleteParticipantHistory(${jsStringArg(m.ParticipantID)}, ${jsStringArg(m.StudentName)})" title="Hapus Histori Ujian Peserta (ikut terhapus di siswa)" aria-label="Hapus Histori Ujian Peserta (ikut terhapus di siswa)">
+            ${!role.isProctorOnly ? `<button class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#fecaca;" onclick="confirmDeleteParticipantHistory(${jsStringArg(m.ParticipantID)}, ${jsStringArg(m.StudentName)})" title="Hapus Histori Ujian Peserta (ikut terhapus di siswa)" aria-label="Hapus Histori Ujian Peserta (ikut terhapus di siswa)">
               <i class="fa-solid fa-trash"></i>
             </button>` : ''}
           </td>
@@ -8944,7 +9104,7 @@
       const cfg = parseV51Config();
       cfg.rooms = (cfg.rooms || []).filter(r => r.RoomID !== roomId);
       Object.keys(cfg.proctors || {}).forEach(u => {
-        if (cfg.proctors[u].RoomID === roomId) { cfg.proctors[u].RoomID = ''; cfg.proctors[u].RoomName = 'Semua Ruang'; }
+        if (cfg.proctors[u].RoomID === roomId) { cfg.proctors[u].RoomID = ''; cfg.proctors[u].RoomName = ''; }
       });
       await persistV51Config(cfg, 'Menghapus ruang ujian...');
       renderRoomsTable();
@@ -8969,11 +9129,16 @@
       tbody.innerHTML = sups.map(s => {
         const pMeta = proctorsMap[String(s.Username || '').toLowerCase()] || {};
         const isFromTeacher = String(s.NIP || '').indexOf('PROCTOR:') !== 0;
+        const rawSubjects = String(s.SubjectIDs || '').trim();
+        const isCombined = isFromTeacher && rawSubjects !== '' && rawSubjects.toUpperCase() !== 'ALL';
+        const roleBadge = isCombined
+          ? '<span class="badge badge-blue" style="font-size:10px;">Guru Mapel + Pengawas</span>'
+          : '<span class="badge badge-green" style="font-size:10px;">Pengawas Saja</span>';
         return `
           <tr>
-            <td><strong>${escapeHtml(s.FullName)}</strong> ${isFromTeacher ? '<span class="badge badge-gray" style="font-size:10px;">Guru</span>' : ''}</td>
+            <td><strong>${escapeHtml(s.FullName)}</strong> ${roleBadge}</td>
             <td><span class="badge badge-blue">${escapeHtml(s.Username)}</span></td>
-            <td><span class="badge badge-green">${escapeHtml(pMeta.RoomName || 'Semua Ruang')}</span></td>
+            <td><span class="badge ${pMeta.RoomID ? 'badge-green' : 'badge-yellow'}">${escapeHtml(pMeta.RoomName || 'Belum ditugaskan ruang')}</span></td>
             <td>${escapeHtml(s.Phone || '-')}</td>
             <td>
               <button class="btn btn-outline btn-sm" onclick="openSupervisorModal(${jsStringArg(s.TeacherID)})"><i class="fa-solid fa-pen"></i></button>
@@ -8988,7 +9153,7 @@
       const s = (STATE.master.teachers || []).find(x => x.TeacherID === supId) || {};
       const cfg = parseV51Config();
       const pMeta = (s.Username && cfg.proctors && cfg.proctors[String(s.Username).toLowerCase()]) || {};
-      const rmOpts = '<option value="">-- Semua Ruang --</option>' +
+      const rmOpts = '<option value="">-- Pilih Ruang Tugas --</option>' +
         (cfg.rooms || []).map(r => `<option value="${escapeHtml(r.RoomID)}" ${String(pMeta.RoomID) === String(r.RoomID) ? 'selected' : ''}>${escapeHtml(r.RoomName)}</option>`).join('');
       const tchOpts = '<option value="">-- Pilih Nama Guru --</option>' +
         (STATE.master.teachers || []).filter(t => String(t.Username || '').toLowerCase() !== 'admin' && String(t.NIP || '').indexOf('PROCTOR:') !== 0)
@@ -9032,7 +9197,7 @@
           </div>
         </div>
         <div style="font-size:12px; color:var(--text-muted); background:#f8fafc; padding:10px; border-radius:8px;">
-          * Akun Pengawas Ruang hanya dapat mengakses menu <strong>Monitoring &amp; Reset Login</strong> (termasuk melihat Token aktif).
+          * Pengawas tanpa mata pelajaran hanya dapat mengakses menu <strong>Monitoring &amp; Reset Login</strong> ruang tugasnya (termasuk melihat Token aktif). Guru mapel yang ditugaskan pengawas menjadi peran gabungan <strong>Guru Mapel + Pengawas Ruang</strong>: menu guru tetap tampil sebatas mapelnya, monitoring sebatas ruang tugas dan peserta mapelnya.
         </div>
       `;
       const footer = `
@@ -9066,32 +9231,77 @@
       document.getElementById('mdlSupPhone').value = t.Phone || '';
     }
 
+    function supervisorRoleOutcomeText(teacher, roomName) {
+      const rawSubjects = String((teacher && teacher.SubjectIDs) || '').trim();
+      const hasSubjects = rawSubjects !== '' && rawSubjects.toUpperCase() !== 'ALL';
+      if (hasSubjects) {
+        return '"' + teacher.FullName + '" tetap Guru Mapel dan ditambah tugas Pengawas Ruang ' + roomName +
+          '. Menu guru tetap tampil sebatas mata pelajarannya; monitoring hanya peserta ruang tugas dan peserta mata pelajarannya.';
+      }
+      return '"' + teacher.FullName + '" tidak mengampu mata pelajaran, jadi akun ini menjadi Pengawas Ruang saja di ' + roomName +
+        '. Setelah login hanya menu Monitoring & Reset Login yang tampil; bank soal, Game TKA, dan data master tidak dapat diakses.';
+    }
+
     async function submitSupervisorModal(supId, oldUsername) {
       const modeEl = document.querySelector('input[name="supSourceMode"]:checked');
-      const isTch = Boolean(!supId && modeEl && modeEl.value === 'TEACHER');
+      let isTch = Boolean(!supId && modeEl && modeEl.value === 'TEACHER');
       const name = document.getElementById('mdlSupName').value.trim();
       const user = document.getElementById('mdlSupUser').value.trim();
       const pass = document.getElementById('mdlSupPass').value.trim();
       const roomId = document.getElementById('mdlSupRoom').value;
       const phone = document.getElementById('mdlSupPhone').value.trim();
       if (!name || !user) { showToast('Nama pengawas dan username wajib diisi.', 'warning'); return; }
+      if (!roomId) { showToast('Pilih ruang tugas pengawas terlebih dahulu. Pengawas tanpa ruang tidak dapat memantau peserta.', 'warning'); return; }
 
       const cfg = parseV51Config();
       cfg.proctors = cfg.proctors || {};
       const rmObj = (cfg.rooms || []).find(r => String(r.RoomID) === String(roomId));
+      const roomName = rmObj ? rmObj.RoomName : roomId;
+
+      // Username manual yang sudah terdaftar sebagai guru tidak boleh
+      // diam-diam berubah peran: minta konfirmasi penugasan ke akun itu.
+      let manualExistingTeacher = null;
+      if (!supId && !isTch) {
+        manualExistingTeacher = (STATE.master.teachers || []).find(
+          x => String(x.Username || '').toLowerCase() === user.toLowerCase()) || null;
+        if (manualExistingTeacher) {
+          const confirmed = await confirmAppAction(
+            'Username Sudah Terdaftar sebagai Guru',
+            'Username "' + user + '" sudah dipakai akun guru "' + manualExistingTeacher.FullName + '". ' +
+              supervisorRoleOutcomeText(manualExistingTeacher, roomName) +
+              ' Password hanya diganti bila kolom password diisi. Lanjutkan penugasan ke akun yang sudah ada ini? ' +
+              'Bila tidak, batalkan lalu gunakan mode Ambil dari Data Guru atau username lain.',
+            'Ya, Tugaskan ke Akun Ini', 'warning', 'fa-user-shield');
+          if (!confirmed) return;
+          isTch = true;
+        }
+      }
 
       if (isTch) {
-        const srcTchId = document.getElementById('mdlSupTeacherSelect') ? document.getElementById('mdlSupTeacherSelect').value : '';
+        const srcTchId = manualExistingTeacher
+          ? manualExistingTeacher.TeacherID
+          : (document.getElementById('mdlSupTeacherSelect') ? document.getElementById('mdlSupTeacherSelect').value : '');
         if (!srcTchId) { showToast('Pilih guru terlebih dahulu dari dropdown.', 'warning'); return; }
-        if (pass) {
-          const tObj = (STATE.master.teachers || []).find(x => x.TeacherID === srcTchId);
-          if (tObj) {
-            await callBackend('saveTeacher', [STATE.token, {
-              TeacherID: srcTchId, FullName: name, NIP: tObj.NIP || '', Username: user, Password: pass, Phone: phone, SubjectIDs: tObj.SubjectIDs || ''
-            }], 'Memperbarui password guru pengawas...');
+        const tObj = (STATE.master.teachers || []).find(x => x.TeacherID === srcTchId);
+        if (!tObj) { showToast('Data guru tidak ditemukan. Muat ulang data lalu coba lagi.', 'error'); return; }
+        if (!manualExistingTeacher) {
+          const confirmed = await confirmAppAction(
+            'Tugaskan Guru sebagai Pengawas Ruang?',
+            supervisorRoleOutcomeText(tObj, roomName),
+            'Ya, Tugaskan Pengawas', 'warning', 'fa-user-shield');
+          if (!confirmed) return;
+        }
+        if (pass || manualExistingTeacher) {
+          const saveRes = await callBackend('saveTeacher', [STATE.token, {
+            TeacherID: srcTchId, FullName: name, NIP: tObj.NIP || '', Username: tObj.Username,
+            Password: pass, Phone: phone, SubjectIDs: tObj.SubjectIDs || ''
+          }], 'Memperbarui akun guru pengawas...');
+          if (!saveRes || !saveRes.success) {
+            showToast((saveRes && saveRes.message) ? saveRes.message : 'Gagal memperbarui akun guru pengawas.', 'error');
+            return;
           }
         }
-        cfg.proctors[user.toLowerCase()] = { RoomID: roomId, RoomName: rmObj ? rmObj.RoomName : 'Semua Ruang', isTeacher: true };
+        cfg.proctors[String(tObj.Username).toLowerCase()] = { RoomID: roomId, RoomName: roomName, isTeacher: true };
         await persistV51Config(cfg, 'Menugaskan guru sebagai pengawas...');
         closeUniversalModal();
         showToast('Guru berhasil ditugaskan sebagai Pengawas Ruang!', 'success');
@@ -9120,7 +9330,7 @@
       if (oldUsername && oldUsername.toLowerCase() !== user.toLowerCase()) {
         delete cfg.proctors[oldUsername.toLowerCase()];
       }
-      cfg.proctors[user.toLowerCase()] = { RoomID: roomId, RoomName: rmObj ? rmObj.RoomName : 'Semua Ruang', isTeacher: Boolean(isExistingTeacher) };
+      cfg.proctors[user.toLowerCase()] = { RoomID: roomId, RoomName: roomName, isTeacher: Boolean(isExistingTeacher) };
       await persistV51Config(cfg, null);
 
       closeUniversalModal();
@@ -10746,8 +10956,9 @@
       return Boolean(STATE.session && STATE.token && STATE.session.Role === 'SISWA');
     }
     function gtkaIsTeacherGameUser() {
-      return Boolean(STATE.session && STATE.token && STATE.session.Role === 'GURU' &&
-        !(typeof getCurrentProctorInfo === 'function' && getCurrentProctorInfo()));
+      if (!STATE.session || !STATE.token || STATE.session.Role !== 'GURU') return false;
+      const role = getCurrentRoleInfo();
+      return !role.isRestricted;
     }
     function gtkaSetStatus(id, message, type) {
       const el = document.getElementById(id);
@@ -12749,7 +12960,7 @@
       classEl.value = Array.from(classEl.options).some(function(o){ return o.value === prevClass; }) ? prevClass : '';
       const sessionSubjects = String((STATE.session && STATE.session.SubjectIDs) || '')
         .split(',').map(function(x){ return x.trim(); }).filter(Boolean);
-      const isAdmin = Boolean(STATE.session && STATE.session.IsAdmin !== false) ||
+      const isAdmin = Boolean(STATE.session && STATE.session.IsAdmin === true) ||
         sessionSubjects.includes('ALL');
       subjectEl.replaceChildren();
       const allSubject = document.createElement('option');
@@ -12757,7 +12968,7 @@
       subjectEl.appendChild(allSubject);
       gtkaArray(STATE.master && STATE.master.subjects)
         .filter(function(sub) {
-          return isAdmin || !sessionSubjects.length || sessionSubjects.includes(String(sub.SubjectID));
+          return isAdmin || sessionSubjects.includes(String(sub.SubjectID));
         })
         .forEach(function(sub) {
           const opt = document.createElement('option');
@@ -14455,6 +14666,15 @@
         if (!item.Topic) add('Topik wajib diisi.');
         if (!/^C[1-6]$/.test(item.CognitiveLevel)) add('Level kognitif harus C1 sampai C6.');
         if (!item.Discussion) add('Pembahasan wajib diisi.');
+        if (item.diagramDraft) {
+          try {
+            const draftSpec = aiDiagramValidateSpec(item.diagramDraft);
+            const savedSpec = item.imageSpec ? aiDiagramValidateSpec(item.imageSpec) : null;
+            if (!savedSpec || JSON.stringify(draftSpec) !== JSON.stringify(savedSpec)) {
+              add('Diagram sudah diubah. Tekan Gambar Ulang Diagram sebelum menyimpan.');
+            }
+          } catch (e) { add('Data diagram belum valid: ' + e.message); }
+        }
         if (item.QuestionType === 'PGK' && item.Options.filter(o => o.IsCorrect).length < 2) add('PGK minimal 2 kunci benar.');
         const optTexts = item.Options.map(o => o.OptionText.toLowerCase().replace(/\s+/g, ' ')).filter(Boolean);
         if (new Set(optTexts).size !== optTexts.length) add('Ada opsi/pernyataan yang isinya duplikat.');
@@ -14616,12 +14836,7 @@
             <label class="btn btn-outline btn-sm"><i class="fa-solid fa-image"></i> Upload Gambar Soal<input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="aiUploadImage(this,${idx},-1)"></label>
             ${q.QuestionImageURL ? `<button type="button" class="btn btn-outline btn-sm" onclick="aiRemoveQuestionImage(${idx})">Hapus Gambar Soal</button>` : ''}
           </div>
-          <div class="form-group" style="margin-top:12px;">
-            <label>Data Diagram CBT (JSON, kosongkan bila tanpa diagram)</label>
-            <textarea class="form-control ai-diagram-json" id="aiDiagramSpec${idx}" placeholder='{"type":"bar","title":"Data","labels":["A","B"],"values":[3,5]}'>${escapeHtml(q.imageSpec ? JSON.stringify(q.imageSpec, null, 2) : '')}</textarea>
-            <div style="font-size:12px;color:var(--text-muted);">Jenis: ${AI_DIAGRAM_TYPES.join(', ')}.</div>
-            <button type="button" class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="aiApplyDiagram(${idx})"><i class="fa-solid fa-chart-column"></i> Gambar Ulang Diagram</button>
-          </div>
+          ${aiDiagramEditorHtml(q, idx)}
           ${opts}
           ${q.QuestionType !== 'ESSAY' ? `<button type="button" class="btn btn-outline btn-sm" onclick="aiAddOption(${idx})"><i class="fa-solid fa-plus"></i> Tambah Opsi/Pernyataan</button>` : ''}
           ${aiField(idx, 'Discussion', q.Discussion, 'Pembahasan / Pedoman Jawaban *', 80)}
@@ -14668,27 +14883,415 @@
       if (!file) return;
       try {
         const result = await compressImageUpload(file, oi < 0 ? IMAGE_UPLOAD_LIMITS.question : IMAGE_UPLOAD_LIMITS.option);
-        if (oi < 0) { AIQ.items[idx].QuestionImageURL = result.dataUrl; AIQ.items[idx].imageSpec = null; }
+        if (oi < 0) { AIQ.items[idx].QuestionImageURL = result.dataUrl; AIQ.items[idx].imageSpec = null; AIQ.items[idx].diagramDraft = null; AIQ.items[idx].diagramJsonText = null; AIQ.items[idx].diagramError = ''; }
         else AIQ.items[idx].Options[oi].OptionImageURL = result.dataUrl;
         aiValidateAll(); aiRenderResults();
         showToast('Gambar siap disimpan (' + Math.round(result.bytes / 1024) + ' KB).', 'success');
       } catch (e) { showToast(e.message, 'error'); }
     }
-    function aiRemoveQuestionImage(idx) { AIQ.items[idx].QuestionImageURL = ''; AIQ.items[idx].imageSpec = null; aiValidateAll(); aiRenderResults(); }
+    function aiRemoveQuestionImage(idx) { AIQ.items[idx].QuestionImageURL = ''; AIQ.items[idx].imageSpec = null; AIQ.items[idx].diagramDraft = null; AIQ.items[idx].diagramJsonText = null; AIQ.items[idx].diagramError = ''; aiValidateAll(); aiRenderResults(); }
     function aiRemoveOptionImage(idx, oi) { AIQ.items[idx].Options[oi].OptionImageURL = ''; aiValidateAll(); aiRenderResults(); }
-    function aiApplyDiagram(idx) {
-      const text = aiEl('aiDiagramSpec' + idx).value.trim();
+    /* --- Editor diagram ramah guru (JSON hanya di Lanjutan) --- */
+    const AI_DIAGRAM_TYPE_LABELS = {
+      bar:'Diagram Batang', line:'Diagram Garis', pie:'Diagram Lingkaran', table:'Tabel',
+      numberline:'Garis Bilangan', fraction_circle:'Pecahan Lingkaran', fraction_rect:'Pecahan Persegi Panjang',
+      rectangle:'Persegi Panjang', square:'Persegi', triangle:'Segitiga', circle:'Lingkaran', coordinate:'Denah Koordinat'
+    };
+    function aiDiagramTypeLabel(q, type) {
+      const code = aiItemLanguage(q);
+      const en = { bar:'Bar Chart', line:'Line Chart', pie:'Pie Chart', table:'Table', numberline:'Number Line',
+        fraction_circle:'Fraction Circle', fraction_rect:'Fraction Rectangle', rectangle:'Rectangle', square:'Square',
+        triangle:'Triangle', circle:'Circle', coordinate:'Coordinate Plane' };
+      const ar = { bar:'رسم بياني بالأعمدة', line:'رسم بياني خطي', pie:'رسم بياني دائري', table:'جدول', numberline:'خط الأعداد',
+        fraction_circle:'كسر دائري', fraction_rect:'كسر مستطيل', rectangle:'مستطيل', square:'مربع',
+        triangle:'مثلث', circle:'دائرة', coordinate:'مستوى إحداثي' };
+      if (code === 'en' || code === 'en+id') return en[type] || AI_DIAGRAM_TYPE_LABELS[type];
+      if (code === 'ar' || code === 'ar+id') return ar[type] || AI_DIAGRAM_TYPE_LABELS[type];
+      return AI_DIAGRAM_TYPE_LABELS[type];
+    }
+    function aiDiagramUi(q) {
+      const code = aiItemLanguage(q);
+      const base = {
+        heading:'Diagram CBT', intro:'Ubah judul, label, dan angka di bawah ini, lalu tekan Gambar Ulang Diagram. Tidak perlu menulis kode.',
+        type:'Jenis Diagram', title:'Judul Diagram', label:'Label', value:'Nilai', addRow:'Tambah Baris', addPoint:'Tambah Titik',
+        addColumn:'Tambah Kolom', redraw:'Gambar Ulang Diagram', remove:'Hapus Diagram', cancel:'Batalkan Diagram',
+        create:'Buat Diagram CBT', createHelp:'Diagram digambar akurat oleh CBT dari angka yang guru isi.',
+        advanced:'Lanjutan: Data JSON', advancedHelp:'Hanya untuk pengguna mahir. Perubahan JSON yang valid akan mengisi form di atas; perubahan form juga memperbarui JSON ini.',
+        pointLabel:'Nama Titik', numerator:'Pembilang (bagian diarsir)', denominator:'Penyebut (jumlah bagian)',
+        length:'Panjang', width:'Lebar', side:'Panjang Sisi', base:'Alas', height:'Tinggi', radius:'Jari-jari', unit:'Satuan',
+        min:'Nilai Terkecil', max:'Nilai Terbesar', step:'Jarak Antarangka', mark:'Tanda pada Garis Bilangan'
+      };
+      if (code === 'en' || code === 'en+id') return Object.assign({}, base, {
+        heading:'CBT Diagram', intro:'Edit the title, labels, and numbers below, then press Redraw Diagram. No code needed.',
+        type:'Diagram Type', title:'Diagram Title', label:'Label', value:'Value', addRow:'Add Row', addPoint:'Add Point',
+        addColumn:'Add Column', redraw:'Redraw Diagram', remove:'Remove Diagram', cancel:'Cancel Diagram',
+        create:'Create CBT Diagram', createHelp:'CBT draws the diagram accurately from the numbers you enter.',
+        advanced:'Advanced: JSON Data', advancedHelp:'For advanced users only. Valid JSON fills the form above; form changes also update this JSON.',
+        pointLabel:'Point Name', numerator:'Numerator (shaded parts)', denominator:'Denominator (total parts)',
+        length:'Length', width:'Width', side:'Side Length', base:'Base', height:'Height', radius:'Radius', unit:'Unit',
+        min:'Minimum Value', max:'Maximum Value', step:'Step Between Numbers', mark:'Mark on Number Line'
+      });
+      if (code === 'ar' || code === 'ar+id') return Object.assign({}, base, {
+        heading:'رسم CBT البياني', intro:'عدّل العنوان والتسميات والأرقام ثم اضغط إعادة رسم الرسم البياني.',
+        type:'نوع الرسم البياني', title:'عنوان الرسم البياني', label:'التسمية', value:'القيمة', addRow:'إضافة صف', addPoint:'إضافة نقطة',
+        redraw:'إعادة رسم الرسم البياني', remove:'حذف الرسم البياني', create:'إنشاء رسم CBT البياني',
+        advanced:'متقدم: بيانات JSON', pointLabel:'اسم النقطة'
+      });
+      if (code === 'jv-Latn') return Object.assign({}, base, {
+        intro:'Owahi judhul, label, lan angka ing ngisor iki, banjur pencet Gambar Ulang Diagram. Ora perlu nulis kode.',
+        type:'Jinis Diagram', title:'Judhul Diagram', addRow:'Tambah Baris', redraw:'Gambar Ulang Diagram',
+        remove:'Busak Diagram', create:'Gawe Diagram CBT', advanced:'Lanjutan: Data JSON'
+      });
+      return base;
+    }
+    function aiDiagramParseNumber(value) {
+      if (typeof value === 'number') return value;
+      const text = String(value ?? '').trim().replace(/\s+/g, '').replace(',', '.');
+      return text === '' ? NaN : Number(text);
+    }
+    function aiDiagramDefaultSpec(type, previous) {
+      const prev = previous && typeof previous === 'object' ? previous : {};
+      const spec = { type: AI_DIAGRAM_TYPES.includes(type) ? type : 'bar', title: String(prev.title || '') };
+      if (['bar','line','pie'].includes(spec.type)) {
+        spec.labels = Array.isArray(prev.labels) && prev.labels.length ? prev.labels.slice(0, 12).map(String) : ['A','B'];
+        spec.values = spec.labels.map((_, i) => Array.isArray(prev.values) && prev.values[i] !== undefined ? prev.values[i] : (i === 0 ? 3 : 5));
+      } else if (spec.type === 'table') {
+        spec.rows = Array.isArray(prev.rows) && prev.rows.length
+          ? prev.rows.slice(0, 10).map(r => (Array.isArray(r) ? r : [r]).slice(0, 6).map(String))
+          : [['Keterangan','Nilai'],['A','3'],['B','5']];
+        const cols = Math.max(...spec.rows.map(r => r.length));
+        spec.rows = spec.rows.map(r => Array.from({ length: cols }, (_, i) => r[i] || ''));
+      } else if (spec.type === 'numberline') {
+        spec.min = prev.min ?? 0; spec.max = prev.max ?? 10; spec.step = prev.step ?? 1;
+        spec.points = Array.isArray(prev.points) && prev.points.length
+          ? prev.points.slice(0, 8).map(p => ({ x: p.x ?? p.value ?? 0, label: String(p.label || '') }))
+          : [{ x: 2, label: 'A' }];
+      } else if (spec.type === 'fraction_circle' || spec.type === 'fraction_rect') {
+        spec.numerator = prev.numerator ?? 3; spec.denominator = prev.denominator ?? 4;
+      } else if (spec.type === 'rectangle') {
+        spec.length = prev.length ?? 14; spec.width = prev.width ?? 9; spec.unit = String(prev.unit || 'cm');
+      } else if (spec.type === 'square') {
+        spec.side = prev.side ?? prev.length ?? 8; spec.unit = String(prev.unit || 'cm');
+      } else if (spec.type === 'triangle') {
+        spec.base = prev.base ?? prev.length ?? 10; spec.height = prev.height ?? prev.width ?? 6; spec.unit = String(prev.unit || 'cm');
+      } else if (spec.type === 'circle') {
+        spec.radius = prev.radius ?? 7; spec.unit = String(prev.unit || 'cm');
+      } else if (spec.type === 'coordinate') {
+        spec.points = Array.isArray(prev.points) && prev.points.length
+          ? prev.points.slice(0, 12).map(p => ({ x: p.x ?? p.value ?? 0, y: p.y ?? 0, label: String(p.label || '') }))
+          : [{ x: 2, y: 3, label: 'A' }];
+      }
+      return spec;
+    }
+    function aiDiagramNormalizeSpec(spec) {
+      if (!spec || typeof spec !== 'object' || Array.isArray(spec)) throw new Error('data diagram harus berupa objek.');
+      const type = String(spec.type || '').toLowerCase();
+      if (!AI_DIAGRAM_TYPES.includes(type)) throw new Error('jenis diagram "' + (type || '(kosong)') + '" tidak didukung.');
+      const normalized = aiDiagramDefaultSpec(type, spec);
+      const known = new Set(['type','title','labels','values','rows','points','min','max','step','numerator','denominator','length','width','side','base','height','radius','unit']);
+      Object.keys(spec).forEach(k => { if (!known.has(k)) normalized[k] = spec[k]; });
+      return normalized;
+    }
+    function aiDiagramValidateSpec(spec) {
+      const s = aiDiagramNormalizeSpec(spec);
+      const needNumber = (value, name) => {
+        const n = aiDiagramParseNumber(value);
+        if (!Number.isFinite(n)) throw new Error(name + ' harus diisi angka.');
+        return n;
+      };
+      if (['bar','line','pie'].includes(s.type)) {
+        if (!s.labels.length) throw new Error('minimal ada satu baris label dan nilai.');
+        s.labels.forEach((label, i) => { if (!String(label).trim()) throw new Error('label baris ' + (i + 1) + ' belum diisi.'); });
+        const values = s.values.map((v, i) => needNumber(v, 'nilai baris ' + (i + 1)));
+        if (values.some(v => v < 0)) throw new Error('nilai diagram tidak boleh negatif.');
+        if (s.type === 'pie' && values.reduce((a, b) => a + b, 0) <= 0) throw new Error('total diagram lingkaran harus lebih dari 0.');
+        s.values = values;
+      } else if (s.type === 'table') {
+        if (!s.rows.length || !s.rows[0].length) throw new Error('tabel minimal memiliki satu baris dan satu kolom.');
+        s.rows.forEach((row, i) => { if (!row.some(cell => String(cell).trim())) throw new Error('baris tabel ' + (i + 1) + ' masih kosong.'); });
+      } else if (s.type === 'numberline') {
+        s.min = needNumber(s.min, 'nilai terkecil'); s.max = needNumber(s.max, 'nilai terbesar'); s.step = needNumber(s.step, 'jarak antarangka');
+        if (s.max <= s.min) throw new Error('nilai terbesar harus lebih besar dari nilai terkecil.');
+        if (s.step <= 0) throw new Error('jarak antarangka harus lebih dari 0.');
+        if ((s.max - s.min) / s.step > 40) throw new Error('angka pada garis bilangan terlalu rapat. Perbesar jarak antarangka.');
+        s.points = s.points.map((p, i) => {
+          const x = needNumber(p.x, 'posisi tanda ' + (i + 1));
+          if (x < s.min || x > s.max) throw new Error('tanda ' + (i + 1) + ' berada di luar rentang garis bilangan.');
+          return { x, label: String(p.label || '') };
+        });
+      } else if (s.type === 'fraction_circle' || s.type === 'fraction_rect') {
+        s.numerator = needNumber(s.numerator, 'pembilang'); s.denominator = needNumber(s.denominator, 'penyebut');
+        if (!Number.isInteger(s.numerator) || !Number.isInteger(s.denominator)) throw new Error('pembilang dan penyebut harus bilangan bulat.');
+        if (s.denominator < 1 || s.denominator > 24) throw new Error('penyebut harus antara 1 sampai 24.');
+        if (s.numerator < 0 || s.numerator > s.denominator) throw new Error('pembilang harus antara 0 sampai penyebut.');
+      } else if (['rectangle','square','triangle','circle'].includes(s.type)) {
+        const fields = { rectangle:[['length','panjang'],['width','lebar']], square:[['side','panjang sisi']],
+          triangle:[['base','alas'],['height','tinggi']], circle:[['radius','jari-jari']] }[s.type];
+        fields.forEach(([field, name]) => {
+          s[field] = needNumber(s[field], name);
+          if (s[field] <= 0) throw new Error(name + ' harus lebih dari 0.');
+        });
+        s.unit = String(s.unit || 'cm').trim() || 'cm';
+      } else if (s.type === 'coordinate') {
+        if (!s.points.length) throw new Error('minimal ada satu titik koordinat.');
+        s.points = s.points.map((p, i) => {
+          const x = needNumber(p.x, 'koordinat x titik ' + (i + 1));
+          const y = needNumber(p.y, 'koordinat y titik ' + (i + 1));
+          if (x < 0 || y < 0 || x > 30 || y > 30) throw new Error('koordinat titik ' + (i + 1) + ' harus antara 0 sampai 30.');
+          return { x, y, label: String(p.label || '') };
+        });
+      }
+      return s;
+    }
+    function aiDiagramEnsureDraft(q) {
+      if (!q.diagramDraft && q.imageSpec) {
+        try { q.diagramDraft = aiDiagramNormalizeSpec(q.imageSpec); } catch (e) { q.diagramDraft = null; }
+      }
+      return q.diagramDraft || null;
+    }
+    function aiDiagramTextAttrs(q, value) { return aiFieldAttrs(q, 'QuestionText', value); }
+    function aiDiagramEditorHtml(q, idx) {
+      const t = aiDiagramUi(q);
+      const draft = aiDiagramEnsureDraft(q);
+      if (!draft) {
+        return '<div class="ai-diagram-editor"><h4><i class="fa-solid fa-chart-column"></i> ' + escapeHtml(t.heading) + '</h4>' +
+          '<p class="ai-diagram-help">' + escapeHtml(t.createHelp) + '</p>' +
+          '<button type="button" class="btn btn-outline" onclick="aiDiagramStart(' + idx + ')"><i class="fa-solid fa-plus"></i> ' + escapeHtml(t.create) + '</button></div>';
+      }
+      const typeOptions = AI_DIAGRAM_TYPES.map(type =>
+        '<option value="' + type + '"' + (draft.type === type ? ' selected' : '') + '>' + escapeHtml(aiDiagramTypeLabel(q, type)) + '</option>').join('');
+      let body = '';
+      const deleteBtn = (handler, label, noMargin) => '<button type="button" class="btn btn-outline ai-diagram-delete"' +
+        (noMargin ? ' style="margin-top:0;"' : '') + ' aria-label="' + escapeHtml(label) +
+        '" title="' + escapeHtml(label) + '" onclick="' + handler + '"><i class="fa-solid fa-trash"></i></button>';
+      if (['bar','line','pie'].includes(draft.type)) {
+        body = '<div class="ai-diagram-rows">' + draft.labels.map((label, i) =>
+          '<div class="ai-diagram-row"><div><label>' + escapeHtml(t.label) + ' ' + (i + 1) + '</label>' +
+          '<textarea' + aiDiagramTextAttrs(q, label) + ' data-dg-row-label="' + i + '" rows="2" onchange="aiDiagramFormChanged(' + idx + ')">' + escapeHtml(label) + '</textarea></div>' +
+          '<div><label>' + escapeHtml(t.value) + '</label><input type="text" inputmode="decimal" class="form-control" data-dg-row-value="' + i +
+          '" value="' + escapeHtml(draft.values[i]) + '" onchange="aiDiagramFormChanged(' + idx + ')"></div>' +
+          deleteBtn('aiDiagramRemoveRow(' + idx + ',' + i + ')', 'Hapus baris ' + (i + 1)) + '</div>').join('') + '</div>' +
+          (draft.labels.length < 12 ? '<button type="button" class="btn btn-outline btn-sm" onclick="aiDiagramAddRow(' + idx + ')"><i class="fa-solid fa-plus"></i> ' + escapeHtml(t.addRow) + '</button>' : '');
+      } else if (draft.type === 'table') {
+        const cols = draft.rows[0] ? draft.rows[0].length : 1;
+        body = '<div class="ai-diagram-table-wrap"><div class="ai-diagram-table" style="grid-template-columns:repeat(' + cols + ',minmax(138px,1fr)) 46px;">' +
+          draft.rows.map((row, ri) => row.map((cell, ci) =>
+            '<input type="text"' + aiDiagramTextAttrs(q, cell) + ' data-dg-cell="' + ri + ':' + ci + '" value="' + escapeHtml(cell) +
+            '" aria-label="Baris ' + (ri + 1) + ' kolom ' + (ci + 1) + '" onchange="aiDiagramFormChanged(' + idx + ')">').join('') +
+            deleteBtn('aiDiagramRemoveTableRow(' + idx + ',' + ri + ')', 'Hapus baris tabel ' + (ri + 1), true)).join('') +
+          '</div></div><div class="ai-actions">' +
+          (draft.rows.length < 10 ? '<button type="button" class="btn btn-outline btn-sm" onclick="aiDiagramAddTableRow(' + idx + ')"><i class="fa-solid fa-plus"></i> ' + escapeHtml(t.addRow) + '</button>' : '') +
+          (cols < 6 ? '<button type="button" class="btn btn-outline btn-sm" onclick="aiDiagramAddTableColumn(' + idx + ')"><i class="fa-solid fa-plus"></i> ' + escapeHtml(t.addColumn) + '</button>' : '') +
+          (cols > 1 ? '<button type="button" class="btn btn-outline btn-sm" onclick="aiDiagramRemoveTableColumn(' + idx + ')">Hapus Kolom Terakhir</button>' : '') + '</div>';
+      } else if (draft.type === 'numberline' || draft.type === 'coordinate') {
+        const isCoordinate = draft.type === 'coordinate';
+        const params = isCoordinate ? '' : '<div class="ai-diagram-grid">' +
+          [['min',t.min],['max',t.max],['step',t.step]].map(([field, label]) =>
+            '<div class="form-group"><label>' + escapeHtml(label) + '</label><input type="text" inputmode="decimal" class="form-control" data-dg-param="' + field +
+            '" value="' + escapeHtml(draft[field]) + '" onchange="aiDiagramFormChanged(' + idx + ')"></div>').join('') + '</div>';
+        body = params + '<div class="ai-diagram-rows">' + draft.points.map((p, i) =>
+          '<div class="ai-diagram-row' + (isCoordinate ? ' coordinate' : '') + '"><div><label>' + escapeHtml(isCoordinate ? t.pointLabel : t.mark) + ' ' + (i + 1) + '</label>' +
+          '<input type="text"' + aiDiagramTextAttrs(q, p.label) + ' data-dg-point-label="' + i + '" value="' + escapeHtml(p.label) +
+          '" onchange="aiDiagramFormChanged(' + idx + ')"></div>' +
+          '<div><label>' + (isCoordinate ? 'x' : escapeHtml(t.value)) + '</label><input type="text" inputmode="decimal" class="form-control" data-dg-point-x="' + i +
+          '" value="' + escapeHtml(p.x) + '" onchange="aiDiagramFormChanged(' + idx + ')"></div>' +
+          (isCoordinate ? '<div><label>y</label><input type="text" inputmode="decimal" class="form-control" data-dg-point-y="' + i +
+            '" value="' + escapeHtml(p.y) + '" onchange="aiDiagramFormChanged(' + idx + ')"></div>' : '') +
+          deleteBtn('aiDiagramRemovePoint(' + idx + ',' + i + ')', 'Hapus titik ' + (i + 1)) + '</div>').join('') + '</div>' +
+          (draft.points.length < (isCoordinate ? 12 : 8)
+            ? '<button type="button" class="btn btn-outline btn-sm" onclick="aiDiagramAddPoint(' + idx + ')"><i class="fa-solid fa-plus"></i> ' + escapeHtml(t.addPoint) + '</button>' : '');
+      } else {
+        const fields = draft.type === 'fraction_circle' || draft.type === 'fraction_rect'
+          ? [['numerator',t.numerator],['denominator',t.denominator]]
+          : draft.type === 'rectangle' ? [['length',t.length],['width',t.width],['unit',t.unit]]
+          : draft.type === 'square' ? [['side',t.side],['unit',t.unit]]
+          : draft.type === 'triangle' ? [['base',t.base],['height',t.height],['unit',t.unit]]
+          : [['radius',t.radius],['unit',t.unit]];
+        body = '<div class="ai-diagram-grid" style="margin-top:12px;">' + fields.map(([field, label]) =>
+          '<div class="form-group"><label>' + escapeHtml(label) + '</label><input type="text" ' +
+          (field === 'unit' ? aiDiagramTextAttrs(q, draft[field]) : 'inputmode="decimal" class="form-control"') +
+          ' data-dg-param="' + field + '" value="' + escapeHtml(draft[field]) + '" onchange="aiDiagramFormChanged(' + idx + ')"></div>').join('') + '</div>';
+      }
+      const jsonText = q.diagramJsonText !== undefined && q.diagramJsonText !== null
+        ? q.diagramJsonText : JSON.stringify(draft, null, 2);
+      return '<div class="ai-diagram-editor" id="aiDiagramEditor' + idx + '">' +
+        '<h4><i class="fa-solid fa-chart-column"></i> ' + escapeHtml(t.heading) + ' — ' + escapeHtml(aiDiagramTypeLabel(q, draft.type)) + '</h4>' +
+        '<p class="ai-diagram-help">' + escapeHtml(t.intro) + '</p>' +
+        '<div class="ai-diagram-grid">' +
+          '<div class="form-group"><label for="aiDiagramType' + idx + '">' + escapeHtml(t.type) + '</label>' +
+          '<select id="aiDiagramType' + idx + '" class="form-control" data-dg-type onchange="aiDiagramTypeChanged(' + idx + ',this.value)">' + typeOptions + '</select></div>' +
+          '<div class="form-group"><label for="aiDiagramTitle' + idx + '">' + escapeHtml(t.title) + '</label>' +
+          '<textarea id="aiDiagramTitle' + idx + '"' + aiDiagramTextAttrs(q, draft.title) + ' data-dg-title rows="2" onchange="aiDiagramFormChanged(' + idx + ')">' +
+          escapeHtml(draft.title) + '</textarea></div>' +
+        '</div>' + body +
+        (q.diagramError ? '<div class="ai-diagram-error" role="alert">' + escapeHtml(q.diagramError) + '</div>' : '') +
+        '<div class="ai-actions">' +
+          '<button type="button" class="btn btn-primary" onclick="aiApplyDiagram(' + idx + ')"><i class="fa-solid fa-chart-column"></i> ' + escapeHtml(t.redraw) + '</button>' +
+          '<button type="button" class="btn btn-outline" onclick="aiDiagramRemove(' + idx + ')">' + escapeHtml(q.imageSpec ? t.remove : t.cancel) + '</button>' +
+        '</div>' +
+        '<details class="ai-diagram-advanced"' + (q.diagramAdvancedOpen ? ' open' : '') + ' ontoggle="aiDiagramAdvancedToggle(' + idx + ',this.open)">' +
+          '<summary>' + escapeHtml(t.advanced) + '</summary>' +
+          '<p class="ai-diagram-help">' + escapeHtml(t.advancedHelp) + '</p>' +
+          '<textarea class="form-control ai-diagram-json" id="aiDiagramSpec' + idx + '" dir="ltr" lang="en" spellcheck="false" ' +
+          'oninput="aiDiagramJsonInput(' + idx + ')" onchange="aiDiagramJsonChanged(' + idx + ')">' + escapeHtml(jsonText) + '</textarea>' +
+        '</details></div>';
+    }
+    function aiDiagramCollectForm(idx) {
+      const q = AIQ.items[idx];
+      const root = aiEl('aiDiagramEditor' + idx);
+      const previous = aiDiagramEnsureDraft(q) || aiDiagramDefaultSpec('bar');
+      if (!root) return aiDiagramNormalizeSpec(previous);
+      const typeEl = root.querySelector('[data-dg-type]');
+      const type = typeEl ? typeEl.value : previous.type;
+      const spec = aiDiagramDefaultSpec(type, previous.type === type ? previous : { title: previous.title });
+      const titleEl = root.querySelector('[data-dg-title]');
+      spec.title = titleEl ? titleEl.value : '';
+      const all = selector => Array.from(root.querySelectorAll(selector));
+      if (['bar','line','pie'].includes(type)) {
+        spec.labels = all('[data-dg-row-label]').map(el => el.value);
+        spec.values = all('[data-dg-row-value]').map(el => el.value.trim());
+      } else if (type === 'table') {
+        const cells = all('[data-dg-cell]');
+        const rows = [];
+        cells.forEach(el => {
+          const [r, c] = el.getAttribute('data-dg-cell').split(':').map(Number);
+          if (!rows[r]) rows[r] = [];
+          rows[r][c] = el.value;
+        });
+        spec.rows = rows.map(row => Array.from(row, cell => cell || ''));
+      } else if (type === 'numberline' || type === 'coordinate') {
+        all('[data-dg-param]').forEach(el => { spec[el.getAttribute('data-dg-param')] = el.value.trim(); });
+        const labels = all('[data-dg-point-label]'), xs = all('[data-dg-point-x]'), ys = all('[data-dg-point-y]');
+        spec.points = labels.map((el, i) => type === 'coordinate'
+          ? { x: xs[i] ? xs[i].value.trim() : '', y: ys[i] ? ys[i].value.trim() : '', label: el.value }
+          : { x: xs[i] ? xs[i].value.trim() : '', label: el.value });
+      } else {
+        all('[data-dg-param]').forEach(el => {
+          const field = el.getAttribute('data-dg-param');
+          spec[field] = el.value.trim();
+        });
+      }
+      if (previous.type === type) {
+        const known = new Set(Object.keys(spec));
+        Object.keys(previous).forEach(k => { if (!known.has(k)) spec[k] = previous[k]; });
+      }
+      return spec;
+    }
+    function aiDiagramSyncJson(idx) {
+      const q = AIQ.items[idx];
+      q.diagramJsonText = JSON.stringify(q.diagramDraft, null, 2);
+      q.diagramJsonDirty = false;
+      const el = aiEl('aiDiagramSpec' + idx);
+      if (el) el.value = q.diagramJsonText;
+    }
+    function aiDiagramFormChanged(idx) {
+      const q = AIQ.items[idx];
+      q.diagramDraft = aiDiagramCollectForm(idx);
+      q.diagramError = '';
+      const errEl = aiEl('aiDiagramEditor' + idx)?.querySelector('.ai-diagram-error');
+      if (errEl) errEl.remove();
+      aiDiagramSyncJson(idx);
+    }
+    function aiDiagramStart(idx) {
+      const q = AIQ.items[idx];
+      q.diagramDraft = aiDiagramDefaultSpec('bar', { title:'Data', labels:['A','B'], values:[3,5] });
+      q.diagramError = ''; q.diagramAdvancedOpen = false;
+      aiDiagramSyncJson(idx);
+      aiValidateAll(); aiRenderResults();
+    }
+    function aiDiagramTypeChanged(idx, type) {
+      const q = AIQ.items[idx];
+      const current = aiDiagramCollectForm(idx);
+      q.diagramDraft = aiDiagramDefaultSpec(type, current);
+      q.diagramError = '';
+      aiDiagramSyncJson(idx);
+      aiValidateAll(); aiRenderResults();
+    }
+    function aiDiagramMutate(idx, mutate) {
+      const q = AIQ.items[idx];
+      q.diagramDraft = aiDiagramNormalizeSpec(aiDiagramCollectForm(idx));
+      mutate(q.diagramDraft);
+      q.diagramError = '';
+      aiDiagramSyncJson(idx);
+      aiValidateAll(); aiRenderResults();
+    }
+    function aiDiagramAddRow(idx) {
+      aiDiagramMutate(idx, d => { if (d.labels.length < 12) { d.labels.push('Baru'); d.values.push(0); } });
+    }
+    function aiDiagramRemoveRow(idx, row) {
+      aiDiagramMutate(idx, d => { if (d.labels.length > 1) { d.labels.splice(row, 1); d.values.splice(row, 1); } });
+    }
+    function aiDiagramAddPoint(idx) {
+      aiDiagramMutate(idx, d => {
+        const max = d.type === 'coordinate' ? 12 : 8;
+        if (d.points.length < max) d.points.push(d.type === 'coordinate' ? { x:0, y:0, label:'' } : { x:d.min || 0, label:'' });
+      });
+    }
+    function aiDiagramRemovePoint(idx, row) {
+      aiDiagramMutate(idx, d => { if (d.points.length > 1) d.points.splice(row, 1); });
+    }
+    function aiDiagramAddTableRow(idx) {
+      aiDiagramMutate(idx, d => { if (d.rows.length < 10) d.rows.push(d.rows[0].map(() => '')); });
+    }
+    function aiDiagramRemoveTableRow(idx, row) {
+      aiDiagramMutate(idx, d => { if (d.rows.length > 1) d.rows.splice(row, 1); });
+    }
+    function aiDiagramAddTableColumn(idx) {
+      aiDiagramMutate(idx, d => { if (d.rows[0].length < 6) d.rows.forEach(row => row.push('')); });
+    }
+    function aiDiagramRemoveTableColumn(idx) {
+      aiDiagramMutate(idx, d => { if (d.rows[0].length > 1) d.rows.forEach(row => row.pop()); });
+    }
+    function aiDiagramAdvancedToggle(idx, open) { if (AIQ.items[idx]) AIQ.items[idx].diagramAdvancedOpen = !!open; }
+    function aiDiagramJsonInput(idx) { if (AIQ.items[idx]) AIQ.items[idx].diagramJsonDirty = true; }
+    function aiDiagramJsonChanged(idx) {
+      const q = AIQ.items[idx];
+      const text = aiEl('aiDiagramSpec' + idx).value;
+      q.diagramJsonText = text;
+      q.diagramAdvancedOpen = true;
       try {
-        if (!text) { AIQ.items[idx].imageSpec = null; AIQ.items[idx].QuestionImageURL = ''; }
-        else {
-          const spec = JSON.parse(text);
-          AIQ.items[idx].QuestionImageURL = aiRenderDiagram(spec);
-          AIQ.items[idx].imageSpec = spec;
+        q.diagramDraft = aiDiagramValidateSpec(JSON.parse(text));
+        q.diagramError = '';
+        aiDiagramSyncJson(idx);
+        aiValidateAll(); aiRenderResults();
+        showToast('Data JSON valid dan form diagram sudah diperbarui.', 'success');
+      } catch (e) {
+        q.diagramError = 'Data JSON belum valid: ' + e.message;
+        aiValidateAll(); aiRenderResults();
+        showToast(q.diagramError, 'error');
+      }
+    }
+    function aiDiagramRemove(idx) {
+      const q = AIQ.items[idx];
+      if (q.imageSpec) q.QuestionImageURL = '';
+      q.imageSpec = null; q.diagramDraft = null; q.diagramJsonText = null;
+      q.diagramJsonDirty = false; q.diagramAdvancedOpen = false; q.diagramError = '';
+      aiValidateAll(); aiRenderResults();
+    }
+    function aiApplyDiagram(idx) {
+      const q = AIQ.items[idx];
+      try {
+        let spec;
+        if (q.diagramJsonDirty) {
+          const text = aiEl('aiDiagramSpec' + idx).value.trim();
+          if (!text) throw new Error('data JSON kosong. Gunakan tombol Hapus Diagram bila diagram tidak diperlukan.');
+          spec = aiDiagramValidateSpec(JSON.parse(text));
+        } else {
+          spec = aiDiagramValidateSpec(aiDiagramCollectForm(idx));
         }
-        AIQ.items[idx].aiWarnings = [];
+        q.QuestionImageURL = aiRenderDiagram(spec);
+        q.imageSpec = spec;
+        q.diagramDraft = aiDiagramNormalizeSpec(spec);
+        q.diagramError = '';
+        q.aiWarnings = [];
+        aiDiagramSyncJson(idx);
         aiValidateAll(); aiRenderResults();
         showToast('Diagram berhasil digambar ulang.', 'success');
-      } catch (e) { showToast('Data diagram tidak valid: ' + e.message, 'error'); }
+      } catch (e) {
+        q.diagramError = 'Diagram belum bisa digambar: ' + e.message;
+        aiValidateAll(); aiRenderResults();
+        showToast(q.diagramError, 'error');
+      }
     }
     function aiPreviewStudent(idx) {
       const q = AIQ.items[idx];
@@ -14742,7 +15345,7 @@
       }
       const payload = valid.map(q => {
         const copy = JSON.parse(JSON.stringify(q));
-        delete copy.imageSpec; delete copy.aiWarnings; delete copy.OutputLanguage;
+        delete copy.imageSpec; delete copy.diagramDraft; delete copy.diagramJsonText; delete copy.diagramJsonDirty; delete copy.diagramAdvancedOpen; delete copy.diagramError; delete copy.aiWarnings; delete copy.OutputLanguage;
         return copy;
       });
       const res = await callBackend('commitWordImportQuestions', [STATE.token, bankId, payload], 'Menyimpan ' + payload.length + ' soal AI ke Bank Soal...');
