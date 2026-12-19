@@ -1357,6 +1357,16 @@
     .gtka-font-controls{display:inline-flex;gap:6px;margin-left:auto}
     .gtka-font-controls button{min-width:52px;min-height:48px;border:2px solid var(--border);border-radius:12px;background:#fff;font-weight:900;cursor:pointer}
     .gtka-font-controls button[aria-pressed="true"]{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+    .gtka-cheat-status{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 9px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;font-size:12.5px;font-weight:900;line-height:1.25}
+    .gtka-cheat-status.hidden{display:none!important}
+    .gtka-anticheat-box{border:2px solid #f59e0b;background:#fffbeb;border-radius:14px;padding:13px 14px;margin:14px 0}
+    .gtka-anticheat-box.hidden{display:none!important}
+    .gtka-anticheat-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+    .gtka-anticheat-controls .gtka-field{min-width:min(100%,220px)}
+    .gtka-package-anticheat{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin-top:12px;padding:11px;border:1px solid #fcd34d;border-radius:12px;background:#fffbeb}
+    .gtka-package-anticheat .gtka-check{flex:1 1 240px;background:#fff}
+    .gtka-package-anticheat label.gtka-max-cheat{display:grid;gap:5px;font-weight:800}
+    .gtka-package-anticheat input[type="number"]{width:120px;min-height:48px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;font:inherit}
     .gtka-save-state{font-weight:800;color:#166534}.gtka-save-state.saving{color:#92400e}.gtka-save-state.error{color:#b91c1c}
     .gtka-instruction{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:700;border:1px solid}
     .gtka-instruction.pg{background:#dbeafe;border-color:#93c5fd;color:#1e3a8a}
@@ -2317,8 +2327,8 @@
               <div class="form-group">
                 <label for="aiGeminiModel">Model Gemini</label>
                 <select id="aiGeminiModel" class="form-control" onchange="aiModelChanged()">
-                  <option value="gemini-3.8-flash" selected>Gemini 3.8 Flash — Terbaik (disarankan)</option>
-                  <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite — Hemat kuota</option>
+                  <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite — Pilihan utama (hemat kuota)</option>
+                  <option value="gemini-3.8-flash">Gemini 3.8 Flash — Terbaik</option>
                   <option value="gemini-3.6-flash">Gemini 3.6 Flash — Alternatif</option>
                   <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite — Alternatif hemat</option>
                   <option value="custom">Model lain (isi sendiri)</option>
@@ -2327,7 +2337,7 @@
               </div>
               <div class="form-group hidden" id="aiCustomModelWrap">
                 <label for="aiGeminiModelCustom">Nama Model</label>
-                <input type="text" id="aiGeminiModelCustom" class="form-control" autocomplete="off" placeholder="contoh: gemini-3.8-flash">
+                <input type="text" id="aiGeminiModelCustom" class="form-control" autocomplete="off" placeholder="contoh: gemini-3.5-flash-lite">
               </div>
             </div>
           </div>
@@ -2989,6 +2999,16 @@
               <div class="gtka-field"><label for="gtkaCreateClassLevel">Tingkat kelas</label><input id="gtkaCreateClassLevel" type="text" maxlength="20" placeholder="Contoh: 6"></div>
               <div class="gtka-field"><label for="gtkaCreateDuration">Durasi paket (menit)</label><input id="gtkaCreateDuration" type="number" min="1" max="600" value="60" oninput="gtkaRenderCreateMetadataSummary()"></div>
               <div class="gtka-field"><label for="gtkaCreateKkm">Target/KKM paket</label><input id="gtkaCreateKkm" type="number" min="0" max="100" value="75"></div>
+            </div>
+            <div id="gtkaCreateAntiCheatBox" class="gtka-anticheat-box hidden">
+              <strong>Anti-curang Simulasi TKA</strong>
+              <div class="gtka-muted">Default nonaktif. Bila aktif, pindah tab/minimize/blur/keluar layar penuh = 1 pelanggaran keras. Copy/cut/paste/menu konteks/resize/kursor keluar/drag = lunak 1/3, 2/3; lunak ketiga menjadi 1 keras lalu hitungan lunak reset. Spam lunak dalam 3 detik tidak dihitung lagi.</div>
+              <div class="gtka-anticheat-controls">
+                <label class="gtka-check"><input id="gtkaCreateAntiCheatEnabled" type="checkbox" onchange="gtkaCreateAntiCheatChanged()"><span><strong>Aktifkan anti-curang untuk Simulasi</strong><br><span class="gtka-muted">Hanya berlaku saat paket dikerjakan sebagai Simulasi TKA; Latihan dan Kuis Harian tidak berubah.</span></span></label>
+                <div class="gtka-field"><label for="gtkaCreateMaxCheatViolations">Batas pelanggaran keras</label><input id="gtkaCreateMaxCheatViolations" type="number" min="0" max="50" value="3" disabled><span class="gtka-muted">Default 3. Isi 0 bila hanya dicatat tanpa selesai otomatis.</span></div>
+              </div>
+            </div>
+            <div class="gtka-form">
               <div class="gtka-field"><label for="gtkaCreateTopicCode">Kode topik cadangan (soal lama)</label><input id="gtkaCreateTopicCode" type="text" maxlength="60" placeholder="Contoh: MTK-PECAHAN"></div>
               <div class="gtka-field"><label for="gtkaCreateTopicName">Nama topik cadangan (soal lama)</label><input id="gtkaCreateTopicName" type="text" maxlength="160" placeholder="Contoh: Pecahan"></div>
               <div class="gtka-field"><label for="gtkaCreateLevel">Level cadangan (soal lama)</label><select id="gtkaCreateLevel"><option value="">Tidak mengisi</option><option value="C4">C4 — Menganalisis</option><option value="C5">C5 — Mengevaluasi</option><option value="C6">C6 — Mencipta</option></select></div>
@@ -3231,6 +3251,7 @@
           <div class="gtka-session-heading">
             <strong id="gtkaSessionTitle">Latihan TKA</strong>
             <span id="gtkaSessionProgress">Memuat sesi…</span>
+            <span id="gtkaSimCheatStatus" class="gtka-cheat-status hidden" role="status" aria-live="polite"></span>
           </div>
           <div class="gtka-session-timer" role="timer" aria-label="Sisa waktu">
             <small id="gtkaSessionTimerLabel">Sisa waktu</small>
@@ -10991,6 +11012,7 @@
         STATE.examRunner && STATE.examRunner.participantId);
     }
     function gtkaResetState() {
+      gtkaSimAntiCheatArmed = false;
       gtkaStopRocketTimer();
       gtkaStopPracticeTimer();
       gtkaHideTimeoutModal();
@@ -11129,6 +11151,8 @@
       return true;
     }
     function gtkaClose() {
+      gtkaSimAntiCheatArmed = false;
+      gtkaUpdateSimCheatStatus();
       const returnTarget = gtkaReturnTarget;
       const wasDemo = gtkaDemoMode || returnTarget === 'login';
       gtkaStopRocketTimer();
@@ -11171,6 +11195,13 @@
     let gtkaPracticeSource = 'local'; // local | remote
     let gtkaRocketSource = 'local';   // local | remote
     let gtkaRemotePractice = null;
+    let gtkaSimAntiCheatArmed = false;
+    let gtkaSimCheatLastHardAt = 0;
+    let gtkaSimCheatLastSoftAt = 0;
+    let gtkaSimCheatBaseWidth = 0;
+    let gtkaSimCheatBaseHeight = 0;
+    let gtkaSimWasFullscreen = false;
+    let gtkaSimCheatResizeSuppressUntil = 0;
     let gtkaRemoteRocket = null;
     let gtkaCreateRequestId = '';
     let gtkaDailyCreateRequestId = '';
@@ -11421,13 +11452,20 @@
       }
     }
     function gtkaPackageMeta(pkg) {
-      return [
+      const parts = [
         gtkaText(pkg.SubjectName, 'Mata pelajaran'),
         'Kelas ' + gtkaText(pkg.ClassLevel),
         gtkaFmt(pkg.TotalQuestions) + ' soal',
         gtkaFmt(pkg.DurationMinutes) + ' menit',
         'Target ' + gtkaFmt(pkg.KKM)
-      ].join(' • ');
+      ];
+      if (pkg.Mode === 'SIMULASI' || pkg.Mode === 'CAMPURAN') {
+        parts.push(pkg.AntiCheatEnabled
+          ? 'Anti-curang aktif' + (gtkaNum(pkg.MaxCheatViolations, 0) > 0
+              ? ' (batas ' + gtkaFmt(pkg.MaxCheatViolations) + ' keras)' : ' (tanpa batas otomatis)')
+          : 'Anti-curang nonaktif');
+      }
+      return parts.join(' • ');
     }
     function gtkaPackageModeLabel(mode) {
       if (mode === 'SIMULASI') return 'SIMULASI TKA';
@@ -11464,7 +11502,7 @@
             : attempts ? (isSimulasi ? 'Simulasi Lagi' : 'Latihan Lagi')
             : (isSimulasi ? 'Mulai Simulasi TKA' : 'Mulai Latihan Tersinkron'),
           'btn btn-primary', function(){
-            if (isSimulasi) gtkaStartRemoteSimulation(pkg.PackageID, inGameView);
+            if (isSimulasi) gtkaStartRemoteSimulation(pkg.PackageID, inGameView, Boolean(pkg.AntiCheatEnabled));
             else gtkaStartRemotePractice(pkg.PackageID, inGameView);
           }));
         row.appendChild(actions);
@@ -11569,7 +11607,7 @@
         ? gtkaBackendState.simulationPackages.length + ' paket simulasi terbit tersedia.'
         : 'Belum ada paket simulasi tersinkron yang dapat dimulai.';
     }
-    async function gtkaStartRemoteSimulation(packageId, alreadyInGameView) {
+    async function gtkaStartRemoteSimulation(packageId, alreadyInGameView, antiCheatEnabled) {
       if (!alreadyInGameView && !gtkaOpen('simulasi', 'student', {skipChooser:true})) return;
       gtkaShowPanel('Latihan');
       gtkaPracticeSource = 'remote';
@@ -11577,6 +11615,8 @@
       document.getElementById('gtkaTitle').textContent = 'Simulasi TKA';
       document.getElementById('gtkaLatihanHeading').textContent = 'Simulasi TKA Tersinkron';
       gtkaStopPracticeTimer();
+      gtkaSimAntiCheatArmed = false;
+      if (antiCheatEnabled) requestAppFullscreen({silent:true}).catch(function(){});
       const body = document.getElementById('gtkaPracticeBody');
       body.replaceChildren(gtkaEl('div', 'gtka-status info', 'Memulai atau melanjutkan sesi simulasi di server…'));
       try {
@@ -11609,6 +11649,7 @@
       return gtkaOpen('rocket', gtkaIsTeacherGameUser() ? 'teacher' : 'student');
     }
     async function gtkaStartRemotePractice(packageId, alreadyInGameView) {
+      gtkaSimAntiCheatArmed = false;
       if (!alreadyInGameView && !gtkaOpen('latihan', 'student', {skipChooser:true})) return;
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('LATIHAN TERSINKRON — skor dari server, bukan nilai resmi', 'sync');
@@ -11627,6 +11668,7 @@
       }
     }
     async function gtkaStartRemoteRemedial(remedialId, alreadyInGameView) {
+      gtkaSimAntiCheatArmed = false;
       if (!alreadyInGameView && !gtkaOpen('latihan', 'student', {skipChooser:true})) return;
       gtkaPracticeSource = 'remote';
       gtkaSetModeBadge('MISI REMEDIAL TERSINKRON — bukan nilai resmi', 'sync');
@@ -11671,10 +11713,19 @@
         saveChain:null,
         saveState:'',
         finishing:false,
+        cheatHardCount:gtkaNum(state && state.session && state.session.CheatHardCount, 0),
+        cheatSoftCount:gtkaNum(state && state.session && state.session.CheatSoftCount, 0),
+        cheatChain:null,
         timeoutFinishFailed:false,
         initializedFor:'',
         questionStartedAt:Date.now()
       };
+      gtkaSimAntiCheatArmed = gtkaIsSimulation(gtkaRemotePractice) &&
+        Boolean(gtkaRemotePractice.session.AntiCheatEnabled) &&
+        gtkaRemotePractice.session.Status === 'IN_PROGRESS';
+      gtkaSimCheatBaseWidth = window.innerWidth;
+      gtkaSimCheatBaseHeight = window.innerHeight;
+      gtkaSimWasFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
       if (gtkaRemotePractice.session.Status === 'SUBMITTED') gtkaStopPracticeTimer();
       if (gtkaRemotePractice.session.Status === 'SUBMITTED' && state.summary) {
         if (state.ranking) state.summary.ranking = state.ranking;
@@ -11716,6 +11767,136 @@
     function gtkaIsSimulation(state) {
       return Boolean(state && state.session && state.session.Mode === 'SIMULASI_TKA');
     }
+    function gtkaSimAntiCheatActive() {
+      const state = gtkaRemotePractice;
+      const view = document.getElementById('gtkaView');
+      return Boolean(gtkaSimAntiCheatArmed && state && gtkaIsSimulation(state) &&
+        state.session.AntiCheatEnabled && state.session.Status === 'IN_PROGRESS' &&
+        !state.locked && !state.finishing && view && !view.classList.contains('hidden') &&
+        !gtkaExamRunnerActive());
+    }
+    function gtkaUpdateSimCheatStatus() {
+      const el = document.getElementById('gtkaSimCheatStatus');
+      if (!el) return;
+      const state = gtkaRemotePractice;
+      const show = Boolean(state && gtkaIsSimulation(state) && state.session.AntiCheatEnabled);
+      el.classList.toggle('hidden', !show);
+      if (!show) { el.textContent = ''; return; }
+      const max = gtkaNum(state.session.MaxCheatViolations, 0);
+      el.textContent = 'Anti-curang aktif • Pelanggaran: ' +
+        gtkaNum(state.cheatHardCount, 0) + (max > 0 ? '/' + max : '') +
+        ' keras • lunak ' + gtkaNum(state.cheatSoftCount, 0) + '/3';
+    }
+    function gtkaSimCheatReasonLabel(reason) {
+      return String(reason || '').replace(/_/g, ' ').toLowerCase();
+    }
+    function gtkaHandleSimCheatEvent(reason, isSoft) {
+      if (!gtkaSimAntiCheatActive()) return;
+      const now = Date.now();
+      if (isSoft) {
+        if (now - gtkaSimCheatLastSoftAt < 3000) return;
+        gtkaSimCheatLastSoftAt = now;
+      } else {
+        if (now - gtkaSimCheatLastHardAt < 1500) return;
+        gtkaSimCheatLastHardAt = now;
+      }
+      const state = gtkaRemotePractice;
+      const sessionId = state.session.SessionID;
+      const run = async function() {
+        if (gtkaRemotePractice !== state || state.session.SessionID !== sessionId) return;
+        try {
+          const res = await callGameBackend('recordSimulationCheatViolation', {
+            SessionID:sessionId, violationType:reason
+          });
+          if (gtkaRemotePractice !== state) return;
+          if (typeof res.hardCount === 'number') state.cheatHardCount = res.hardCount;
+          if (typeof res.softCount === 'number') state.cheatSoftCount = res.softCount;
+          state.session.CheatHardCount = state.cheatHardCount;
+          state.session.CheatSoftCount = state.cheatSoftCount;
+          gtkaUpdateSimCheatStatus();
+          if (res.ignored) return;
+          const max = gtkaNum(state.session.MaxCheatViolations, 0);
+          if (res.autoSubmitted) {
+            gtkaSimAntiCheatArmed = false;
+            state.locked = true;
+            gtkaRenderRemotePractice();
+            showCheatAlertToast('Batas pelanggaran keras tercapai. Simulasi diselesaikan otomatis oleh server.');
+            if (state.saveChain) { try { await state.saveChain; } catch (e) {} }
+            await gtkaFinishRemotePracticeInternal();
+          } else if (res.severity === 'SOFT') {
+            showCheatAlertToast('Peringatan lunak ' + state.cheatSoftCount + '/3: ' +
+              gtkaSimCheatReasonLabel(reason) +
+              '. Tiga pelanggaran lunak menjadi 1 pelanggaran keras.', true);
+          } else if (isSoft) {
+            showCheatAlertToast('3 pelanggaran lunak menjadi 1 pelanggaran keras. Total keras: ' +
+              state.cheatHardCount + (max > 0 ? '/' + max : '') + '. Hitungan lunak direset.');
+          } else {
+            showCheatAlertToast('Peringatan pelanggaran keras #' + state.cheatHardCount +
+              (max > 0 ? '/' + max : '') + ': ' + gtkaSimCheatReasonLabel(reason) +
+              '. Aktivitas ini dicatat untuk guru.');
+          }
+        } catch (err) {
+          showToast('Pelanggaran simulasi terdeteksi, tetapi laporan ke server gagal: ' + err.message, 'warning');
+        }
+      };
+      state.cheatChain = (state.cheatChain || Promise.resolve()).then(run, run);
+    }
+    document.addEventListener('visibilitychange', function() {
+      if (gtkaSimAntiCheatActive() && document.hidden) {
+        gtkaHandleSimCheatEvent('PINDAH_TAB_ATAU_MINIMIZE', false);
+      }
+    });
+    window.addEventListener('blur', function() {
+      if (gtkaSimAntiCheatActive()) gtkaHandleSimCheatEvent('KELUAR_JENDELA_SIMULASI', false);
+    });
+    ['fullscreenchange','webkitfullscreenchange'].forEach(function(evt) {
+      document.addEventListener(evt, function() {
+        const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+        const wasFs = gtkaSimWasFullscreen;
+        gtkaSimWasFullscreen = isFs;
+        gtkaSimCheatResizeSuppressUntil = Date.now() + 1200;
+        if (gtkaSimAntiCheatActive() && wasFs && !isFs &&
+            Date.now() >= _appFullscreenSuppressUntil) {
+          gtkaHandleSimCheatEvent('KELUAR_FULLSCREEN', false);
+        }
+        if (isFs) {
+          gtkaSimCheatBaseWidth = window.innerWidth;
+          gtkaSimCheatBaseHeight = window.innerHeight;
+        }
+      });
+    });
+    window.addEventListener('resize', function() {
+      if (!gtkaSimAntiCheatActive() || Date.now() < _appFullscreenSuppressUntil ||
+          Date.now() < gtkaSimCheatResizeSuppressUntil) return;
+      const w = window.innerWidth, h = window.innerHeight;
+      const baseW = Math.max(gtkaSimCheatBaseWidth || w, 1);
+      const baseH = Math.max(gtkaSimCheatBaseHeight || h, 1);
+      const orientationSwapped = Math.abs(w - baseH) < 120 && Math.abs(h - baseW) < 120;
+      if (orientationSwapped) {
+        gtkaSimCheatBaseWidth = w; gtkaSimCheatBaseHeight = h; return;
+      }
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      const isTypingMobile = _isMobileDevice && (activeTag === 'TEXTAREA' || activeTag === 'INPUT');
+      if (_isMobileDevice) {
+        if ((w / baseW) < 0.82 || ((h / baseH) < 0.72 && !isTypingMobile)) {
+          gtkaHandleSimCheatEvent('RESIZE_ATAU_SPLIT_SCREEN', true);
+        }
+      } else if (Math.abs(w - baseW) > 80 || Math.abs(h - baseH) > 80) {
+        gtkaHandleSimCheatEvent('RESIZE_ATAU_SPLIT_SCREEN', true);
+      }
+    });
+    document.addEventListener('mouseleave', function() {
+      if (gtkaSimAntiCheatActive() && !_isMobileDevice) {
+        gtkaHandleSimCheatEvent('KURSOR_KELUAR_LAYAR', true);
+      }
+    });
+    ['copy','cut','paste','contextmenu','dragstart','drop'].forEach(function(evt) {
+      document.addEventListener(evt, function(e) {
+        if (!gtkaSimAntiCheatActive()) return;
+        e.preventDefault();
+        gtkaHandleSimCheatEvent('BLOKIR_' + evt.toUpperCase(), true);
+      });
+    });
     function gtkaRemoteInputLocked(state, q) {
       if (!state || state.locked || state.session.Status === 'SUBMITTED') return true;
       if (gtkaIsSimulation(state)) return false; // jawaban boleh diubah sampai selesai
@@ -11920,6 +12101,15 @@
           fontBox.appendChild(fb);
         });
         toolbar.appendChild(fontBox);
+        if (state.session.AntiCheatEnabled) {
+          const fsBtn = gtkaButton('Layar Penuh Anti-Curang', 'btn btn-outline', function(){
+            requestAppFullscreen().catch(function(){
+              showToast('Browser menolak layar penuh. Anti-curang tetap aktif.', 'warning');
+            });
+          });
+          fsBtn.disabled = Boolean(state.locked);
+          toolbar.appendChild(fsBtn);
+        }
         body.appendChild(toolbar);
       }
       const layout = gtkaEl('div', 'gtka-sim-layout gtka-sim-font-' + fontSize +
@@ -12149,6 +12339,7 @@
         ' • Terjawab ' + answeredCount + ' dari ' + state.questions.length +
         (isSim ? ' • Ragu ' + counts.doubt : ''));
       if (isSim) gtkaUpdateSimSaveIndicator();
+      gtkaUpdateSimCheatStatus();
     }
     function gtkaRenderRemoteSelection() {
       const state = gtkaRemotePractice;
@@ -12320,6 +12511,7 @@
       const state = gtkaRemotePractice;
       if (!state || String(state.session.SessionID || '') !== String(sessionId || '')) return;
       if (state.session.Status === 'SUBMITTED') return;
+      gtkaSimAntiCheatArmed = false;
       state.locked = true;
       state.timeoutFinishFailed = false;
       // Render ulang agar semua input/navigasi benar-benar nonaktif, lalu
@@ -12379,7 +12571,10 @@
       // Timer bisa habis selagi modal konfirmasi terbuka; jalur timeout
       // yang mengambil alih, jangan finish dua kali.
       if (state.locked || state.finishing) return;
-      await gtkaFinishRemotePracticeInternal();
+      gtkaSimAntiCheatArmed = false;
+      const finished = await gtkaFinishRemotePracticeInternal();
+      if (!finished && gtkaIsSimulation(state) && state.session.AntiCheatEnabled &&
+          state.session.Status === 'IN_PROGRESS') gtkaSimAntiCheatArmed = true;
     }
     function gtkaRenderSummaryRows(body, title, rows, labelField) {
       body.appendChild(gtkaEl('h3', '', title));
@@ -12395,6 +12590,8 @@
       });
     }
     function gtkaRenderRemotePracticeSummary(summary, profile) {
+      gtkaSimAntiCheatArmed = false;
+      gtkaUpdateSimCheatStatus();
       gtkaStopPracticeTimer();
       gtkaHideTimeoutModal();
       summary = summary || {};
@@ -12421,7 +12618,12 @@
         ['Waktu pengerjaan', gtkaFormatDuration(summary.ElapsedSeconds)],
         ['Sisa waktu', gtkaFormatDuration(summary.RemainingSeconds)],
         ['Topik terlemah', gtkaText(weak.TopicName || weak.TopicID, '-')],
-        ['Total poin', profile ? gtkaFmt(profile.TotalPoints) : '-']
+        ['Total poin', profile ? gtkaFmt(profile.TotalPoints) : '-'],
+        ...(isSimulasi && summary.AntiCheatEnabled
+          ? [['Pelanggaran anti-curang', gtkaFmt(summary.CheatHardCount) +
+              (gtkaNum(summary.MaxCheatViolations, 0) > 0 ? '/' + gtkaFmt(summary.MaxCheatViolations) : '') +
+              ' keras • lunak ' + gtkaFmt(summary.CheatSoftCount) + '/3']]
+          : [])
       ]);
       body.appendChild(stats);
       if (isRemedial && summary.remedial) {
@@ -13294,6 +13496,7 @@
         ['Siswa aktif game', gtkaFmt(sum.activeStudents) + ' / ' + gtkaFmt(sum.totalStudents)],
         ['Rata-rata Latihan', gtkaPctText(sum.avgLatihanPercent)],
         ['Rata-rata Simulasi TKA', gtkaPctText(sum.avgSimulasiPercent)],
+        ['Pelanggaran Simulasi', gtkaFmt(sum.simulasiCheatHard) + ' keras • lunak ' + gtkaFmt(sum.simulasiCheatSoft)],
         ['Simulasi terbaik', gtkaPctText(sum.bestSimulasiPercent)],
         ['Rata-rata Kuis Harian', gtkaPctText(sum.avgKuisPercent)],
         ['Rocket terbaik', sum.rocketBestScore == null ? '-' : gtkaFmt(sum.rocketBestScore)],
@@ -13314,7 +13517,8 @@
           ' • Latihan: ' + gtkaFmt(g.LatihanSessions) + ' sesi, rata-rata ' + gtkaPctText(g.AvgLatihanPercent) +
           ' • Simulasi: ' + gtkaFmt(g.SimulasiSessions) + ' sesi, rata-rata ' + gtkaPctText(g.AvgSimulasiPercent) +
           ' • Kuis Harian: ' + gtkaFmt(g.KuisSessions) + ' sesi, rata-rata ' + gtkaPctText(g.AvgKuisPercent) +
-          ' • Remedial selesai dikerjakan: ' + gtkaFmt(g.RemedialSessions) + ' sesi'));
+          ' • Remedial selesai dikerjakan: ' + gtkaFmt(g.RemedialSessions) + ' sesi' +
+          ' • Pelanggaran Simulasi: ' + gtkaFmt(g.SimulasiCheatHard) + ' keras, lunak ' + gtkaFmt(g.SimulasiCheatSoft)));
         row.appendChild(gtkaEl('div', 'gtka-muted',
           'Topik terlemah: ' + gtkaText(g.WeakestTopicName, '-') +
           (g.WeakestTopicPercent == null ? '' : ' (' + gtkaPctText(g.WeakestTopicPercent) + ')') +
@@ -13376,6 +13580,8 @@
           'Simulasi Rata-rata (%)': r.SimulasiAvgPercent == null ? '' : gtkaNum(r.SimulasiAvgPercent, 0),
           'Simulasi Terbaik (%)': r.SimulasiBestPercent == null ? '' : gtkaNum(r.SimulasiBestPercent, 0),
           'Simulasi (sesi)': gtkaNum(r.SimulasiSessions, 0),
+          'Simulasi Pelanggaran Keras (total)': gtkaNum(r.SimulasiCheatHard, 0),
+          'Simulasi Pelanggaran Lunak Terakhir': gtkaNum(r.SimulasiCheatSoft, 0),
           'Kuis Harian Terakhir (%)': r.KuisLastPercent == null ? '' : gtkaNum(r.KuisLastPercent, 0),
           'Kuis Harian Rata-rata (%)': r.KuisAvgPercent == null ? '' : gtkaNum(r.KuisAvgPercent, 0),
           'Kuis Harian (sesi)': gtkaNum(r.KuisSessions, 0),
@@ -13400,7 +13606,7 @@
       const headers = rows.length ? Object.keys(rows[0]) : [
         'Nama Siswa','Kelas','Poin','Level','Streak (hari)','Latihan Terakhir (%)',
         'Latihan Rata-rata (%)','Latihan (sesi)','Simulasi Terakhir (%)',
-        'Simulasi Rata-rata (%)','Simulasi Terbaik (%)','Simulasi (sesi)','Kuis Harian Terakhir (%)',
+        'Simulasi Rata-rata (%)','Simulasi Terbaik (%)','Simulasi (sesi)','Simulasi Pelanggaran Keras (total)','Simulasi Pelanggaran Lunak Terakhir','Kuis Harian Terakhir (%)',
         'Kuis Harian Rata-rata (%)','Kuis Harian (sesi)','Rocket Terbaik',
         'Rocket (sesi)','Topik Terlemah','Penguasaan Topik Terlemah (%)',
         'Status Remedial','Remedial Aktif','Remedial Selesai','Remedial Perlu Guru'
@@ -13439,7 +13645,7 @@
           const ws = XLSX.utils.json_to_sheet(rows.length ? rows : [{'Nama Siswa':'','Kelas':''}]);
           ws['!cols'] = [
             {wch:28},{wch:12},{wch:10},{wch:8},{wch:13},{wch:18},{wch:20},{wch:13},
-            {wch:20},{wch:22},{wch:20},{wch:15},
+            {wch:20},{wch:22},{wch:20},{wch:15},{wch:24},{wch:26},
             {wch:22},{wch:24},{wch:15},{wch:15},{wch:13},{wch:24},{wch:28},
             {wch:18},{wch:15},{wch:16},{wch:19}
           ];
@@ -13476,6 +13682,50 @@
         pkgOwnerBadge.title = readonlyTitle(pkg.TeacherName);
         row.appendChild(pkgOwnerBadge);
         row.appendChild(gtkaEl('div', 'gtka-muted', gtkaPackageMeta(pkg) + ' • Kode ' + gtkaText(pkg.PackageCode) + ' • Versi ' + gtkaFmt(pkg.Version)));
+        if (pkg.Mode === 'SIMULASI' || pkg.Mode === 'CAMPURAN') {
+          const antiBox = gtkaEl('div', 'gtka-package-anticheat');
+          const antiLabel = gtkaEl('label', 'gtka-check');
+          const antiCheck = document.createElement('input');
+          antiCheck.type = 'checkbox';
+          antiCheck.checked = Boolean(pkg.AntiCheatEnabled);
+          antiCheck.disabled = !canEditOwned(pkg.TeacherID, pkg) || pkg.Status === 'ARCHIVED';
+          antiCheck.setAttribute('aria-label', 'Aktifkan anti-curang Simulasi untuk paket ' + gtkaText(pkg.Title));
+          const antiText = gtkaEl('span', '');
+          antiText.appendChild(gtkaEl('strong', '', 'Anti-curang Simulasi'));
+          antiText.appendChild(document.createElement('br'));
+          antiText.appendChild(gtkaEl('span', 'gtka-muted', 'Perubahan berlaku untuk sesi simulasi baru; sesi yang sedang berjalan memakai konfigurasi saat sesi dimulai.'));
+          antiLabel.appendChild(antiCheck);
+          antiLabel.appendChild(antiText);
+          antiBox.appendChild(antiLabel);
+          const maxLabel = gtkaEl('label', 'gtka-max-cheat', 'Batas keras');
+          const maxInput = document.createElement('input');
+          maxInput.type = 'number'; maxInput.min = '0'; maxInput.max = '50';
+          maxInput.value = String(gtkaNum(pkg.MaxCheatViolations, 3));
+          maxInput.disabled = antiCheck.disabled || !antiCheck.checked;
+          maxInput.setAttribute('aria-label', 'Batas pelanggaran keras paket ' + gtkaText(pkg.Title));
+          maxLabel.appendChild(maxInput);
+          antiBox.appendChild(maxLabel);
+          antiCheck.addEventListener('change', function(){ maxInput.disabled = antiCheck.disabled || !antiCheck.checked; });
+          const saveAntiBtn = gtkaButton('Simpan Anti-Curang', 'btn btn-outline', async function(){
+            saveAntiBtn.disabled = true;
+            try {
+              await callGameBackend('updateTkaPackageAntiCheat', {
+                PackageID:pkg.PackageID,
+                AntiCheatEnabled:antiCheck.checked,
+                MaxCheatViolations:Math.max(0, Math.min(50, gtkaNum(maxInput.value, 3)))
+              });
+              showToast('Pengaturan anti-curang paket tersimpan.', 'success');
+              await gtkaLoadTeacherGame(true);
+            } catch (err) {
+              showToast('Anti-curang belum tersimpan: ' + err.message, 'error');
+              saveAntiBtn.disabled = false;
+            }
+          });
+          saveAntiBtn.disabled = antiCheck.disabled;
+          saveAntiBtn.title = saveAntiBtn.disabled ? readonlyTitle(pkg.TeacherName) : 'Simpan Anti-Curang';
+          antiBox.appendChild(saveAntiBtn);
+          row.appendChild(antiBox);
+        }
         const actions = gtkaEl('div', 'gtka-inline-actions');
         if (pkg.Status === 'DRAFT') {
           const publishBtn = gtkaButton('Terbitkan Paket', 'btn btn-primary', async function(){
@@ -13717,8 +13967,21 @@
       const el = document.getElementById('gtkaCreateMode');
       return el && ['LATIHAN','SIMULASI','CAMPURAN'].includes(el.value) ? el.value : 'LATIHAN';
     }
+    function gtkaCreateAntiCheatChanged() {
+      const enabled = document.getElementById('gtkaCreateAntiCheatEnabled');
+      const max = document.getElementById('gtkaCreateMaxCheatViolations');
+      if (max) max.disabled = !(enabled && enabled.checked);
+      gtkaCreateRequestId = '';
+    }
+    function gtkaSyncCreateAntiCheatVisibility() {
+      const mode = gtkaCreateModeValue();
+      const box = document.getElementById('gtkaCreateAntiCheatBox');
+      if (box) box.classList.toggle('hidden', !(mode === 'SIMULASI' || mode === 'CAMPURAN'));
+      gtkaCreateAntiCheatChanged();
+    }
     function gtkaCreateModeChanged() {
       const mode = gtkaCreateModeValue();
+      gtkaSyncCreateAntiCheatVisibility();
       const duration = document.getElementById('gtkaCreateDuration');
       const count = document.getElementById('gtkaCreateCount');
       const title = document.getElementById('gtkaCreateTitle');
@@ -13906,6 +14169,10 @@
           ClassLevel:classLevel,
           AllowedClassIDs:allowedClassIds,
           Mode:gtkaCreateModeValue(),
+          AntiCheatEnabled:(gtkaCreateModeValue() === 'SIMULASI' || gtkaCreateModeValue() === 'CAMPURAN') &&
+            Boolean((document.getElementById('gtkaCreateAntiCheatEnabled') || {}).checked),
+          MaxCheatViolations:Math.max(0, Math.min(50,
+            gtkaNum((document.getElementById('gtkaCreateMaxCheatViolations') || {}).value, 3))),
           DurationMinutes:Math.max(1, Math.min(600, gtkaNum(document.getElementById('gtkaCreateDuration').value, 60))),
           KKM:Math.max(0, Math.min(100, gtkaNum(document.getElementById('gtkaCreateKkm').value, 75))),
           publish:publish,
@@ -14779,7 +15046,7 @@
     function aiSelectedModel() {
       const v = aiEl('aiGeminiModel').value;
       const model = v === 'custom' ? aiEl('aiGeminiModelCustom').value.trim() : v;
-      if (!/^[A-Za-z0-9._-]{3,80}$/.test(model)) throw new Error('Nama model Gemini tidak valid. Gunakan contoh gemini-3.8-flash.');
+      if (!/^[A-Za-z0-9._-]{3,80}$/.test(model)) throw new Error('Nama model Gemini tidak valid. Gunakan contoh gemini-3.5-flash-lite.');
       return model;
     }
     function aiCounts() {
